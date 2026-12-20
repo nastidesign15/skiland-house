@@ -1,0 +1,50 @@
+---
+// Сторінка подяки після надсилання запиту на групове проживання
+import type headerType from '../content/uk/block1.json';
+import type thanksType from '../content/uk/thanks.json';
+import PageHeader from './PageHeader.astro';
+import Button from './Button.astro';
+
+interface Props {
+  lang: 'uk' | 'en';
+  header: (typeof headerType)['header'];
+  content: typeof thanksType;
+}
+
+const { lang, header, content } = Astro.props;
+---
+
+<PageHeader lang={lang} header={header} />
+
+<main class="container thanks">
+  <h1 class="heading-section">{content.title}</h1>
+  <p class="thanks__text body-lead">{content.text}</p>
+  <Button href={content.button.href}>{content.button.label}</Button>
+</main>
+
+<style>
+  .thanks {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-26);
+    min-height: 60svh;
+    padding-block: var(--section-padding);
+    text-align: center;
+  }
+
+  .thanks__text {
+    max-width: 40rem;
+  }
+
+  @media (width < 768px) {
+    .thanks h1 {
+      font-size: var(--text-heading-mobile);
+    }
+
+    .thanks__text {
+      font-size: var(--text-body-mobile);
+      line-height: var(--leading-body-mobile);
+    }
+  }
+</style>

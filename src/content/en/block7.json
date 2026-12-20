@@ -35,7 +35,8 @@
     "presentation": { "label": "Download presentation", "href": "/files/skilandhouse-groups.pdf" }
   },
   "request": {
-    "action": "",
+    "action": "https://script.google.com/macros/s/AKfycbxT4ScstXTLPsR2rS5gwnKAiYLlAw4x_mhnZjUs3xATevHLm07csGMAdOjcIo6NaV5R9Q/exec",
+    "thanks": "/en/thank-you/",
     "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
     "title": "Group stay request",
     "fields": {
@@ -54,7 +55,6 @@
     "submit": "Send request",
     "closeLabel": "Close",
     "messages": {
-      "success": "Thank you! Your request has been sent.",
       "failure": "We couldn't send your request. Please call us: +380 67 836 90 99."
     }
   }

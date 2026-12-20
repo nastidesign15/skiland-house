@@ -1,0 +1,16 @@
+{
+  "seo": {
+    "title": "Thank you for your request! | SkilandHouse",
+    "description": "We have received your group accommodation request and will contact you shortly.",
+    "image": {
+      "src": "/images/og-en.jpg",
+      "alt": "SkilandHouse hotel in Yablunytsia in winter"
+    }
+  },
+  "title": "Thank you for your request!",
+  "text": "We have received your group accommodation request and will contact you shortly.",
+  "button": {
+    "label": "Back to home",
+    "href": "/en/"
+  }
+}

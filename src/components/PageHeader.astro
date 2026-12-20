@@ -1,0 +1,57 @@
+---
+// Шапка окремих сторінок (політика, подяка): логотип веде на головну, перемикач мов — на ту саму сторінку іншою мовою
+import type headerType from '../content/uk/block1.json';
+import { pathWithoutLang, slugs } from '../languages';
+
+interface Props {
+  lang: 'uk' | 'en';
+  header: (typeof headerType)['header'];
+}
+
+const { lang, header } = Astro.props;
+const path = pathWithoutLang(Astro.url.pathname);
+---
+
+<header class="bar">
+  <div class="container bar__inner">
+    <a href={`/${slugs[lang]}/`}>
+      <img class="bar__logo" src={header.logo.src} alt={header.logo.alt} width="105" height="47" />
+    </a>
+    <div class="bar__lang body-base">
+      <a href={`/${slugs.uk}${path}`} lang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>{header.languages.uk}</a>/<a href={`/${slugs.en}${path}`} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>{header.languages.en}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .bar {
+    color: var(--color-cream);
+    background: var(--color-forest);
+  }
+
+  .bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-10);
+  }
+
+  .bar__lang a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: var(--space-6);
+  }
+
+  /* Телефон: затверджені мобільні розміри */
+  @media (width < 768px) {
+    .bar__inner {
+      height: 4.25rem;
+      padding-block: 0;
+    }
+
+    .bar__logo {
+      width: 4.6875rem;
+      height: 2.125rem;
+      object-fit: contain;
+    }
+  }
+</style>

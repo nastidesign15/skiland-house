@@ -2,6 +2,7 @@
 // Вікно із запитом на групове проживання. Відкривається кліком на будь-яке посилання з href="#request"
 import type contentType from '../content/uk/block7.json';
 import Popup from './Popup.astro';
+import { withBase } from '../languages';
 
 interface Props {
   content: (typeof contentType)['request'];
@@ -29,7 +30,7 @@ const rows = [
     action={content.action || undefined}
     method="post"
     novalidate
-    data-success={messages.success}
+    data-thanks={withBase(content.thanks)}
     data-failure={messages.failure}
   >
     <div class="request__fields">
@@ -57,6 +58,11 @@ const rows = [
           ))}
         </div>
       ))}
+    </div>
+
+    <!-- Поле-пастка від спаму: людина його не бачить, бот заповнює -->
+    <div class="request__trap" aria-hidden="true">
+      <input name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
     <div class="consent body-base">
@@ -108,7 +114,6 @@ const rows = [
     document.querySelectorAll('a[href="#request"]').forEach((link) =>
       link.addEventListener('click', () => {
         status.textContent = '';
-        form.classList.remove('is-sent');
       })
     );
     dialog.addEventListener('close', () => closeCalendar());
@@ -157,31 +162,31 @@ const rows = [
       submit.disabled = true;
       let sent = false;
       try {
-        // Поки адресу надсилання (action) не задано у файлі контенту, заявка не надсилається:
-        // на локальному сервері показуємо подяку для перевірки вигляду, на опублікованому сайті — помилку
+        // Заявка йде в Google Apps Script. Тип text/plain не потребує попереднього запиту CORS.
+        // Скрипт завжди відповідає з кодом 200, тож успіх визначає поле ok у відповіді
         const action = form.getAttribute('action');
         if (action) {
+          const data = { ...Object.fromEntries(new FormData(form)), lang: document.documentElement.lang };
           const response = await fetch(action, {
             method: 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(data),
           });
-          sent = response.ok;
-        } else {
-          sent = import.meta.env.DEV;
+          const result = await response.json();
+          sent = response.ok && result.ok === true;
         }
       } catch {
         sent = false;
       }
-      submit.disabled = false;
-      status.textContent = sent ? form.dataset.success! : form.dataset.failure!;
-      status.classList.toggle('is-error', !sent);
       if (sent) {
         form.reset();
         dates.clear();
-        form.classList.add('is-sent');
-        status.focus();
+        window.location.href = form.dataset.thanks!;
+        return;
       }
+      submit.disabled = false;
+      status.textContent = form.dataset.failure!;
+      status.classList.add('is-error');
       status.scrollIntoView({ block: 'nearest' });
     });
 
@@ -408,14 +413,13 @@ const rows = [
     margin-top: var(--space-20);
   }
 
-  /* Після відправки замість полів лишається тільки подяка */
-  .request.is-sent > :not(.request__status) {
-    display: none;
-  }
-
-  .request.is-sent .request__status {
-    margin-top: var(--space-40);
-    outline: 0;
+  /* Поле-пастка: прибране за межі екрана, а не display: none, бо такі поля боти пропускають */
+  .request__trap {
+    position: absolute;
+    left: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .request__status.is-error {

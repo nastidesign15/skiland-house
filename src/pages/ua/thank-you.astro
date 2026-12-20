@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import ThankYou from '../../components/ThankYou.astro';
+import Block14 from '../../components/Block14.astro';
+import BookingPopup from '../../components/BookingPopup.astro';
+import thanks from '../../content/uk/thanks.json';
+import block1 from '../../content/uk/block1.json';
+import block14 from '../../content/uk/block14.json';
+---
+
+<Base lang="uk" seo={thanks.seo}>
+  <meta slot="head" name="robots" content="noindex" />
+  <ThankYou lang="uk" header={block1.header} content={thanks} />
+  <Block14 lang="uk" content={block14} />
+  <BookingPopup content={block1.hero.booking} />
+</Base>

@@ -1,7 +1,7 @@
 ---
 // Сторінка «Політика конфіденційності»: шапка з логотипом і мовами та текст
 import type headerType from '../content/uk/block1.json';
-import { pathWithoutLang, slugs } from '../languages';
+import PageHeader from './PageHeader.astro';
 
 interface Props {
   lang: 'uk' | 'en';
@@ -21,7 +21,6 @@ interface Props {
 }
 
 const { lang, header, content } = Astro.props;
-const path = pathWithoutLang(Astro.url.pathname);
 
 // Пошта й телефон у тексті стають посиланнями
 const split = (text: string) =>
@@ -31,16 +30,7 @@ const split = (text: string) =>
   }));
 ---
 
-<header class="bar">
-  <div class="container bar__inner">
-    <a href={`/${slugs[lang]}/`}>
-      <img class="bar__logo" src={header.logo.src} alt={header.logo.alt} width="105" height="47" />
-    </a>
-    <div class="bar__lang body-base">
-      <a href={`/${slugs.uk}${path}`} lang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>{header.languages.uk}</a>/<a href={`/${slugs.en}${path}`} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>{header.languages.en}</a>
-    </div>
-  </div>
-</header>
+<PageHeader lang={lang} header={header} />
 
 <main class="container policy">
   <article class="policy__text">
@@ -71,23 +61,6 @@ const split = (text: string) =>
 </main>
 
 <style>
-  .bar {
-    color: var(--color-cream);
-    background: var(--color-forest);
-  }
-
-  .bar__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: var(--space-10);
-  }
-
-  .bar__lang a[aria-current] {
-    text-decoration: underline;
-    text-underline-offset: var(--space-6);
-  }
-
   .policy {
     padding-block: var(--section-padding);
     font-size: var(--text-body-lead);
@@ -135,17 +108,6 @@ const split = (text: string) =>
 
   /* Телефон: затверджені мобільні розміри */
   @media (width < 768px) {
-    .bar__inner {
-      height: 4.25rem;
-      padding-block: 0;
-    }
-
-    .bar__logo {
-      width: 4.6875rem;
-      height: 2.125rem;
-      object-fit: contain;
-    }
-
     .policy {
       font-size: var(--text-body-mobile);
     }

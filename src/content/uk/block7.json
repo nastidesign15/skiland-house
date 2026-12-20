@@ -35,7 +35,8 @@
     "presentation": { "label": "Завантажити презентацію", "href": "/files/skilandhouse-groups.pdf" }
   },
   "request": {
-    "action": "",
+    "action": "https://script.google.com/macros/s/AKfycbxT4ScstXTLPsR2rS5gwnKAiYLlAw4x_mhnZjUs3xATevHLm07csGMAdOjcIo6NaV5R9Q/exec",
+    "thanks": "/ua/thank-you/",
     "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
     "title": "Запит на групове\nпроживання",
     "fields": {
@@ -54,7 +55,6 @@
     "submit": "Надіслати запит",
     "closeLabel": "Закрити",
     "messages": {
-      "success": "Дякуємо! Ваш запит надіслано.",
       "failure": "Не вдалося надіслати запит. Зателефонуйте нам, будь ласка: +380 67 836 90 99."
     }
   }
