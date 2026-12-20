@@ -3,7 +3,7 @@ import '@fontsource-variable/onest';
 import '../styles/variables.css';
 import '../styles/global.css';
 import Reveal from '../components/Reveal.astro';
-import { pathWithoutLang, slugs } from '../languages';
+import { pathWithoutLang, slugs, withBase } from '../languages';
 
 interface Props {
   lang: 'uk' | 'en';
@@ -13,8 +13,8 @@ interface Props {
 const { lang, seo } = Astro.props;
 const base = Astro.site ?? Astro.url;
 const path = pathWithoutLang(Astro.url.pathname);
-const urlFor = (code: 'uk' | 'en') => new URL(`/${slugs[code]}${path}`, base).href;
-const imageUrl = new URL(seo.image.src, base).href;
+const urlFor = (code: 'uk' | 'en') => new URL(withBase(`/${slugs[code]}${path}`), base).href;
+const imageUrl = new URL(withBase(seo.image.src), base).href;
 const locales = { uk: 'uk_UA', en: 'en_US' };
 ---
 

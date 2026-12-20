@@ -1,11 +1,11 @@
 // Карта сайту для Google. Нову сторінку додати в pages
 import type { APIRoute } from 'astro';
-import { slugs } from '../languages';
+import { slugs, withBase } from '../languages';
 
 const pages = ['/', '/privacy-policy/'];
 
 export const GET: APIRoute = ({ site, url }) => {
-  const urlFor = (code: keyof typeof slugs, page: string) => new URL(`/${slugs[code]}${page}`, site ?? url).href;
+  const urlFor = (code: keyof typeof slugs, page: string) => new URL(withBase(`/${slugs[code]}${page}`), site ?? url).href;
   const codes = Object.keys(slugs) as (keyof typeof slugs)[];
   const entries = pages.flatMap((page) =>
     codes.map(

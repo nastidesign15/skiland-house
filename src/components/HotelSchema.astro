@@ -2,7 +2,7 @@
 // Дані про готель для Google (schema.org): назва, адреса, телефон, координати, зручності
 import type headerType from '../content/uk/block1.json';
 import type seoType from '../content/uk/seo.json';
-import { slugs } from '../languages';
+import { slugs, withBase } from '../languages';
 
 interface Props {
   lang: 'uk' | 'en';
@@ -18,11 +18,11 @@ const base = Astro.site ?? Astro.url;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Hotel',
-  '@id': new URL('/#hotel', base).href,
+  '@id': new URL(withBase('/#hotel'), base).href,
   name: hotel.name,
   description: seo.description,
-  url: new URL(`/${slugs[lang]}/`, base).href,
-  image: new URL(seo.image.src, base).href,
+  url: new URL(withBase(`/${slugs[lang]}/`), base).href,
+  image: new URL(withBase(seo.image.src), base).href,
   telephone: header.phone.label,
   address: {
     '@type': 'PostalAddress',
