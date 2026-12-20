@@ -39,7 +39,33 @@ const fullOf = (src: string) => {
   return full !== src && fs.existsSync(publicFile(full)) ? full : src;
 };
 
+// Pages CMS під час збереження видаляє порожні поля й списки. Повертаємо їх, щоб сайт працював як раніше:
+// картинка без опису отримує alt="" (декоративна), а розділ політики — порожні списки
+const withAlts = <T>(value: T): T => {
+  if (Array.isArray(value)) return value.map(withAlts) as T;
+  if (!value || typeof value !== 'object') return value;
+  const entries = Object.entries(value).map(([key, item]) => [key, withAlts(item)]);
+  const result = Object.fromEntries(entries);
+  if ('src' in result && !('alt' in result)) result.alt = '';
+  return result as T;
+};
+
+const withEmptyLists = (privacy: typeof Privacy): typeof Privacy => ({
+  ...privacy,
+  sections: (privacy.sections ?? []).map((section) => ({
+    ...section,
+    paragraphs: section.paragraphs ?? [],
+    list: section.list ?? [],
+    note: section.note ?? [],
+    links: section.links ?? [],
+  })),
+});
+
 export async function getContent(lang: Lang) {
+  return withAlts(await buildContent(lang));
+}
+
+async function buildContent(lang: Lang) {
   const photo = (item: SharedPhoto) => ({ src: item.src, alt: item.alt[lang] });
   const withFull = (item: SharedPhoto) => ({ ...photo(item), full: fullOf(item.src) });
   // Розміри беремо з самого файлу: клієнт може завантажити фото будь-якого розміру
@@ -67,7 +93,7 @@ export async function getContent(lang: Lang) {
 
   return {
     seo: file<typeof Seo>(lang, 'seo'),
-    privacy: file<typeof Privacy>(lang, 'privacy'),
+    privacy: withEmptyLists(file<typeof Privacy>(lang, 'privacy')),
     thanks: file<typeof Thanks>(lang, 'thanks'),
     block1: {
       ...block1,
@@ -121,4 +147,4 @@ export async function getContent(lang: Lang) {
   };
 }
 
-export type Content = Awaited<ReturnType<typeof getContent>>;
+export type Content = Awaited<ReturnType<typeof buildContent>>;
