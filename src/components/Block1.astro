@@ -101,10 +101,10 @@ const featureRows = [hero.features.slice(0, 2), hero.features.slice(2)];
     <p class="hero__subtitle body-lead">{hero.subtitle}</p>
 
     <div class="hero__features">
-      {featureRows.map((row) => (
+      {featureRows.map((row, r) => (
         <ul class="hero__features-row">
-          {row.map((item) => (
-            <li class="feature-badge caption-badge">
+          {row.map((item, i) => (
+            <li class="feature-badge caption-badge" style={`--i: ${r * 2 + i}`}>
               <img src={item.icon} alt="" width="20" height="18" />
               {item.label}
             </li>
@@ -654,6 +654,50 @@ const featureRows = [hero.features.slice(0, 2), hero.features.slice(2)];
     .feature-badge {
       padding-inline: 0.5rem;
       font-size: 0.6875rem;
+    }
+  }
+
+  /* Поява першого екрана після завантаження: заголовок, підзаголовок, локація, бейджі по черзі, модуль бронювання.
+     Рух як при скролі (Reveal.astro): зсув знизу на 30px і прозорість за 0.6s */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title,
+    .hero__subtitle,
+    .hero__location,
+    .feature-badge,
+    .booking {
+      animation: hero-in 0.6s cubic-bezier(0.33, 1, 0.68, 1) both;
+    }
+
+    .hero__title {
+      animation-delay: 0.1s;
+    }
+
+    .hero__subtitle {
+      animation-delay: 0.3s;
+    }
+
+    .hero__location {
+      animation-delay: 0.5s;
+    }
+
+    .feature-badge {
+      animation-delay: calc(0.7s + var(--i, 0) * 0.1s);
+    }
+
+    .booking {
+      animation-delay: 1.2s;
+    }
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      translate: 0 30px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0;
     }
   }
 </style>
