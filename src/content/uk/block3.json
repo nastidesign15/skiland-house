@@ -1,7 +1,6 @@
 {
   "ornament": {
-    "src": "/images/ornament-cream.webp",
-    "alt": ""
+    "src": "/images/ornament-cream.webp"
   },
   "title": "Усе, заради чого їдуть у Карпати",
   "subtitle": "Проживання, ресторан, баня та простір для дозвілля — основні можливості SkilandHouse зібрані на одній території.",
@@ -56,6 +55,13 @@
       "image": {
         "src": "/images/highlights-6.webp",
         "alt": "Освітлений номер із великим ліжком і картинами гір"
+      }
+    },
+    {
+      "title": "ава",
+      "description": "пввп",
+      "image": {
+        "src": "/images/atmosphere-18-full.webp"
       }
     }
   ],
