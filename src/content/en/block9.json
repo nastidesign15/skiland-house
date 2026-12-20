@@ -1,28 +1,46 @@
 {
-  "ornament": { "src": "/images/ornament-cream.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-cream.webp",
+    "alt": ""
+  },
   "title": "More ways to relax",
   "subtitle": "Choose how to spend your free time: relax in the wood-fired bathhouse, get together for a barbecue or enjoy a summer day by the pool.",
-  "slider": { "prevLabel": "Previous card", "nextLabel": "Next card" },
+  "slider": {
+    "prevLabel": "Previous card",
+    "nextLabel": "Next card"
+  },
   "cards": [
     {
       "title": "Wood-fired bathhouse",
       "description": "Warmth, relaxation and a traditional way to unwind after a busy day.",
-      "image": { "src": "/images/leisure-1.webp", "alt": "Wooden bench with a bucket and ladle in the sauna" }
+      "image": {
+        "src": "/images/leisure-1.webp",
+        "alt": "Wooden bench with a bucket and ladle in the sauna"
+      }
     },
     {
       "title": "Barbecue area",
       "description": "A space for shared evenings, meeting friends and family leisure.",
-      "image": { "src": "/images/leisure-2.webp", "alt": "Barbecue area with a grill, fire pit and benches in winter" }
+      "image": {
+        "src": "/images/leisure-2.webp",
+        "alt": "Barbecue area with a grill, fire pit and benches in winter"
+      }
     },
     {
       "title": "Gazebos",
       "description": "A place for outdoor lunches and time together.",
-      "image": { "src": "/images/leisure-3.webp", "alt": "Friends at a table in a wooden gazebo in winter" }
+      "image": {
+        "src": "/images/leisure-3.webp",
+        "alt": "Friends at a table in a wooden gazebo in winter"
+      }
     },
     {
       "title": "Summer pool",
       "description": "Cool off in the pool and enjoy warm summer days.",
-      "image": { "src": "/images/leisure-4.webp", "alt": "Outdoor summer pool by the forest" }
+      "image": {
+        "src": "/images/leisure-4.webp",
+        "alt": "Outdoor summer pool by the forest"
+      }
     }
   ]
 }

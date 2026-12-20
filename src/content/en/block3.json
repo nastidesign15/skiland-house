@@ -1,39 +1,65 @@
 {
-  "ornament": { "src": "/images/ornament-cream.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-cream.webp",
+    "alt": ""
+  },
   "title": "Everything you come to the Carpathians for",
   "subtitle": "Accommodation, a restaurant, a bathhouse and leisure space — the best of SkilandHouse, all in one place.",
-  "slider": { "prevLabel": "Previous card", "nextLabel": "Next card" },
+  "slider": {
+    "prevLabel": "Previous card",
+    "nextLabel": "Next card"
+  },
   "cards": [
     {
       "title": "Cozy rooms",
       "description": "We've combined comfortable accommodation with space to relax, so everyone can spend their time here their own way.",
-      "image": { "src": "/images/highlights-1.webp", "alt": "Bed with white linen and towels in a SkilandHouse room" }
+      "image": {
+        "src": "/images/highlights-1.webp",
+        "alt": "Bed with white linen and towels in a SkilandHouse room"
+      }
     },
     {
       "title": "Flavors of the Carpathians",
       "description": "A restaurant with Carpathian and European cuisine, aromatic coffee and our own wood-fired pizza.",
-      "image": { "src": "/images/highlights-2.webp", "alt": "Chef taking a pizza out of a wood-fired oven" }
+      "image": {
+        "src": "/images/highlights-2.webp",
+        "alt": "Chef taking a pizza out of a wood-fired oven"
+      }
     },
     {
       "title": "Time for yourself",
       "description": "A wood-fired bathhouse to unwind in, a warm atmosphere and the chance to spend an evening in good company.",
-      "image": { "src": "/images/highlights-3.webp", "alt": "Wood-fired sauna with a stone-topped stove and wooden benches" }
+      "image": {
+        "src": "/images/highlights-3.webp",
+        "alt": "Wood-fired sauna with a stone-topped stove and wooden benches"
+      }
     },
     {
       "title": "More time together",
       "description": "Gazebos and a barbecue area for family gatherings, evenings with friends and shared moments.",
-      "image": { "src": "/images/highlights-4.webp", "alt": "Gazebo with string lights and a fire pit in winter" }
+      "image": {
+        "src": "/images/highlights-4.webp",
+        "alt": "Gazebo with string lights and a fire pit in winter"
+      }
     },
     {
       "title": "Space for groups and retreats",
       "description": "Accommodation and meals for organised groups, retreats and group gatherings.",
-      "image": { "src": "/images/highlights-5.webp", "alt": "Two young women chatting on bean bags among snowy fir trees" }
+      "image": {
+        "src": "/images/highlights-5.webp",
+        "alt": "Two young women chatting on bean bags among snowy fir trees"
+      }
     },
     {
       "title": "Backup power",
       "description": "The hotel has a generator in case of power outages.",
-      "image": { "src": "/images/highlights-6.webp", "alt": "Well-lit room with a large bed and mountain pictures" }
+      "image": {
+        "src": "/images/highlights-6.webp",
+        "alt": "Well-lit room with a large bed and mountain pictures"
+      }
     }
   ],
-  "button": { "label": "Call us", "href": "tel:+380678369099" }
+  "button": {
+    "label": "Call us"
+  }
 }

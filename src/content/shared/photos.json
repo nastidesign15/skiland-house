@@ -1,0 +1,370 @@
+{
+  "hero": {
+    "src": "/images/hero-bg.webp",
+    "alt": {
+      "uk": "Готель SkilandHouse у Яблуниці взимку на тлі засніжених Карпат",
+      "en": "SkilandHouse hotel in Yablunytsia in winter with the snowy Carpathians behind it"
+    }
+  },
+  "about": [
+    {
+      "src": "/images/about-1.webp",
+      "alt": {
+        "uk": "Дівчина на терасі з видом на засніжені ялинки",
+        "en": "Young woman on a terrace overlooking snow-covered fir trees"
+      }
+    },
+    {
+      "src": "/images/about-2.webp",
+      "alt": {
+        "uk": "Дерев'яна баня на території SkilandHouse взимку",
+        "en": "Wooden bathhouse on the SkilandHouse grounds in winter"
+      }
+    },
+    {
+      "src": "/images/about-3.webp",
+      "alt": {
+        "uk": "Світлий номер із ліжками та балконом з видом на ліс",
+        "en": "Bright room with beds and a balcony overlooking the forest"
+      }
+    }
+  ],
+  "rooms": {
+    "room1": [
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      },
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      },
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      }
+    ],
+    "room2": [
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      },
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      },
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      }
+    ],
+    "room3": [
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      },
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      },
+      {
+        "src": "/images/room-1.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      }
+    ]
+  },
+  "restaurant": [
+    {
+      "src": "/images/restaurant-1.webp",
+      "alt": {
+        "uk": "Грибний крем-суп із зеленню",
+        "en": "Creamy mushroom soup with herbs"
+      }
+    },
+    {
+      "src": "/images/restaurant-2.webp",
+      "alt": {
+        "uk": "Світла зала ресторану з білими столами та стільцями",
+        "en": "Bright restaurant hall with white tables and chairs"
+      }
+    },
+    {
+      "src": "/images/restaurant-10.webp",
+      "alt": {
+        "uk": "Піца з грушею, розплавленим сиром і руколою на дерев'яній дошці",
+        "en": "Pizza with pear, melted cheese and rocket on a wooden board"
+      }
+    },
+    {
+      "src": "/images/restaurant-4.webp",
+      "alt": {
+        "uk": "Накритий стіл у дерев'яній залі",
+        "en": "Table set with food in a wood-panelled room"
+      }
+    },
+    {
+      "src": "/images/restaurant-5.webp",
+      "alt": {
+        "uk": "Салат із куркою, ананасом, кукурудзою та сиром",
+        "en": "Salad with chicken, pineapple, corn and cheese"
+      }
+    },
+    {
+      "src": "/images/restaurant-7.webp",
+      "alt": {
+        "uk": "Запечена картопля скибками з кропом",
+        "en": "Baked potato wedges with dill"
+      }
+    },
+    {
+      "src": "/images/restaurant-11.webp",
+      "alt": {
+        "uk": "Дівчина з двома піцами в залі ресторану",
+        "en": "Woman holding two pizzas in the restaurant hall"
+      }
+    },
+    {
+      "src": "/images/restaurant-8.webp",
+      "alt": {
+        "uk": "Піч-барбекю з вогнем на засніженому подвір'ї",
+        "en": "Barbecue oven with a fire burning in a snowy yard"
+      }
+    },
+    {
+      "src": "/images/restaurant-9.webp",
+      "alt": {
+        "uk": "Стейк на грилі з овочами та соусом",
+        "en": "Grilled steak with vegetables and sauce"
+      }
+    }
+  ],
+  "groups": {
+    "photos": [
+      {
+        "src": "/images/groups-1.webp",
+        "alt": {
+          "uk": "Гості грають у сніжки біля засніжених ялинок",
+          "en": "Guests having a snowball fight by snowy fir trees"
+        }
+      },
+      {
+        "src": "/images/groups-2.webp",
+        "alt": {
+          "uk": "Дівчина стріляє з лука на зимовій території",
+          "en": "Young woman practising archery outdoors in winter"
+        }
+      }
+    ],
+    "mobile": {
+      "src": "/images/groups-mobile.webp",
+      "alt": {
+        "uk": "Група гостей обідає в ресторані SkilandHouse",
+        "en": "Group of guests having a meal at the SkilandHouse restaurant"
+      }
+    }
+  },
+  "atmosphere": [
+    {
+      "src": "/images/atmosphere-1.webp",
+      "alt": {
+        "uk": "Рецепція та хол SkilandHouse з червоними диванами",
+        "en": "SkilandHouse reception and lobby with red sofas"
+      }
+    },
+    {
+      "src": "/images/atmosphere-6.webp",
+      "alt": {
+        "uk": "Дівчина на терасі дивиться на карпатський ліс",
+        "en": "Woman on a terrace looking at the Carpathian forest"
+      }
+    },
+    {
+      "src": "/images/atmosphere-9.webp",
+      "alt": {
+        "uk": "Басейн просто неба з підсвіткою ввечері",
+        "en": "Outdoor pool lit up in the evening"
+      }
+    },
+    {
+      "src": "/images/atmosphere-20.webp",
+      "alt": {
+        "uk": "Номер із двома зсунутими ліжками та яскравою стіною",
+        "en": "Room with two beds side by side and a colourful wall"
+      }
+    },
+    {
+      "src": "/images/atmosphere-5.webp",
+      "alt": {
+        "uk": "Обідня зала з білими столами та теплими гірляндами",
+        "en": "Dining hall with white tables and warm string lights"
+      }
+    },
+    {
+      "src": "/images/atmosphere-11.webp",
+      "alt": {
+        "uk": "Дівчина відпочиває в сауні",
+        "en": "Woman relaxing in the sauna"
+      }
+    },
+    {
+      "src": "/images/atmosphere-16.webp",
+      "alt": {
+        "uk": "Дівчата грають у бадмінтон на галявині",
+        "en": "Women playing badminton on the lawn"
+      }
+    },
+    {
+      "src": "/images/atmosphere-21.webp",
+      "alt": {
+        "uk": "Номер із трьома ліжками та виходом на балкон",
+        "en": "Room with three beds and a balcony"
+      }
+    },
+    {
+      "src": "/images/atmosphere-2.webp",
+      "alt": {
+        "uk": "Хол готелю з червоними диванами та каміном",
+        "en": "Hotel lobby with red sofas and a fireplace"
+      }
+    },
+    {
+      "src": "/images/atmosphere-7.webp",
+      "alt": {
+        "uk": "Дівчина сидить на перилах дерев'яної тераси",
+        "en": "Woman sitting on the railing of a wooden terrace"
+      }
+    },
+    {
+      "src": "/images/atmosphere-13.webp",
+      "alt": {
+        "uk": "Накритий стіл із лавами в дерев'яній кімнаті",
+        "en": "Table set with food and benches in a wooden room"
+      }
+    },
+    {
+      "src": "/images/atmosphere-22.webp",
+      "alt": {
+        "uk": "Номер із телевізором, шафою та робочим столом",
+        "en": "Room with a TV, wardrobe and desk"
+      }
+    },
+    {
+      "src": "/images/atmosphere-10.webp",
+      "alt": {
+        "uk": "Басейн просто неба біля дерев'яного будинку",
+        "en": "Outdoor pool next to a wooden building"
+      }
+    },
+    {
+      "src": "/images/atmosphere-4.webp",
+      "alt": {
+        "uk": "Барна стійка з червоними стільцями",
+        "en": "Bar counter with red stools"
+      }
+    },
+    {
+      "src": "/images/atmosphere-18.webp",
+      "alt": {
+        "uk": "Балкон готелю з гірляндою ввечері",
+        "en": "Hotel balcony with string lights in the evening"
+      }
+    },
+    {
+      "src": "/images/atmosphere-24.webp",
+      "alt": {
+        "uk": "Номер з одним ліжком, столом і балконом",
+        "en": "Room with a single bed, desk and balcony"
+      }
+    },
+    {
+      "src": "/images/atmosphere-12.webp",
+      "alt": {
+        "uk": "Дерев'яна сауна з відром і ковшем",
+        "en": "Wooden sauna with a bucket and ladle"
+      }
+    },
+    {
+      "src": "/images/atmosphere-8.webp",
+      "alt": {
+        "uk": "Дівчина спирається на перила дерев'яної тераси",
+        "en": "Woman leaning on the railing of a wooden terrace"
+      }
+    },
+    {
+      "src": "/images/atmosphere-17.webp",
+      "alt": {
+        "uk": "Зелена галявина з лавками та сценою серед ялин",
+        "en": "Green lawn with benches and a stage among spruces"
+      }
+    },
+    {
+      "src": "/images/atmosphere-23.webp",
+      "alt": {
+        "uk": "Окреме ліжко та телевізор у номері",
+        "en": "Single bed and TV in a room"
+      }
+    },
+    {
+      "src": "/images/atmosphere-15.webp",
+      "alt": {
+        "uk": "Дерев'яна кімната відпочинку з білою фігурою оленя",
+        "en": "Wooden lounge with a white deer figure"
+      }
+    },
+    {
+      "src": "/images/atmosphere-19.webp",
+      "alt": {
+        "uk": "Балкон із видом на ліс",
+        "en": "Balcony with a forest view"
+      }
+    },
+    {
+      "src": "/images/atmosphere-14.webp",
+      "alt": {
+        "uk": "Дерев'яна кімната з накритим столом і лавами",
+        "en": "Wooden room with a laid table and benches"
+      }
+    },
+    {
+      "src": "/images/atmosphere-25.webp",
+      "alt": {
+        "uk": "Умивальник у ванній кімнаті з косметичними засобами",
+        "en": "Bathroom washbasin with toiletries"
+      }
+    }
+  ],
+  "contacts": {
+    "src": "/images/contacts-bg.webp",
+    "alt": {
+      "uk": "Фасад готелю SkilandHouse з дерев'яними балконами серед карпатських ялинок",
+      "en": "Facade of SkilandHouse hotel with wooden balconies among Carpathian fir trees"
+    }
+  }
+}

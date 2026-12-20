@@ -1,69 +1,117 @@
 {
-  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
-  "badge": { "src": "/images/ornament-badge.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-warm-small.webp",
+    "alt": ""
+  },
+  "badge": {
+    "src": "/images/ornament-badge.webp",
+    "alt": ""
+  },
   "title": "Оберіть свій простір",
   "subtitle": "Для романтичної поїздки, сімейних вихідних або подорожі\nз друзями — оберіть номер, у якому буде комфортно саме вашій компанії.",
-  "slider": { "prevLabel": "Попереднє фото", "nextLabel": "Наступне фото" },
+  "slider": {
+    "prevLabel": "Попереднє фото",
+    "nextLabel": "Наступне фото"
+  },
   "rooms": [
     {
       "tab": "На 2 особи",
       "title": "Двомісний номер",
       "description": "Затишний особистий простір, де можна перепочити після гірських прогулянок і набратися сил перед новими враженнями.",
-      "photos": [
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" },
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" },
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" }
-      ],
       "amenities": [
-        { "label": "Власний санвузол із душем", "icon": "/images/icons/amenity-shower.svg" },
-        { "label": "Wi-Fi та телевізор", "icon": "/images/icons/amenity-wifi.svg" },
-        { "label": "Рушники й туалетне приладдя", "icon": "/images/icons/amenity-towels.svg" },
-        { "label": "Сніданок", "icon": "/images/icons/amenity-breakfast.svg" },
-        { "label": "Робочий стіл, шафа та балкон", "icon": "/images/icons/amenity-desk.svg" }
+        {
+          "label": "Власний санвузол із душем",
+          "icon": "/images/icons/amenity-shower.svg"
+        },
+        {
+          "label": "Wi-Fi та телевізор",
+          "icon": "/images/icons/amenity-wifi.svg"
+        },
+        {
+          "label": "Рушники й туалетне приладдя",
+          "icon": "/images/icons/amenity-towels.svg"
+        },
+        {
+          "label": "Сніданок",
+          "icon": "/images/icons/amenity-breakfast.svg"
+        },
+        {
+          "label": "Робочий стіл, шафа та балкон",
+          "icon": "/images/icons/amenity-desk.svg"
+        }
       ],
       "price": "3 500",
       "priceUnit": "грн / особа",
-      "button": { "label": "Перевірити доступність", "href": "#book" }
+      "button": {
+        "label": "Перевірити доступність",
+        "href": "#book"
+      }
     },
     {
       "tab": "На 3 особи",
       "title": "Тримісний номер",
       "description": "Зручний варіант для невеликої компанії або сім’ї, де кожен матиме місце для відпочинку після дня в горах.",
-      "photos": [
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" },
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" },
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" }
-      ],
       "amenities": [
-        { "label": "Власний санвузол із душем", "icon": "/images/icons/amenity-shower.svg" },
-        { "label": "Wi-Fi та телевізор", "icon": "/images/icons/amenity-wifi.svg" },
-        { "label": "Рушники й туалетне приладдя", "icon": "/images/icons/amenity-towels.svg" },
-        { "label": "Сніданок", "icon": "/images/icons/amenity-breakfast.svg" },
-        { "label": "Робочий стіл, шафа та балкон", "icon": "/images/icons/amenity-desk.svg" }
+        {
+          "label": "Власний санвузол із душем",
+          "icon": "/images/icons/amenity-shower.svg"
+        },
+        {
+          "label": "Wi-Fi та телевізор",
+          "icon": "/images/icons/amenity-wifi.svg"
+        },
+        {
+          "label": "Рушники й туалетне приладдя",
+          "icon": "/images/icons/amenity-towels.svg"
+        },
+        {
+          "label": "Сніданок",
+          "icon": "/images/icons/amenity-breakfast.svg"
+        },
+        {
+          "label": "Робочий стіл, шафа та балкон",
+          "icon": "/images/icons/amenity-desk.svg"
+        }
       ],
       "price": "3 700",
       "priceUnit": "грн / особа",
-      "button": { "label": "Перевірити доступність", "href": "#book" }
+      "button": {
+        "label": "Перевірити доступність",
+        "href": "#book"
+      }
     },
     {
       "tab": "На 4 особи",
       "title": "Чотиримісний номер",
       "description": "Номер для родини або компанії друзів, де можна зібратися разом і відпочити після насиченого дня в Карпатах.",
-      "photos": [
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" },
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" },
-        { "src": "/images/room-1.webp", "alt": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse" }
-      ],
       "amenities": [
-        { "label": "Власний санвузол із душем", "icon": "/images/icons/amenity-shower.svg" },
-        { "label": "Wi-Fi та телевізор", "icon": "/images/icons/amenity-wifi.svg" },
-        { "label": "Рушники й туалетне приладдя", "icon": "/images/icons/amenity-towels.svg" },
-        { "label": "Сніданок", "icon": "/images/icons/amenity-breakfast.svg" },
-        { "label": "Робочий стіл, шафа та балкон", "icon": "/images/icons/amenity-desk.svg" }
+        {
+          "label": "Власний санвузол із душем",
+          "icon": "/images/icons/amenity-shower.svg"
+        },
+        {
+          "label": "Wi-Fi та телевізор",
+          "icon": "/images/icons/amenity-wifi.svg"
+        },
+        {
+          "label": "Рушники й туалетне приладдя",
+          "icon": "/images/icons/amenity-towels.svg"
+        },
+        {
+          "label": "Сніданок",
+          "icon": "/images/icons/amenity-breakfast.svg"
+        },
+        {
+          "label": "Робочий стіл, шафа та балкон",
+          "icon": "/images/icons/amenity-desk.svg"
+        }
       ],
       "price": "4 000",
       "priceUnit": "грн / особа",
-      "button": { "label": "Перевірити доступність", "href": "#book" }
+      "button": {
+        "label": "Перевірити доступність",
+        "href": "#book"
+      }
     }
   ]
 }

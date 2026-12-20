@@ -1,17 +1,12 @@
 {
-  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-warm-small.webp",
+    "alt": ""
+  },
   "title": "Аромат піци на дровах. Смак Карпат.\nЧас для своїх.",
   "subtitle": "У ресторані SkilandHouse подають страви карпатської та європейської кухні, ароматну каву й піцу, приготовану в печі на дровах.",
-  "lightbox": { "openLabel": "Збільшити фото", "closeLabel": "Закрити" },
-  "photos": [
-    { "src": "/images/restaurant-1.webp", "full": "/images/restaurant-1-full.webp", "alt": "Грибний крем-суп із зеленню" },
-    { "src": "/images/restaurant-2.webp", "full": "/images/restaurant-2-full.webp", "alt": "Світла зала ресторану з білими столами та стільцями" },
-    { "src": "/images/restaurant-10.webp", "full": "/images/restaurant-10.webp", "alt": "Піца з грушею, розплавленим сиром і руколою на дерев'яній дошці" },
-    { "src": "/images/restaurant-4.webp", "full": "/images/restaurant-4-full.webp", "alt": "Накритий стіл у дерев'яній залі" },
-    { "src": "/images/restaurant-5.webp", "full": "/images/restaurant-5-full.webp", "alt": "Салат із куркою, ананасом, кукурудзою та сиром" },
-    { "src": "/images/restaurant-7.webp", "full": "/images/restaurant-7-full.webp", "alt": "Запечена картопля скибками з кропом" },
-    { "src": "/images/restaurant-11.webp", "full": "/images/restaurant-11.webp", "alt": "Дівчина з двома піцами в залі ресторану" },
-    { "src": "/images/restaurant-8.webp", "full": "/images/restaurant-8-full.webp", "alt": "Піч-барбекю з вогнем на засніженому подвір'ї" },
-    { "src": "/images/restaurant-9.webp", "full": "/images/restaurant-9-full.webp", "alt": "Стейк на грилі з овочами та соусом" }
-  ]
+  "lightbox": {
+    "openLabel": "Збільшити фото",
+    "closeLabel": "Закрити"
+  }
 }

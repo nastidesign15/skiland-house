@@ -1,10 +1,10 @@
 ---
-import type content from '../content/uk/block1.json';
+import type { Content } from '../content';
 import { pathWithoutLang, slugs } from '../languages';
 
 interface Props {
   lang: 'uk' | 'en';
-  content: typeof content;
+  content: Content['block1'];
 }
 
 const { lang, content: { header, hero } } = Astro.props;

@@ -1,10 +1,10 @@
 ---
 // Вікно з модулем бронювання EasyMS. Відкривається кліком на будь-яке посилання з href="#book"
-import type contentType from '../content/uk/block1.json';
+import type { Content } from '../content';
 import Popup from './Popup.astro';
 
 interface Props {
-  content: (typeof contentType)['hero']['booking'];
+  content: Content['block1']['hero']['booking'];
 }
 
 const { content: { popup, title, src } } = Astro.props;

@@ -1,42 +1,86 @@
 {
   "header": {
-    "logo": { "src": "/images/logo.webp", "alt": "SkilandHouse" },
+    "logo": {
+      "src": "/images/logo.webp",
+      "alt": "SkilandHouse"
+    },
     "nav": [
-      { "label": "About", "href": "#about" },
-      { "label": "Rooms", "href": "#rooms" },
-      { "label": "Leisure", "href": "#leisure" },
-      { "label": "For Groups", "href": "#groups" },
-      { "label": "Guest Reviews", "href": "#reviews" },
-      { "label": "Contacts", "href": "#contacts" }
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "Rooms",
+        "href": "#rooms"
+      },
+      {
+        "label": "Leisure",
+        "href": "#leisure"
+      },
+      {
+        "label": "For Groups",
+        "href": "#groups"
+      },
+      {
+        "label": "Guest Reviews",
+        "href": "#reviews"
+      },
+      {
+        "label": "Contacts",
+        "href": "#contacts"
+      }
     ],
-    "menu": { "openLabel": "Open menu", "closeLabel": "Close menu" },
-    "languages": { "uk": "UA", "en": "EN" },
-    "socials": [
-      { "label": "Instagram", "href": "https://www.instagram.com/skilandhouse_yablunytsia/", "icon": "/images/icons/instagram.svg" },
-      { "label": "Telegram", "href": "", "icon": "/images/icons/telegram.svg" }
-    ],
-    "phone": { "label": "+380678369099", "href": "tel:+380678369099", "icon": "/images/icons/phone.svg" }
+    "menu": {
+      "openLabel": "Open menu",
+      "closeLabel": "Close menu"
+    },
+    "languages": {
+      "uk": "UA",
+      "en": "EN"
+    },
+    "phone": {
+      "icon": "/images/icons/phone.svg"
+    }
   },
   "hero": {
-    "background": { "src": "/images/hero-bg.webp", "alt": "SkilandHouse hotel in Yablunytsia in winter with the snowy Carpathians behind it" },
-    "location": { "label": "YABLUNYTSIA", "icon": "/images/icons/marker.svg" },
+    "location": {
+      "label": "YABLUNYTSIA",
+      "icon": "/images/icons/marker.svg"
+    },
     "title": "SkilandHouse — a cozy Carpathian getaway 8 km from Bukovel",
     "subtitle": "From quiet weekends for two to group trips and retreats — choose the kind of stay that suits you best.",
     "features": [
-      { "label": "Free parking", "icon": "/images/icons/parking.svg" },
-      { "label": "Ski equipment storage", "icon": "/images/icons/ski.svg" },
-      { "label": "Transfer on request", "icon": "/images/icons/transfer.svg" },
-      { "label": "Pet-friendly", "icon": "/images/icons/pet.svg" }
+      {
+        "label": "Free parking",
+        "icon": "/images/icons/parking.svg"
+      },
+      {
+        "label": "Ski equipment storage",
+        "icon": "/images/icons/ski.svg"
+      },
+      {
+        "label": "Transfer on request",
+        "icon": "/images/icons/transfer.svg"
+      },
+      {
+        "label": "Pet-friendly",
+        "icon": "/images/icons/pet.svg"
+      }
     ],
     "booking": {
       "title": "Booking",
       "src": "https://my.easyms.co/reservation-module/moduleHtml?moduleKey=50003ab8-0299-4a50-b30f-058f883e8073&lng=en",
       "popup": {
         "title": "Book a room",
-        "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+        "ornament": {
+          "src": "/images/ornament-warm-small.webp",
+          "alt": ""
+        },
         "closeLabel": "Close"
       }
     }
   },
-  "scrollUp": { "label": "Previous section" }
+  "scrollUp": {
+    "label": "Previous section"
+  }
 }

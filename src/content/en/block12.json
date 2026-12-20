@@ -1,5 +1,8 @@
 {
-  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-warm-small.webp",
+    "alt": ""
+  },
   "title": "Answers to your questions",
   "items": [
     {

@@ -1,11 +1,11 @@
 ---
 // Вікно із запитом на групове проживання. Відкривається кліком на будь-яке посилання з href="#request"
-import type contentType from '../content/uk/block7.json';
+import type { Content } from '../content';
 import Popup from './Popup.astro';
 import { withBase } from '../languages';
 
 interface Props {
-  content: (typeof contentType)['request'];
+  content: Content['block7']['request'];
 }
 
 const { content } = Astro.props;

@@ -1,10 +1,8 @@
 {
-  "ornament": { "src": "/images/ornament-warm.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-warm.webp",
+    "alt": ""
+  },
   "title": "SkilandHouse is a place to change your usual pace, get closer to nature and make time for yourself and your loved ones",
-  "description": "We've made sure your stay at SkilandHouse is easy and enjoyable — from the way our rooms are furnished to the atmosphere that greets you from the very first minutes. Come for a few days or plan a longer trip — care and heartfelt hospitality await you here.",
-  "gallery": [
-    { "src": "/images/about-1.webp", "alt": "Young woman on a terrace overlooking snow-covered fir trees", "width": 1116, "height": 940 },
-    { "src": "/images/about-2.webp", "alt": "Wooden bathhouse on the SkilandHouse grounds in winter", "width": 630, "height": 694 },
-    { "src": "/images/about-3.webp", "alt": "Bright room with beds and a balcony overlooking the forest", "width": 814, "height": 940 }
-  ]
+  "description": "We've made sure your stay at SkilandHouse is easy and enjoyable — from the way our rooms are furnished to the atmosphere that greets you from the very first minutes. Come for a few days or plan a longer trip — care and heartfelt hospitality await you here."
 }

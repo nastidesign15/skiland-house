@@ -1,11 +1,8 @@
 {
-  "background": { "src": "/images/contacts-bg.webp", "alt": "Фасад готелю SkilandHouse з дерев'яними балконами серед карпатських ялинок" },
   "title": "До зустрічі у SkilandHouse",
   "subtitle": "Обирайте зручні дати, плануйте свій маршрут і готуйтеся до відпочинку серед карпатської природи.",
   "phone": {
     "title": "Телефон для бронювання",
-    "label": "+380 67 836 90 99",
-    "href": "tel:+380678369099",
     "icon": "/images/icons/contact-phone.svg"
   },
   "address": {
@@ -14,13 +11,12 @@
     "icon": "/images/icons/contact-marker.svg"
   },
   "socials": {
-    "title": "Соціальні мережі",
-    "items": [
-      { "label": "Instagram", "href": "https://www.instagram.com/skilandhouse_yablunytsia/", "icon": "/images/icons/instagram.svg" },
-      { "label": "Telegram", "href": "", "icon": "/images/icons/telegram.svg" }
-    ]
+    "title": "Соціальні мережі"
   },
-  "button": { "label": "Забронювати", "href": "#book" },
+  "button": {
+    "label": "Забронювати",
+    "href": "#book"
+  },
   "map": {
     "title": "SkilandHouse на Google Картах",
     "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2653.854548127261!2d24.444766899999998!3d48.3056488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4737192e20f4e4ab%3A0x75482e50364b4483!2zU2tpbGFuZGhvdXNlINCv0LHQu9GD0L3QuNGG0Y8!5e0!3m2!1suk!2sua!4v1797702293090!5m2!1suk!2sua"

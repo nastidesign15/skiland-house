@@ -1,28 +1,45 @@
 {
-  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-warm-small.webp",
+    "alt": ""
+  },
   "title": "Discover the Carpathians with SkilandHouse",
   "subtitle": "Plan more than just a hotel stay: go on excursions, rent ski equipment and discover interesting places in the Carpathians.",
   "cards": [
     {
       "title": "Excursions",
       "description": "A variety of excursion programmes for those who want to have an interesting time and get to know the Carpathians better.",
-      "image": { "src": "/images/explore-1.webp", "alt": "Guide with a group of hikers on a snowy Carpathian trail" }
+      "image": {
+        "src": "/images/explore-1.webp",
+        "alt": "Guide with a group of hikers on a snowy Carpathian trail"
+      }
     },
     {
       "title": "Ski equipment rental",
       "description": "Rent skis, snowboards and the equipment you need for a winter holiday.",
-      "image": { "src": "/images/explore-2.webp", "alt": "Ski rental: helmet, goggles, gloves, skis and snowboards" }
+      "image": {
+        "src": "/images/explore-2.webp",
+        "alt": "Ski rental: helmet, goggles, gloves, skis and snowboards"
+      }
     },
     {
       "title": "Shop",
       "description": "Essential goods and accessories that will come in handy during your stay.",
-      "image": { "src": "/images/explore-3.webp", "alt": "Outdoor gear in the shop: boots, hat, thermos, headlamp and backpack" }
+      "image": {
+        "src": "/images/explore-3.webp",
+        "alt": "Outdoor gear in the shop: boots, hat, thermos, headlamp and backpack"
+      }
     },
     {
       "title": "Interesting places nearby",
       "description": "Bukovel, Yablunytsia Pass, Polonyna Pertsiv and other places to explore on your own.",
-      "image": { "src": "/images/explore-4.webp", "alt": "Winter view of the Carpathians with ski slopes and a village in the valley" }
+      "image": {
+        "src": "/images/explore-4.webp",
+        "alt": "Winter view of the Carpathians with ski slopes and a village in the valley"
+      }
     }
   ],
-  "button": { "label": "Call us", "href": "tel:+380678369099" }
+  "button": {
+    "label": "Call us"
+  }
 }

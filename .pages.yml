@@ -1,0 +1,2778 @@
+# Налаштування адмінки Pages CMS (https://pagescms.org).
+# Розділи: «Загальне» і «Фото» — спільні для обох мов, далі блоки українською (УКР) і англійською (АНГЛ).
+# Приховані поля (hidden) — службові: клієнт їх не бачить, але значення зберігаються.
+media:
+  - name: images
+    label: Зображення
+    input: public/images
+    output: /images
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - svg
+      - gif
+  - name: files
+    label: Файли
+    input: public/files
+    output: /files
+    extensions:
+      - pdf
+content:
+  - name: general
+    label: "Загальне: телефон, пошта, соцмережі"
+    type: file
+    path: src/content/shared/general.json
+    format: json
+    description: Змінюється одразу на всьому сайті й в обох мовах.
+    fields:
+      - name: phone
+        label: Телефон
+        type: object
+        fields:
+          - name: display
+            label: Як показувати
+            type: string
+            description: Наприклад +380 67 836 90 99
+          - name: number
+            label: Номер для дзвінка
+            type: string
+            description: "Без пробілів: +380678369099"
+      - name: email
+        label: Пошта
+        type: string
+      - name: socials
+        label: Соцмережі
+        type: object
+        list:
+          min: 2
+          max: 2
+        fields:
+          - name: label
+            label: Назва
+            type: string
+          - name: href
+            label: Посилання
+            type: string
+            description: Повна адреса сторінки. Порожнє — іконка без посилання.
+          - name: icon
+            type: string
+            hidden: true
+      - name: presentation
+        label: PDF-презентація для груп
+        type: file
+        options:
+          media: files
+  - name: photos
+    label: Фото (спільні для обох мов)
+    type: file
+    path: src/content/shared/photos.json
+    format: json
+    description: Фото завантажуються один раз і показуються в обох мовних версіях. Біля кожного — опис українською й англійською.
+    fields:
+      - name: hero
+        label: 1. Головний екран — фон
+        type: object
+        fields:
+          - name: src
+            label: Фото
+            type: image
+            description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+            options:
+              media: images
+          - name: alt
+            label: Опис фото
+            type: object
+            fields:
+              - name: uk
+                label: Українською
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+              - name: en
+                label: Англійською
+                type: string
+      - name: about
+        label: 2. Про готель
+        type: object
+        fields:
+          - name: src
+            label: Фото
+            type: image
+            description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+            options:
+              media: images
+          - name: alt
+            label: Опис фото
+            type: object
+            fields:
+              - name: uk
+                label: Українською
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+              - name: en
+                label: Англійською
+                type: string
+        list:
+          min: 3
+          max: 3
+      - name: rooms
+        label: 4. Номери
+        type: object
+        fields:
+          - name: room1
+            label: Номер 1 (перша вкладка)
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: object
+                fields:
+                  - name: uk
+                    label: Українською
+                    type: string
+                    description: Що зображено на фото. Читають незрячі й Google.
+                  - name: en
+                    label: Англійською
+                    type: string
+            list: true
+          - name: room2
+            label: Номер 2 (друга вкладка)
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: object
+                fields:
+                  - name: uk
+                    label: Українською
+                    type: string
+                    description: Що зображено на фото. Читають незрячі й Google.
+                  - name: en
+                    label: Англійською
+                    type: string
+            list: true
+          - name: room3
+            label: Номер 3 (третя вкладка)
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: object
+                fields:
+                  - name: uk
+                    label: Українською
+                    type: string
+                    description: Що зображено на фото. Читають незрячі й Google.
+                  - name: en
+                    label: Англійською
+                    type: string
+            list: true
+      - name: restaurant
+        label: 6. Ресторан
+        type: object
+        fields:
+          - name: src
+            label: Фото
+            type: image
+            description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+            options:
+              media: images
+          - name: alt
+            label: Опис фото
+            type: object
+            fields:
+              - name: uk
+                label: Українською
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+              - name: en
+                label: Англійською
+                type: string
+        list:
+          min: 9
+          max: 9
+        description: "Рівно 9 фото: по три в рядку."
+      - name: groups
+        label: 7. Групи
+        type: object
+        fields:
+          - name: photos
+            label: Фото блоку
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: object
+                fields:
+                  - name: uk
+                    label: Українською
+                    type: string
+                    description: Що зображено на фото. Читають незрячі й Google.
+                  - name: en
+                    label: Англійською
+                    type: string
+            list:
+              min: 2
+              max: 2
+          - name: mobile
+            label: Фото лише для телефона
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: object
+                fields:
+                  - name: uk
+                    label: Українською
+                    type: string
+                    description: Що зображено на фото. Читають незрячі й Google.
+                  - name: en
+                    label: Англійською
+                    type: string
+      - name: atmosphere
+        label: 8. Атмосфера (галерея)
+        type: object
+        fields:
+          - name: src
+            label: Фото
+            type: image
+            description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+            options:
+              media: images
+          - name: alt
+            label: Опис фото
+            type: object
+            fields:
+              - name: uk
+                label: Українською
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+              - name: en
+                label: Англійською
+                type: string
+        list: true
+        description: Фото можна додавати, видаляти й переставляти.
+      - name: contacts
+        label: 13. Контакти — фон
+        type: object
+        fields:
+          - name: src
+            label: Фото
+            type: image
+            description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+            options:
+              media: images
+          - name: alt
+            label: Опис фото
+            type: object
+            fields:
+              - name: uk
+                label: Українською
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+              - name: en
+                label: Англійською
+                type: string
+  - name: uk-block1
+    label: УКР · 1. Головний екран і меню
+    type: file
+    path: src/content/uk/block1.json
+    format: json
+    fields:
+      - name: header
+        label: Шапка і меню
+        type: object
+        fields:
+          - name: logo
+            type: object
+            hidden: true
+            fields:
+              - name: src
+                type: string
+                hidden: true
+              - name: alt
+                type: string
+                hidden: true
+          - name: nav
+            label: Пункти меню
+            type: object
+            list:
+              min: 6
+              max: 6
+            description: Ті самі пункти в шапці. Порядок і посилання на блоки фіксовані.
+            fields:
+              - name: label
+                label: Назва пункту
+                type: string
+              - name: href
+                type: string
+                hidden: true
+          - name: menu
+            type: object
+            hidden: true
+            fields:
+              - name: openLabel
+                type: string
+                hidden: true
+              - name: closeLabel
+                type: string
+                hidden: true
+          - name: languages
+            type: object
+            hidden: true
+            fields:
+              - name: uk
+                type: string
+                hidden: true
+              - name: en
+                type: string
+                hidden: true
+          - name: phone
+            type: object
+            hidden: true
+            fields:
+              - name: icon
+                type: string
+                hidden: true
+      - name: hero
+        label: Головний екран
+        type: object
+        fields:
+          - name: location
+            label: Локація
+            type: object
+            fields:
+              - name: label
+                label: Назва місця
+                type: string
+                description: Наприклад ЯБЛУНИЦЯ
+              - name: icon
+                type: string
+                hidden: true
+          - name: title
+            label: Заголовок
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: subtitle
+            label: Підзаголовок
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: features
+            label: Бейджі
+            type: object
+            list:
+              min: 4
+              max: 4
+            description: Чотири бейджі з іконками. Іконки фіксовані.
+            fields:
+              - name: label
+                label: Текст бейджа
+                type: string
+              - name: icon
+                type: string
+                hidden: true
+          - name: booking
+            label: Модуль бронювання
+            type: object
+            fields:
+              - name: title
+                label: Назва модуля
+                type: string
+              - name: src
+                type: string
+                hidden: true
+              - name: popup
+                label: Вікно бронювання
+                type: object
+                fields:
+                  - name: title
+                    label: Заголовок вікна
+                    type: string
+                  - name: ornament
+                    type: object
+                    hidden: true
+                    fields:
+                      - name: src
+                        type: string
+                        hidden: true
+                      - name: alt
+                        type: string
+                        hidden: true
+                  - name: closeLabel
+                    type: string
+                    hidden: true
+      - name: scrollUp
+        type: object
+        hidden: true
+        fields:
+          - name: label
+            type: string
+            hidden: true
+  - name: uk-block2
+    label: УКР · 2. Про готель
+    type: file
+    path: src/content/uk/block2.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: description
+        label: Опис
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+  - name: uk-block3
+    label: УКР · 3. Переваги (Highlights)
+    type: file
+    path: src/content/uk/block3.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва картки
+            type: string
+          - name: description
+            label: Опис картки
+            type: text
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: uk-block4
+    label: УКР · 4. Номери
+    type: file
+    path: src/content/uk/block4.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: badge
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: rooms
+        label: Номери
+        type: object
+        list:
+          min: 3
+          max: 3
+        description: "Фото номерів — у розділі «Фото», у тому ж порядку: Номер 1, 2, 3."
+        fields:
+          - name: tab
+            label: Вкладка
+            type: string
+            description: Напис на перемикачі, наприклад «На 2 особи»
+          - name: title
+            label: Назва номера
+            type: string
+          - name: description
+            label: Опис номера
+            type: text
+          - name: amenities
+            label: Зручності
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Зручність
+                type: string
+              - name: icon
+                label: Іконка
+                type: select
+                options:
+                  values:
+                    - value: /images/icons/amenity-shower.svg
+                      label: Душ
+                    - value: /images/icons/amenity-desk.svg
+                      label: Стіл
+                    - value: /images/icons/amenity-wifi.svg
+                      label: Wi-Fi
+                    - value: /images/icons/amenity-breakfast.svg
+                      label: Сніданок
+                    - value: /images/icons/amenity-towels.svg
+                      label: Рушники
+          - name: price
+            label: Ціна
+            type: string
+            description: Лише число, наприклад 3 500
+          - name: priceUnit
+            label: Підпис до ціни
+            type: string
+            description: Наприклад «грн / особа»
+          - name: button
+            label: Кнопка
+            type: object
+            fields:
+              - name: label
+                label: Напис на кнопці
+                type: string
+              - name: href
+                type: string
+                hidden: true
+  - name: uk-block5
+    label: УКР · 5. Пропозиції
+    type: file
+    path: src/content/uk/block5.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва пропозиції
+            type: string
+          - name: description
+            label: Опис
+            type: text
+          - name: discount
+            label: Знижка
+            type: string
+            description: Наприклад −20% або 4 ночі
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: uk-block6
+    label: УКР · 6. Ресторан
+    type: file
+    path: src/content/uk/block6.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: lightbox
+        type: object
+        hidden: true
+        fields:
+          - name: openLabel
+            type: string
+            hidden: true
+          - name: closeLabel
+            type: string
+            hidden: true
+  - name: uk-block7
+    label: УКР · 7. Групи і форма запиту
+    type: file
+    path: src/content/uk/block7.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: features
+        label: Переваги
+        type: object
+        list:
+          min: 4
+          max: 4
+        fields:
+          - name: icon
+            type: string
+            hidden: true
+          - name: title
+            label: Назва
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: description
+            label: Опис
+            type: text
+      - name: price
+        label: Ціна
+        type: object
+        fields:
+          - name: value
+            label: Ціна
+            type: string
+            description: Лише число, наприклад 1 600
+          - name: unit
+            label: Підпис до ціни
+            type: string
+            description: Наприклад «грн / особа»
+      - name: buttons
+        label: Кнопки
+        type: object
+        fields:
+          - name: availability
+            label: Кнопка запиту
+            type: object
+            fields:
+              - name: label
+                label: Напис на кнопці
+                type: string
+              - name: href
+                type: string
+                hidden: true
+          - name: presentation
+            label: Кнопка презентації
+            type: object
+            description: Сам PDF — у розділі «Загальне».
+            fields:
+              - name: label
+                label: Напис на кнопці
+                type: string
+      - name: request
+        label: Форма запиту
+        type: object
+        fields:
+          - name: action
+            type: string
+            hidden: true
+          - name: thanks
+            type: string
+            hidden: true
+          - name: ornament
+            type: object
+            hidden: true
+            fields:
+              - name: src
+                type: string
+                hidden: true
+              - name: alt
+                type: string
+                hidden: true
+          - name: title
+            label: Заголовок форми
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: fields
+            label: Поля форми
+            type: object
+            fields:
+              - name: name
+                label: Ім'я
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+              - name: phone
+                label: Телефон
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+                  - name: invalid
+                    label: Помилка, якщо номер неповний
+                    type: string
+              - name: checkIn
+                label: Дата заїзду
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+              - name: checkOut
+                label: Дата виїзду
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+              - name: people
+                label: Кількість людей
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+          - name: calendar
+            type: object
+            hidden: true
+            fields:
+              - name: label
+                type: string
+                hidden: true
+              - name: prevLabel
+                type: string
+                hidden: true
+              - name: nextLabel
+                type: string
+                hidden: true
+          - name: consent
+            label: Згода на обробку даних
+            type: object
+            fields:
+              - name: text
+                label: Текст згоди
+                type: text
+              - name: link
+                label: Посилання на політику
+                type: object
+                fields:
+                  - name: label
+                    label: Текст посилання
+                    type: string
+                  - name: href
+                    type: string
+                    hidden: true
+              - name: empty
+                label: Помилка, якщо галочку не поставлено
+                type: string
+          - name: submit
+            label: Кнопка «Надіслати»
+            type: string
+          - name: closeLabel
+            type: string
+            hidden: true
+          - name: messages
+            label: Повідомлення
+            type: object
+            fields:
+              - name: failure
+                label: Якщо запит не надіслався
+                type: text
+  - name: uk-block8
+    label: УКР · 8. Атмосфера (галерея)
+    type: file
+    path: src/content/uk/block8.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: lightbox
+        type: object
+        hidden: true
+        fields:
+          - name: openLabel
+            type: string
+            hidden: true
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: uk-block9
+    label: УКР · 9. Дозвілля
+    type: file
+    path: src/content/uk/block9.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва картки
+            type: string
+          - name: description
+            label: Опис картки
+            type: text
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+  - name: uk-block10
+    label: УКР · 10. Екскурсії (Explore)
+    type: file
+    path: src/content/uk/block10.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва картки
+            type: string
+          - name: description
+            label: Опис картки
+            type: text
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: uk-block11
+    label: УКР · 11. Відгуки
+    type: file
+    path: src/content/uk/block11.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: reviews
+        label: Відгуки
+        type: object
+        list: true
+        description: Відгуки можна додавати, видаляти й переставляти.
+        fields:
+          - name: name
+            label: Ім'я гостя
+            type: string
+          - name: date
+            label: Дата
+            type: string
+            description: У форматі ДД.ММ.РРРР
+          - name: rating
+            label: Оцінка
+            type: number
+            description: Від 1 до 5 зірок
+            options:
+              min: 1
+              max: 5
+          - name: text
+            label: Текст відгуку
+            type: text
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+          - name: href
+            label: Посилання на всі відгуки в Google
+            type: string
+  - name: uk-block12
+    label: УКР · 12. Питання й відповіді
+    type: file
+    path: src/content/uk/block12.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: items
+        label: Питання
+        type: object
+        list: true
+        description: Питання можна додавати, видаляти й переставляти.
+        fields:
+          - name: question
+            label: Питання
+            type: string
+          - name: answer
+            label: Відповідь
+            type: text
+  - name: uk-block13
+    label: УКР · 13. Контакти
+    type: file
+    path: src/content/uk/block13.json
+    format: json
+    fields:
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: phone
+        label: Картка телефону
+        type: object
+        description: Сам номер — у розділі «Загальне».
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+          - name: icon
+            type: string
+            hidden: true
+      - name: address
+        label: Картка адреси
+        type: object
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+          - name: label
+            label: Адреса
+            type: string
+          - name: icon
+            type: string
+            hidden: true
+      - name: socials
+        label: Картка соцмереж
+        type: object
+        description: Посилання — у розділі «Загальне».
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+          - name: href
+            type: string
+            hidden: true
+      - name: map
+        label: Google-карта
+        type: object
+        fields:
+          - name: title
+            type: string
+            hidden: true
+          - name: src
+            label: Адреса карти для вбудовування
+            type: string
+            description: Google Карти → Поділитися → Вбудувати карту → посилання з src="…"
+  - name: uk-block14
+    label: УКР · 14. Футер
+    type: file
+    path: src/content/uk/block14.json
+    format: json
+    fields:
+      - name: logo
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: tagline
+        label: Текст під логотипом
+        type: text
+      - name: navigation
+        label: Колонка «Навігація»
+        type: object
+        fields:
+          - name: title
+            label: Заголовок колонки
+            type: string
+          - name: links
+            label: Посилання
+            type: object
+            list:
+              min: 6
+              max: 6
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                type: string
+                hidden: true
+      - name: contacts
+        label: Колонка «Контакти»
+        type: object
+        description: Телефон, пошта й соцмережі — у розділі «Загальне».
+        fields:
+          - name: title
+            label: Заголовок колонки
+            type: string
+      - name: booking
+        label: Колонка «Бронювання»
+        type: object
+        fields:
+          - name: title
+            label: Заголовок колонки
+            type: string
+          - name: links
+            label: Посилання
+            type: object
+            list:
+              min: 2
+              max: 2
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                type: string
+                hidden: true
+      - name: copyright
+        label: Копірайт
+        type: string
+      - name: legal
+        label: Документи
+        type: object
+        list:
+          min: 2
+          max: 2
+        fields:
+          - name: label
+            label: Назва документа
+            type: string
+          - name: href
+            type: string
+            hidden: true
+  - name: uk-seo
+    label: УКР · SEO головної сторінки
+    type: file
+    path: src/content/uk/seo.json
+    format: json
+    fields:
+      - name: title
+        label: Заголовок у Google і на вкладці браузера
+        type: string
+        description: До 60 символів
+      - name: description
+        label: Опис у Google
+        type: text
+        description: До 160 символів
+      - name: image
+        label: Картинка для соцмереж
+        type: object
+        fields:
+          - name: src
+            label: Картинка
+            type: image
+            description: JPG 1200×630 px
+            options:
+              media: images
+          - name: alt
+            label: Опис картинки
+            type: string
+      - name: hotel
+        type: object
+        hidden: true
+        fields:
+          - name: name
+            type: string
+            hidden: true
+          - name: street
+            type: string
+            hidden: true
+          - name: locality
+            type: string
+            hidden: true
+          - name: region
+            type: string
+            hidden: true
+          - name: postalCode
+            type: string
+            hidden: true
+          - name: country
+            type: string
+            hidden: true
+          - name: latitude
+            type: number
+            hidden: true
+          - name: longitude
+            type: number
+            hidden: true
+          - name: checkin
+            type: string
+            hidden: true
+          - name: checkout
+            type: string
+            hidden: true
+  - name: uk-privacy
+    label: УКР · Сторінка «Політика конфіденційності»
+    type: file
+    path: src/content/uk/privacy.json
+    format: json
+    fields:
+      - name: seo
+        label: SEO сторінки
+        type: object
+        fields:
+          - name: title
+            label: Заголовок у Google і на вкладці браузера
+            type: string
+            description: До 60 символів
+          - name: description
+            label: Опис у Google
+            type: text
+            description: До 160 символів
+          - name: image
+            label: Картинка для соцмереж
+            type: object
+            fields:
+              - name: src
+                label: Картинка
+                type: image
+                description: JPG 1200×630 px
+                options:
+                  media: images
+              - name: alt
+                label: Опис картинки
+                type: string
+      - name: title
+        label: Заголовок сторінки
+        type: string
+      - name: updated
+        label: Дата оновлення
+        type: string
+        description: "Наприклад «Оновлено: 20 грудня 2026 року»"
+      - name: intro
+        label: Вступ
+        type: text
+      - name: sections
+        label: Розділи
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Заголовок розділу
+            type: string
+          - name: paragraphs
+            label: Абзаци
+            type: text
+            description: Кожен абзац окремо
+            list: true
+          - name: list
+            label: Пункти списку
+            type: text
+            list: true
+          - name: note
+            label: Абзаци після списку
+            type: text
+            list: true
+          - name: links
+            label: Посилання
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                label: Адреса
+                type: string
+  - name: uk-thanks
+    label: УКР · Сторінка подяки
+    type: file
+    path: src/content/uk/thanks.json
+    format: json
+    fields:
+      - name: seo
+        label: SEO сторінки
+        type: object
+        fields:
+          - name: title
+            label: Заголовок у Google і на вкладці браузера
+            type: string
+            description: До 60 символів
+          - name: description
+            label: Опис у Google
+            type: text
+            description: До 160 символів
+          - name: image
+            label: Картинка для соцмереж
+            type: object
+            fields:
+              - name: src
+                label: Картинка
+                type: image
+                description: JPG 1200×630 px
+                options:
+                  media: images
+              - name: alt
+                label: Опис картинки
+                type: string
+      - name: title
+        label: Заголовок
+        type: string
+      - name: text
+        label: Текст
+        type: text
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+          - name: href
+            type: string
+            hidden: true
+  - name: en-block1
+    label: АНГЛ · 1. Головний екран і меню
+    type: file
+    path: src/content/en/block1.json
+    format: json
+    fields:
+      - name: header
+        label: Шапка і меню
+        type: object
+        fields:
+          - name: logo
+            type: object
+            hidden: true
+            fields:
+              - name: src
+                type: string
+                hidden: true
+              - name: alt
+                type: string
+                hidden: true
+          - name: nav
+            label: Пункти меню
+            type: object
+            list:
+              min: 6
+              max: 6
+            description: Ті самі пункти в шапці. Порядок і посилання на блоки фіксовані.
+            fields:
+              - name: label
+                label: Назва пункту
+                type: string
+              - name: href
+                type: string
+                hidden: true
+          - name: menu
+            type: object
+            hidden: true
+            fields:
+              - name: openLabel
+                type: string
+                hidden: true
+              - name: closeLabel
+                type: string
+                hidden: true
+          - name: languages
+            type: object
+            hidden: true
+            fields:
+              - name: uk
+                type: string
+                hidden: true
+              - name: en
+                type: string
+                hidden: true
+          - name: phone
+            type: object
+            hidden: true
+            fields:
+              - name: icon
+                type: string
+                hidden: true
+      - name: hero
+        label: Головний екран
+        type: object
+        fields:
+          - name: location
+            label: Локація
+            type: object
+            fields:
+              - name: label
+                label: Назва місця
+                type: string
+                description: Наприклад ЯБЛУНИЦЯ
+              - name: icon
+                type: string
+                hidden: true
+          - name: title
+            label: Заголовок
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: subtitle
+            label: Підзаголовок
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: features
+            label: Бейджі
+            type: object
+            list:
+              min: 4
+              max: 4
+            description: Чотири бейджі з іконками. Іконки фіксовані.
+            fields:
+              - name: label
+                label: Текст бейджа
+                type: string
+              - name: icon
+                type: string
+                hidden: true
+          - name: booking
+            label: Модуль бронювання
+            type: object
+            fields:
+              - name: title
+                label: Назва модуля
+                type: string
+              - name: src
+                type: string
+                hidden: true
+              - name: popup
+                label: Вікно бронювання
+                type: object
+                fields:
+                  - name: title
+                    label: Заголовок вікна
+                    type: string
+                  - name: ornament
+                    type: object
+                    hidden: true
+                    fields:
+                      - name: src
+                        type: string
+                        hidden: true
+                      - name: alt
+                        type: string
+                        hidden: true
+                  - name: closeLabel
+                    type: string
+                    hidden: true
+      - name: scrollUp
+        type: object
+        hidden: true
+        fields:
+          - name: label
+            type: string
+            hidden: true
+  - name: en-block2
+    label: АНГЛ · 2. Про готель
+    type: file
+    path: src/content/en/block2.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: description
+        label: Опис
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+  - name: en-block3
+    label: АНГЛ · 3. Переваги (Highlights)
+    type: file
+    path: src/content/en/block3.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва картки
+            type: string
+          - name: description
+            label: Опис картки
+            type: text
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: en-block4
+    label: АНГЛ · 4. Номери
+    type: file
+    path: src/content/en/block4.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: badge
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: rooms
+        label: Номери
+        type: object
+        list:
+          min: 3
+          max: 3
+        description: "Фото номерів — у розділі «Фото», у тому ж порядку: Номер 1, 2, 3."
+        fields:
+          - name: tab
+            label: Вкладка
+            type: string
+            description: Напис на перемикачі, наприклад «На 2 особи»
+          - name: title
+            label: Назва номера
+            type: string
+          - name: description
+            label: Опис номера
+            type: text
+          - name: amenities
+            label: Зручності
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Зручність
+                type: string
+              - name: icon
+                label: Іконка
+                type: select
+                options:
+                  values:
+                    - value: /images/icons/amenity-shower.svg
+                      label: Душ
+                    - value: /images/icons/amenity-desk.svg
+                      label: Стіл
+                    - value: /images/icons/amenity-wifi.svg
+                      label: Wi-Fi
+                    - value: /images/icons/amenity-breakfast.svg
+                      label: Сніданок
+                    - value: /images/icons/amenity-towels.svg
+                      label: Рушники
+          - name: price
+            label: Ціна
+            type: string
+            description: Лише число, наприклад 3 500
+          - name: priceUnit
+            label: Підпис до ціни
+            type: string
+            description: Наприклад «грн / особа»
+          - name: button
+            label: Кнопка
+            type: object
+            fields:
+              - name: label
+                label: Напис на кнопці
+                type: string
+              - name: href
+                type: string
+                hidden: true
+  - name: en-block5
+    label: АНГЛ · 5. Пропозиції
+    type: file
+    path: src/content/en/block5.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва пропозиції
+            type: string
+          - name: description
+            label: Опис
+            type: text
+          - name: discount
+            label: Знижка
+            type: string
+            description: Наприклад −20% або 4 ночі
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: en-block6
+    label: АНГЛ · 6. Ресторан
+    type: file
+    path: src/content/en/block6.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: lightbox
+        type: object
+        hidden: true
+        fields:
+          - name: openLabel
+            type: string
+            hidden: true
+          - name: closeLabel
+            type: string
+            hidden: true
+  - name: en-block7
+    label: АНГЛ · 7. Групи і форма запиту
+    type: file
+    path: src/content/en/block7.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: features
+        label: Переваги
+        type: object
+        list:
+          min: 4
+          max: 4
+        fields:
+          - name: icon
+            type: string
+            hidden: true
+          - name: title
+            label: Назва
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: description
+            label: Опис
+            type: text
+      - name: price
+        label: Ціна
+        type: object
+        fields:
+          - name: value
+            label: Ціна
+            type: string
+            description: Лише число, наприклад 1 600
+          - name: unit
+            label: Підпис до ціни
+            type: string
+            description: Наприклад «грн / особа»
+      - name: buttons
+        label: Кнопки
+        type: object
+        fields:
+          - name: availability
+            label: Кнопка запиту
+            type: object
+            fields:
+              - name: label
+                label: Напис на кнопці
+                type: string
+              - name: href
+                type: string
+                hidden: true
+          - name: presentation
+            label: Кнопка презентації
+            type: object
+            description: Сам PDF — у розділі «Загальне».
+            fields:
+              - name: label
+                label: Напис на кнопці
+                type: string
+      - name: request
+        label: Форма запиту
+        type: object
+        fields:
+          - name: action
+            type: string
+            hidden: true
+          - name: thanks
+            type: string
+            hidden: true
+          - name: ornament
+            type: object
+            hidden: true
+            fields:
+              - name: src
+                type: string
+                hidden: true
+              - name: alt
+                type: string
+                hidden: true
+          - name: title
+            label: Заголовок форми
+            type: text
+            description: "Новий рядок — Enter: так рядок переноситься на сайті."
+          - name: fields
+            label: Поля форми
+            type: object
+            fields:
+              - name: name
+                label: Ім'я
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+              - name: phone
+                label: Телефон
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+                  - name: invalid
+                    label: Помилка, якщо номер неповний
+                    type: string
+              - name: checkIn
+                label: Дата заїзду
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+              - name: checkOut
+                label: Дата виїзду
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+              - name: people
+                label: Кількість людей
+                type: object
+                fields:
+                  - name: label
+                    label: Назва поля
+                    type: string
+                  - name: placeholder
+                    label: Підказка в порожньому полі
+                    type: string
+                  - name: empty
+                    label: Помилка, якщо поле не заповнене
+                    type: string
+          - name: calendar
+            type: object
+            hidden: true
+            fields:
+              - name: label
+                type: string
+                hidden: true
+              - name: prevLabel
+                type: string
+                hidden: true
+              - name: nextLabel
+                type: string
+                hidden: true
+          - name: consent
+            label: Згода на обробку даних
+            type: object
+            fields:
+              - name: text
+                label: Текст згоди
+                type: text
+              - name: link
+                label: Посилання на політику
+                type: object
+                fields:
+                  - name: label
+                    label: Текст посилання
+                    type: string
+                  - name: href
+                    type: string
+                    hidden: true
+              - name: empty
+                label: Помилка, якщо галочку не поставлено
+                type: string
+          - name: submit
+            label: Кнопка «Надіслати»
+            type: string
+          - name: closeLabel
+            type: string
+            hidden: true
+          - name: messages
+            label: Повідомлення
+            type: object
+            fields:
+              - name: failure
+                label: Якщо запит не надіслався
+                type: text
+  - name: en-block8
+    label: АНГЛ · 8. Атмосфера (галерея)
+    type: file
+    path: src/content/en/block8.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: lightbox
+        type: object
+        hidden: true
+        fields:
+          - name: openLabel
+            type: string
+            hidden: true
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: en-block9
+    label: АНГЛ · 9. Дозвілля
+    type: file
+    path: src/content/en/block9.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: slider
+        type: object
+        hidden: true
+        fields:
+          - name: prevLabel
+            type: string
+            hidden: true
+          - name: nextLabel
+            type: string
+            hidden: true
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва картки
+            type: string
+          - name: description
+            label: Опис картки
+            type: text
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+  - name: en-block10
+    label: АНГЛ · 10. Екскурсії (Explore)
+    type: file
+    path: src/content/en/block10.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: cards
+        label: Картки
+        type: object
+        list: true
+        description: Картки можна додавати, видаляти й переставляти.
+        fields:
+          - name: title
+            label: Назва картки
+            type: string
+          - name: description
+            label: Опис картки
+            type: text
+          - name: image
+            label: Фото картки
+            type: object
+            fields:
+              - name: src
+                label: Фото
+                type: image
+                description: Будь-якого розміру й пропорцій — сайт сам обріже під формат. Головне в кадрі тримайте ближче до центру.
+                options:
+                  media: images
+              - name: alt
+                label: Опис фото
+                type: string
+                description: Що зображено на фото. Читають незрячі й Google.
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+  - name: en-block11
+    label: АНГЛ · 11. Відгуки
+    type: file
+    path: src/content/en/block11.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: reviews
+        label: Відгуки
+        type: object
+        list: true
+        description: Відгуки можна додавати, видаляти й переставляти.
+        fields:
+          - name: name
+            label: Ім'я гостя
+            type: string
+          - name: date
+            label: Дата
+            type: string
+            description: У форматі ДД.ММ.РРРР
+          - name: rating
+            label: Оцінка
+            type: number
+            description: Від 1 до 5 зірок
+            options:
+              min: 1
+              max: 5
+          - name: text
+            label: Текст відгуку
+            type: text
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+          - name: href
+            label: Посилання на всі відгуки в Google
+            type: string
+  - name: en-block12
+    label: АНГЛ · 12. Питання й відповіді
+    type: file
+    path: src/content/en/block12.json
+    format: json
+    fields:
+      - name: ornament
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: items
+        label: Питання
+        type: object
+        list: true
+        description: Питання можна додавати, видаляти й переставляти.
+        fields:
+          - name: question
+            label: Питання
+            type: string
+          - name: answer
+            label: Відповідь
+            type: text
+  - name: en-block13
+    label: АНГЛ · 13. Контакти
+    type: file
+    path: src/content/en/block13.json
+    format: json
+    fields:
+      - name: title
+        label: Заголовок блоку
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: subtitle
+        label: Текст під заголовком
+        type: text
+        description: "Новий рядок — Enter: так рядок переноситься на сайті."
+      - name: phone
+        label: Картка телефону
+        type: object
+        description: Сам номер — у розділі «Загальне».
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+          - name: icon
+            type: string
+            hidden: true
+      - name: address
+        label: Картка адреси
+        type: object
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+          - name: label
+            label: Адреса
+            type: string
+          - name: icon
+            type: string
+            hidden: true
+      - name: socials
+        label: Картка соцмереж
+        type: object
+        description: Посилання — у розділі «Загальне».
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+          - name: href
+            type: string
+            hidden: true
+      - name: map
+        label: Google-карта
+        type: object
+        fields:
+          - name: title
+            type: string
+            hidden: true
+          - name: src
+            label: Адреса карти для вбудовування
+            type: string
+            description: Google Карти → Поділитися → Вбудувати карту → посилання з src="…"
+  - name: en-block14
+    label: АНГЛ · 14. Футер
+    type: file
+    path: src/content/en/block14.json
+    format: json
+    fields:
+      - name: logo
+        type: object
+        hidden: true
+        fields:
+          - name: src
+            type: string
+            hidden: true
+          - name: alt
+            type: string
+            hidden: true
+      - name: tagline
+        label: Текст під логотипом
+        type: text
+      - name: navigation
+        label: Колонка «Навігація»
+        type: object
+        fields:
+          - name: title
+            label: Заголовок колонки
+            type: string
+          - name: links
+            label: Посилання
+            type: object
+            list:
+              min: 6
+              max: 6
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                type: string
+                hidden: true
+      - name: contacts
+        label: Колонка «Контакти»
+        type: object
+        description: Телефон, пошта й соцмережі — у розділі «Загальне».
+        fields:
+          - name: title
+            label: Заголовок колонки
+            type: string
+      - name: booking
+        label: Колонка «Бронювання»
+        type: object
+        fields:
+          - name: title
+            label: Заголовок колонки
+            type: string
+          - name: links
+            label: Посилання
+            type: object
+            list:
+              min: 2
+              max: 2
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                type: string
+                hidden: true
+      - name: copyright
+        label: Копірайт
+        type: string
+      - name: legal
+        label: Документи
+        type: object
+        list:
+          min: 2
+          max: 2
+        fields:
+          - name: label
+            label: Назва документа
+            type: string
+          - name: href
+            type: string
+            hidden: true
+  - name: en-seo
+    label: АНГЛ · SEO головної сторінки
+    type: file
+    path: src/content/en/seo.json
+    format: json
+    fields:
+      - name: title
+        label: Заголовок у Google і на вкладці браузера
+        type: string
+        description: До 60 символів
+      - name: description
+        label: Опис у Google
+        type: text
+        description: До 160 символів
+      - name: image
+        label: Картинка для соцмереж
+        type: object
+        fields:
+          - name: src
+            label: Картинка
+            type: image
+            description: JPG 1200×630 px
+            options:
+              media: images
+          - name: alt
+            label: Опис картинки
+            type: string
+      - name: hotel
+        type: object
+        hidden: true
+        fields:
+          - name: name
+            type: string
+            hidden: true
+          - name: street
+            type: string
+            hidden: true
+          - name: locality
+            type: string
+            hidden: true
+          - name: region
+            type: string
+            hidden: true
+          - name: postalCode
+            type: string
+            hidden: true
+          - name: country
+            type: string
+            hidden: true
+          - name: latitude
+            type: number
+            hidden: true
+          - name: longitude
+            type: number
+            hidden: true
+          - name: checkin
+            type: string
+            hidden: true
+          - name: checkout
+            type: string
+            hidden: true
+  - name: en-privacy
+    label: АНГЛ · Сторінка «Політика конфіденційності»
+    type: file
+    path: src/content/en/privacy.json
+    format: json
+    fields:
+      - name: seo
+        label: SEO сторінки
+        type: object
+        fields:
+          - name: title
+            label: Заголовок у Google і на вкладці браузера
+            type: string
+            description: До 60 символів
+          - name: description
+            label: Опис у Google
+            type: text
+            description: До 160 символів
+          - name: image
+            label: Картинка для соцмереж
+            type: object
+            fields:
+              - name: src
+                label: Картинка
+                type: image
+                description: JPG 1200×630 px
+                options:
+                  media: images
+              - name: alt
+                label: Опис картинки
+                type: string
+      - name: title
+        label: Заголовок сторінки
+        type: string
+      - name: updated
+        label: Дата оновлення
+        type: string
+        description: "Наприклад «Оновлено: 20 грудня 2026 року»"
+      - name: intro
+        label: Вступ
+        type: text
+      - name: sections
+        label: Розділи
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Заголовок розділу
+            type: string
+          - name: paragraphs
+            label: Абзаци
+            type: text
+            description: Кожен абзац окремо
+            list: true
+          - name: list
+            label: Пункти списку
+            type: text
+            list: true
+          - name: note
+            label: Абзаци після списку
+            type: text
+            list: true
+          - name: links
+            label: Посилання
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                label: Адреса
+                type: string
+  - name: en-thanks
+    label: АНГЛ · Сторінка подяки
+    type: file
+    path: src/content/en/thanks.json
+    format: json
+    fields:
+      - name: seo
+        label: SEO сторінки
+        type: object
+        fields:
+          - name: title
+            label: Заголовок у Google і на вкладці браузера
+            type: string
+            description: До 60 символів
+          - name: description
+            label: Опис у Google
+            type: text
+            description: До 160 символів
+          - name: image
+            label: Картинка для соцмереж
+            type: object
+            fields:
+              - name: src
+                label: Картинка
+                type: image
+                description: JPG 1200×630 px
+                options:
+                  media: images
+              - name: alt
+                label: Опис картинки
+                type: string
+      - name: title
+        label: Заголовок
+        type: string
+      - name: text
+        label: Текст
+        type: text
+      - name: button
+        label: Кнопка
+        type: object
+        fields:
+          - name: label
+            label: Напис на кнопці
+            type: string
+          - name: href
+            type: string
+            hidden: true

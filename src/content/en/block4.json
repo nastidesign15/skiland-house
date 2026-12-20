@@ -1,69 +1,117 @@
 {
-  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
-  "badge": { "src": "/images/ornament-badge.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-warm-small.webp",
+    "alt": ""
+  },
+  "badge": {
+    "src": "/images/ornament-badge.webp",
+    "alt": ""
+  },
   "title": "Choose your space",
   "subtitle": "For a romantic trip, a family weekend or a getaway with friends — choose the room that's just right for your company.",
-  "slider": { "prevLabel": "Previous photo", "nextLabel": "Next photo" },
+  "slider": {
+    "prevLabel": "Previous photo",
+    "nextLabel": "Next photo"
+  },
   "rooms": [
     {
       "tab": "For 2 guests",
       "title": "Double room",
       "description": "A cozy private space to rest after mountain walks and recharge before new experiences.",
-      "photos": [
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" },
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" },
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" }
-      ],
       "amenities": [
-        { "label": "Private bathroom with shower", "icon": "/images/icons/amenity-shower.svg" },
-        { "label": "Wi-Fi and TV", "icon": "/images/icons/amenity-wifi.svg" },
-        { "label": "Towels and toiletries", "icon": "/images/icons/amenity-towels.svg" },
-        { "label": "Breakfast", "icon": "/images/icons/amenity-breakfast.svg" },
-        { "label": "Desk, wardrobe and balcony", "icon": "/images/icons/amenity-desk.svg" }
+        {
+          "label": "Private bathroom with shower",
+          "icon": "/images/icons/amenity-shower.svg"
+        },
+        {
+          "label": "Wi-Fi and TV",
+          "icon": "/images/icons/amenity-wifi.svg"
+        },
+        {
+          "label": "Towels and toiletries",
+          "icon": "/images/icons/amenity-towels.svg"
+        },
+        {
+          "label": "Breakfast",
+          "icon": "/images/icons/amenity-breakfast.svg"
+        },
+        {
+          "label": "Desk, wardrobe and balcony",
+          "icon": "/images/icons/amenity-desk.svg"
+        }
       ],
       "price": "3 500",
       "priceUnit": "UAH / person",
-      "button": { "label": "Check availability", "href": "#book" }
+      "button": {
+        "label": "Check availability",
+        "href": "#book"
+      }
     },
     {
       "tab": "For 3 guests",
       "title": "Triple room",
       "description": "A convenient choice for a small group or family, where everyone has a place to rest after a day in the mountains.",
-      "photos": [
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" },
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" },
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" }
-      ],
       "amenities": [
-        { "label": "Private bathroom with shower", "icon": "/images/icons/amenity-shower.svg" },
-        { "label": "Wi-Fi and TV", "icon": "/images/icons/amenity-wifi.svg" },
-        { "label": "Towels and toiletries", "icon": "/images/icons/amenity-towels.svg" },
-        { "label": "Breakfast", "icon": "/images/icons/amenity-breakfast.svg" },
-        { "label": "Desk, wardrobe and balcony", "icon": "/images/icons/amenity-desk.svg" }
+        {
+          "label": "Private bathroom with shower",
+          "icon": "/images/icons/amenity-shower.svg"
+        },
+        {
+          "label": "Wi-Fi and TV",
+          "icon": "/images/icons/amenity-wifi.svg"
+        },
+        {
+          "label": "Towels and toiletries",
+          "icon": "/images/icons/amenity-towels.svg"
+        },
+        {
+          "label": "Breakfast",
+          "icon": "/images/icons/amenity-breakfast.svg"
+        },
+        {
+          "label": "Desk, wardrobe and balcony",
+          "icon": "/images/icons/amenity-desk.svg"
+        }
       ],
-      "price": "3 500",
+      "price": "3 700",
       "priceUnit": "UAH / person",
-      "button": { "label": "Check availability", "href": "#book" }
+      "button": {
+        "label": "Check availability",
+        "href": "#book"
+      }
     },
     {
       "tab": "For 4 guests",
       "title": "Quadruple room",
       "description": "A room for a family or a group of friends to get together and relax after a busy day in the Carpathians.",
-      "photos": [
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" },
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" },
-        { "src": "/images/room-1.webp", "alt": "Beds with white linen and bedside lamps in a SkilandHouse room" }
-      ],
       "amenities": [
-        { "label": "Private bathroom with shower", "icon": "/images/icons/amenity-shower.svg" },
-        { "label": "Wi-Fi and TV", "icon": "/images/icons/amenity-wifi.svg" },
-        { "label": "Towels and toiletries", "icon": "/images/icons/amenity-towels.svg" },
-        { "label": "Breakfast", "icon": "/images/icons/amenity-breakfast.svg" },
-        { "label": "Desk, wardrobe and balcony", "icon": "/images/icons/amenity-desk.svg" }
+        {
+          "label": "Private bathroom with shower",
+          "icon": "/images/icons/amenity-shower.svg"
+        },
+        {
+          "label": "Wi-Fi and TV",
+          "icon": "/images/icons/amenity-wifi.svg"
+        },
+        {
+          "label": "Towels and toiletries",
+          "icon": "/images/icons/amenity-towels.svg"
+        },
+        {
+          "label": "Breakfast",
+          "icon": "/images/icons/amenity-breakfast.svg"
+        },
+        {
+          "label": "Desk, wardrobe and balcony",
+          "icon": "/images/icons/amenity-desk.svg"
+        }
       ],
-      "price": "3 500",
+      "price": "4 000",
       "priceUnit": "UAH / person",
-      "button": { "label": "Check availability", "href": "#book" }
+      "button": {
+        "label": "Check availability",
+        "href": "#book"
+      }
     }
   ]
 }

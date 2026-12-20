@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import ThankYou from '../../components/ThankYou.astro';
 import Block14 from '../../components/Block14.astro';
 import BookingPopup from '../../components/BookingPopup.astro';
-import thanks from '../../content/en/thanks.json';
-import block1 from '../../content/en/block1.json';
-import block14 from '../../content/en/block14.json';
+import { getContent } from '../../content';
+
+const { thanks, block1, block14 } = await getContent('en');
 ---
 
 <Base lang="en" seo={thanks.seo}>

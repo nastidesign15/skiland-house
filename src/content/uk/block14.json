@@ -1,38 +1,63 @@
 {
-  "logo": { "src": "/images/logo.webp", "alt": "SkilandHouse" },
+  "logo": {
+    "src": "/images/logo.webp",
+    "alt": "SkilandHouse"
+  },
   "tagline": "Відпочинок серед карпатської природи в Яблуниці.",
   "navigation": {
     "title": "НАВІГАЦІЯ",
     "links": [
-      { "label": "Про готель", "href": "#about" },
-      { "label": "Номери", "href": "#rooms" },
-      { "label": "Відпочинок", "href": "#leisure" },
-      { "label": "Для груп", "href": "#groups" },
-      { "label": "Відгуки гостей", "href": "#reviews" },
-      { "label": "Контакти", "href": "#contacts" }
+      {
+        "label": "Про готель",
+        "href": "#about"
+      },
+      {
+        "label": "Номери",
+        "href": "#rooms"
+      },
+      {
+        "label": "Відпочинок",
+        "href": "#leisure"
+      },
+      {
+        "label": "Для груп",
+        "href": "#groups"
+      },
+      {
+        "label": "Відгуки гостей",
+        "href": "#reviews"
+      },
+      {
+        "label": "Контакти",
+        "href": "#contacts"
+      }
     ]
   },
   "contacts": {
-    "title": "КОНТАКТИ",
-    "links": [
-      { "label": "+380 67 836 90 99", "href": "tel:+380678369099" },
-      { "label": "skilendjablunica@gmail.com", "href": "mailto:skilendjablunica@gmail.com" }
-    ],
-    "socials": [
-      { "label": "Instagram", "href": "https://www.instagram.com/skilandhouse_yablunytsia/", "icon": "/images/icons/instagram.svg" },
-      { "label": "Telegram", "href": "", "icon": "/images/icons/telegram.svg" }
-    ]
+    "title": "КОНТАКТИ"
   },
   "booking": {
     "title": "БРОНЮВАННЯ",
     "links": [
-      { "label": "Перевірити вільні дати", "href": "#book" },
-      { "label": "Групове бронювання", "href": "#groups" }
+      {
+        "label": "Перевірити вільні дати",
+        "href": "#book"
+      },
+      {
+        "label": "Групове бронювання",
+        "href": "#groups"
+      }
     ]
   },
   "copyright": "© SkilandHouse. Усі права захищені.",
   "legal": [
-    { "label": "Політика конфіденційності", "href": "/ua/privacy-policy/" },
-    { "label": "Договір оферти", "href": "" }
+    {
+      "label": "Політика конфіденційності",
+      "href": "/ua/privacy-policy/"
+    },
+    {
+      "label": "Договір оферти",
+      "href": ""
+    }
   ]
 }

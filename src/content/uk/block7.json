@@ -1,5 +1,8 @@
 {
-  "ornament": { "src": "/images/ornament-cream.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-cream.webp",
+    "alt": ""
+  },
   "title": "Карпати, які об'єднують",
   "subtitle": "Шукаєте місце для шкільної поїздки, туристичної групи, спільного виїзду команди чи зустрічі однодумців?\nУ SkilandHouse можна поєднати проживання, харчування та спільне дозвілля в одному місці.",
   "features": [
@@ -24,32 +27,66 @@
       "description": "Мальовнича територія серед карпатської природи підходить для ретритів і групових зустрічей."
     }
   ],
-  "mobilePhoto": { "src": "/images/groups-mobile.webp", "alt": "Група гостей обідає в ресторані SkilandHouse" },
-  "photos": [
-    { "src": "/images/groups-1.webp", "alt": "Гості грають у сніжки біля засніжених ялинок" },
-    { "src": "/images/groups-2.webp", "alt": "Дівчина стріляє з лука на зимовій території" }
-  ],
-  "price": { "value": "1 600", "unit": "грн / особа" },
+  "price": {
+    "value": "1 600",
+    "unit": "грн / особа"
+  },
   "buttons": {
-    "availability": { "label": "Перевірити доступність", "href": "#request" },
-    "presentation": { "label": "Завантажити презентацію", "href": "/files/skilandhouse-groups.pdf" }
+    "availability": {
+      "label": "Перевірити доступність",
+      "href": "#request"
+    },
+    "presentation": {
+      "label": "Завантажити презентацію"
+    }
   },
   "request": {
     "action": "https://script.google.com/macros/s/AKfycbwnQt9ULW3ZR2ML5H2m5gLamoYY87S6sfPSBUzt9h9DRrwdnUDOLSRyqzrynuYjoCfl/exec",
     "thanks": "/ua/thank-you/",
-    "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+    "ornament": {
+      "src": "/images/ornament-warm-small.webp",
+      "alt": ""
+    },
     "title": "Запит на групове\nпроживання",
     "fields": {
-      "name": { "label": "Ім'я та прізвище", "placeholder": "Ваше ім'я та прізвище", "empty": "Введіть ім'я та прізвище" },
-      "phone": { "label": "Номер телефону", "placeholder": "+380", "empty": "Введіть номер телефону", "invalid": "Введіть повний номер телефону" },
-      "checkIn": { "label": "Дата заїзду", "placeholder": "дд.мм.рррр", "empty": "Оберіть дату заїзду" },
-      "checkOut": { "label": "Дата виїзду", "placeholder": "дд.мм.рррр", "empty": "Оберіть дату виїзду" },
-      "people": { "label": "Кількість людей", "placeholder": "Вкажіть кількість", "empty": "Вкажіть кількість людей" }
+      "name": {
+        "label": "Ім'я та прізвище",
+        "placeholder": "Ваше ім'я та прізвище",
+        "empty": "Введіть ім'я та прізвище"
+      },
+      "phone": {
+        "label": "Номер телефону",
+        "placeholder": "+380",
+        "empty": "Введіть номер телефону",
+        "invalid": "Введіть повний номер телефону"
+      },
+      "checkIn": {
+        "label": "Дата заїзду",
+        "placeholder": "дд.мм.рррр",
+        "empty": "Оберіть дату заїзду"
+      },
+      "checkOut": {
+        "label": "Дата виїзду",
+        "placeholder": "дд.мм.рррр",
+        "empty": "Оберіть дату виїзду"
+      },
+      "people": {
+        "label": "Кількість людей",
+        "placeholder": "Вкажіть кількість",
+        "empty": "Вкажіть кількість людей"
+      }
     },
-    "calendar": { "label": "Вибір дати", "prevLabel": "Попередній місяць", "nextLabel": "Наступний місяць" },
+    "calendar": {
+      "label": "Вибір дати",
+      "prevLabel": "Попередній місяць",
+      "nextLabel": "Наступний місяць"
+    },
     "consent": {
       "text": "Я даю згоду на обробку персональних даних відповідно до",
-      "link": { "label": "Політики конфіденційності", "href": "/ua/privacy-policy/" },
+      "link": {
+        "label": "Політики конфіденційності",
+        "href": "/ua/privacy-policy/"
+      },
       "empty": "Підтвердьте згоду, щоб надіслати запит"
     },
     "submit": "Надіслати запит",

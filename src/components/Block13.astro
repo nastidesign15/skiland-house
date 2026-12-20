@@ -1,9 +1,9 @@
 ---
-import type contentType from '../content/uk/block13.json';
+import type { Content } from '../content';
 import Button from './Button.astro';
 
 interface Props {
-  content: typeof contentType;
+  content: Content['block13'];
 }
 
 const { content } = Astro.props;

@@ -1,34 +1,18 @@
 {
-  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-warm-small.webp",
+    "alt": ""
+  },
   "title": "Місце, куди хочеться\nповертатися",
   "subtitle": "Відкрийте для себе простір SkilandHouse — місце, де комфорт, природа та деталі створюють особливий настрій.",
-  "slider": { "prevLabel": "Попереднє фото", "nextLabel": "Наступне фото" },
-  "lightbox": { "openLabel": "Збільшити фото" },
-  "photos": [
-    { "src": "/images/atmosphere-1.webp", "full": "/images/atmosphere-1-full.webp", "alt": "Рецепція та хол SkilandHouse з червоними диванами" },
-    { "src": "/images/atmosphere-6.webp", "full": "/images/atmosphere-6-full.webp", "alt": "Дівчина на терасі дивиться на карпатський ліс" },
-    { "src": "/images/atmosphere-9.webp", "full": "/images/atmosphere-9-full.webp", "alt": "Басейн просто неба з підсвіткою ввечері" },
-    { "src": "/images/atmosphere-20.webp", "full": "/images/atmosphere-20-full.webp", "alt": "Номер із двома зсунутими ліжками та яскравою стіною" },
-    { "src": "/images/atmosphere-5.webp", "full": "/images/atmosphere-5-full.webp", "alt": "Обідня зала з білими столами та теплими гірляндами" },
-    { "src": "/images/atmosphere-11.webp", "full": "/images/atmosphere-11-full.webp", "alt": "Дівчина відпочиває в сауні" },
-    { "src": "/images/atmosphere-16.webp", "full": "/images/atmosphere-16-full.webp", "alt": "Дівчата грають у бадмінтон на галявині" },
-    { "src": "/images/atmosphere-21.webp", "full": "/images/atmosphere-21-full.webp", "alt": "Номер із трьома ліжками та виходом на балкон" },
-    { "src": "/images/atmosphere-2.webp", "full": "/images/atmosphere-2-full.webp", "alt": "Хол готелю з червоними диванами та каміном" },
-    { "src": "/images/atmosphere-7.webp", "full": "/images/atmosphere-7-full.webp", "alt": "Дівчина сидить на перилах дерев'яної тераси" },
-    { "src": "/images/atmosphere-13.webp", "full": "/images/atmosphere-13-full.webp", "alt": "Накритий стіл із лавами в дерев'яній кімнаті" },
-    { "src": "/images/atmosphere-22.webp", "full": "/images/atmosphere-22-full.webp", "alt": "Номер із телевізором, шафою та робочим столом" },
-    { "src": "/images/atmosphere-10.webp", "full": "/images/atmosphere-10-full.webp", "alt": "Басейн просто неба біля дерев'яного будинку" },
-    { "src": "/images/atmosphere-4.webp", "full": "/images/atmosphere-4-full.webp", "alt": "Барна стійка з червоними стільцями" },
-    { "src": "/images/atmosphere-18.webp", "full": "/images/atmosphere-18-full.webp", "alt": "Балкон готелю з гірляндою ввечері" },
-    { "src": "/images/atmosphere-24.webp", "full": "/images/atmosphere-24-full.webp", "alt": "Номер з одним ліжком, столом і балконом" },
-    { "src": "/images/atmosphere-12.webp", "full": "/images/atmosphere-12-full.webp", "alt": "Дерев'яна сауна з відром і ковшем" },
-    { "src": "/images/atmosphere-8.webp", "full": "/images/atmosphere-8-full.webp", "alt": "Дівчина спирається на перила дерев'яної тераси" },
-    { "src": "/images/atmosphere-17.webp", "full": "/images/atmosphere-17-full.webp", "alt": "Зелена галявина з лавками та сценою серед ялин" },
-    { "src": "/images/atmosphere-23.webp", "full": "/images/atmosphere-23-full.webp", "alt": "Окреме ліжко та телевізор у номері" },
-    { "src": "/images/atmosphere-15.webp", "full": "/images/atmosphere-15-full.webp", "alt": "Дерев'яна кімната відпочинку з білою фігурою оленя" },
-    { "src": "/images/atmosphere-19.webp", "full": "/images/atmosphere-19-full.webp", "alt": "Балкон із видом на ліс" },
-    { "src": "/images/atmosphere-14.webp", "full": "/images/atmosphere-14-full.webp", "alt": "Дерев'яна кімната з накритим столом і лавами" },
-    { "src": "/images/atmosphere-25.webp", "full": "/images/atmosphere-25-full.webp", "alt": "Умивальник у ванній кімнаті з косметичними засобами" }
-  ],
-  "button": { "label": "Зателефонувати", "href": "tel:+380678369099" }
+  "slider": {
+    "prevLabel": "Попереднє фото",
+    "nextLabel": "Наступне фото"
+  },
+  "lightbox": {
+    "openLabel": "Збільшити фото"
+  },
+  "button": {
+    "label": "Зателефонувати"
+  }
 }

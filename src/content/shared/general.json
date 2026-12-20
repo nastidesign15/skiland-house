@@ -1,0 +1,20 @@
+{
+  "phone": {
+    "display": "+380 67 836 90 99",
+    "number": "+380678369099"
+  },
+  "email": "skilendjablunica@gmail.com",
+  "socials": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/skilandhouse_yablunytsia/",
+      "icon": "/images/icons/instagram.svg"
+    },
+    {
+      "label": "Telegram",
+      "href": "",
+      "icon": "/images/icons/telegram.svg"
+    }
+  ],
+  "presentation": "/files/skilandhouse-groups.pdf"
+}

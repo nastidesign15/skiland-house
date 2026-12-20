@@ -1,5 +1,8 @@
 {
-  "ornament": { "src": "/images/ornament-cream.webp", "alt": "" },
+  "ornament": {
+    "src": "/images/ornament-cream.webp",
+    "alt": ""
+  },
   "title": "Impressions you want to return to",
   "subtitle": "The best stories about a holiday come from those who have already stayed with us. Read our guests' reviews and find out what they value about SkilandHouse.",
   "reviews": [
@@ -22,5 +25,8 @@
       "text": "“A great option for a holiday with a large group. Being able to arrange accommodation and meals in one place makes the trip much easier. I liked the atmosphere, the spacious grounds and the extra leisure options.”"
     }
   ],
-  "button": { "label": "Read all reviews on Google", "href": "https://www.google.com/travel/search?q=skilandhouse%20yablunytsia&hl=en&gl=ua&ts=CAEaRwopEicyJTB4NDczNzE5MmUyMGY0ZTRhYjoweDc1NDgyZTUwMzY0YjQ0ODMSGhIUCgcI6w8QAxgBEgcI6w8QAxgCGAEyAhAA&qs=MhNDZ29JZzRtdHNvUEtpNlIxRUFFOAJCCQmDREs2UC5IdQ&ap=ugEHcmV2aWV3cw" }
+  "button": {
+    "label": "Read all reviews on Google",
+    "href": "https://www.google.com/travel/search?q=skilandhouse%20yablunytsia&hl=en&gl=ua&ts=CAEaRwopEicyJTB4NDczNzE5MmUyMGY0ZTRhYjoweDc1NDgyZTUwMzY0YjQ0ODMSGhIUCgcI6w8QAxgBEgcI6w8QAxgCGAEyAhAA&qs=MhNDZ29JZzRtdHNvUEtpNlIxRUFFOAJCCQmDREs2UC5IdQ&ap=ugEHcmV2aWV3cw"
+  }
 }

@@ -1,10 +1,10 @@
 ---
-import type contentType from '../content/uk/block7.json';
+import type { Content } from '../content';
 import Button from './Button.astro';
 import GroupRequest from './GroupRequest.astro';
 
 interface Props {
-  content: typeof contentType;
+  content: Content['block7'];
 }
 
 const { content } = Astro.props;
