@@ -35,7 +35,7 @@
     "presentation": { "label": "Download presentation", "href": "/files/skilandhouse-groups.pdf" }
   },
   "request": {
-    "action": "https://script.google.com/macros/s/AKfycbxT4ScstXTLPsR2rS5gwnKAiYLlAw4x_mhnZjUs3xATevHLm07csGMAdOjcIo6NaV5R9Q/exec",
+    "action": "https://script.google.com/macros/s/AKfycbwnQt9ULW3ZR2ML5H2m5gLamoYY87S6sfPSBUzt9h9DRrwdnUDOLSRyqzrynuYjoCfl/exec",
     "thanks": "/en/thank-you/",
     "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
     "title": "Group stay request",
