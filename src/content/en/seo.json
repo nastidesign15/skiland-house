@@ -1,0 +1,20 @@
+{
+  "title": "SkilandHouse Hotel in Yablunytsia, Carpathians — 8 km from Bukovel",
+  "description": "Hotel in Yablunytsia, 8 km from Bukovel: cozy rooms with breakfast, restaurant, wood-fired sauna, summer pool and free parking. Book online.",
+  "image": {
+    "src": "/images/og-en.jpg",
+    "alt": "SkilandHouse hotel in Yablunytsia in winter"
+  },
+  "hotel": {
+    "name": "SkilandHouse",
+    "street": "342a Horishkiv St",
+    "locality": "Yablunytsia",
+    "region": "Ivano-Frankivsk Oblast",
+    "postalCode": "78592",
+    "country": "UA",
+    "latitude": 48.3056488,
+    "longitude": 24.4447669,
+    "checkin": "14:00",
+    "checkout": "12:00"
+  }
+}

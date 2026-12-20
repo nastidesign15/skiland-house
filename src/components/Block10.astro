@@ -1,0 +1,128 @@
+---
+import type contentType from '../content/uk/block10.json';
+import Button from './Button.astro';
+
+interface Props {
+  content: typeof contentType;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="explore" id="explore">
+  <div class="container explore__inner">
+    <img class="ornament" src={content.ornament.src} alt={content.ornament.alt} width="234" height="42" loading="lazy" />
+    <h2 class="explore__title heading-section">{content.title}</h2>
+    <p class="explore__subtitle body-lead">{content.subtitle}</p>
+
+    <ul class="explore__cards">
+      {content.cards.map((card) => (
+        <li class="media-card">
+          <img class="media-card__image" src={card.image.src} alt={card.image.alt} width="1300" height="956" loading="lazy" />
+          <div class="media-card__overlay overlay-card">
+            <h3 class="heading-card">{card.title}</h3>
+            <p class="media-card__description body-base">{card.description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <Button href={content.button.href}>{content.button.label}</Button>
+  </div>
+</section>
+
+<style>
+  .explore {
+    padding-block: var(--section-padding);
+  }
+
+  .explore__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .explore__title,
+  .explore__subtitle {
+    margin-top: var(--space-40);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Перенос рядка задано в тексті, як у макеті */
+  .explore__title {
+    max-width: 22.5em;
+    white-space: pre-line;
+  }
+
+  .explore__subtitle {
+    max-width: 37.5em;
+  }
+
+  .explore__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-20);
+    width: 100%;
+    margin-block: calc(var(--space-40) + var(--space-20));
+  }
+
+  /* Компонент MediaCard/Large з UI-кіта */
+  .media-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-20);
+  }
+
+  /* Формат із макета: фото будь-якого розміру обрізається по центру */
+  .media-card__image {
+    width: 100%;
+    aspect-ratio: 1300 / 956;
+    object-fit: cover;
+  }
+
+  .media-card__overlay {
+    position: absolute;
+    inset: auto 0 0;
+    color: var(--color-cream);
+    padding: var(--space-17) var(--space-20);
+    border-radius: var(--radius-10);
+  }
+
+  .media-card__description {
+    max-width: 33.75em;
+    min-height: 2lh;
+    margin-top: var(--space-6);
+  }
+
+  /* Телефон: картки одна під одною */
+  @media (width < 768px) {
+    .explore__title {
+      margin-top: var(--gap-ornament-title);
+    }
+
+    .explore__subtitle {
+      margin-top: var(--gap-title-text);
+    }
+
+    .explore__cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      margin-block: var(--gap-text-content) var(--gap-content-button);
+    }
+
+    .media-card__image {
+      aspect-ratio: 350 / 285;
+    }
+
+    .media-card__overlay {
+      padding: 1rem;
+    }
+
+    .media-card__description {
+      margin-top: 0.25rem;
+      font-size: var(--text-body-mobile);
+      line-height: var(--leading-body-mobile);
+    }
+  }
+</style>

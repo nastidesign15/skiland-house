@@ -1,0 +1,56 @@
+---
+import '@fontsource-variable/onest';
+import '../styles/variables.css';
+import '../styles/global.css';
+import Reveal from '../components/Reveal.astro';
+import { pathWithoutLang, slugs } from '../languages';
+
+interface Props {
+  lang: 'uk' | 'en';
+  seo: { title: string; description: string; image: { src: string; alt: string } };
+}
+
+const { lang, seo } = Astro.props;
+const base = Astro.site ?? Astro.url;
+const path = pathWithoutLang(Astro.url.pathname);
+const urlFor = (code: 'uk' | 'en') => new URL(`/${slugs[code]}${path}`, base).href;
+const imageUrl = new URL(seo.image.src, base).href;
+const locales = { uk: 'uk_UA', en: 'en_US' };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={urlFor(lang)} />
+    <link rel="alternate" hreflang="uk" href={urlFor('uk')} />
+    <link rel="alternate" hreflang="en" href={urlFor('en')} />
+    <link rel="alternate" hreflang="x-default" href={urlFor('uk')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SkilandHouse" />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={urlFor(lang)} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.image.alt} />
+    <meta property="og:locale" content={locales[lang]} />
+    <meta property="og:locale:alternate" content={locales[lang === 'uk' ? 'en' : 'uk']} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#263b32" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <Reveal />
+  </body>
+</html>

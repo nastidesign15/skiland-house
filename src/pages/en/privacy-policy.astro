@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PrivacyPolicy from '../../components/PrivacyPolicy.astro';
+import Block14 from '../../components/Block14.astro';
+import BookingPopup from '../../components/BookingPopup.astro';
+import privacy from '../../content/en/privacy.json';
+import block1 from '../../content/en/block1.json';
+import block14 from '../../content/en/block14.json';
+---
+
+<Base lang="en" seo={privacy.seo}>
+  <PrivacyPolicy lang="en" header={block1.header} content={privacy} />
+  <Block14 lang="en" content={block14} />
+  <BookingPopup content={block1.hero.booking} />
+</Base>

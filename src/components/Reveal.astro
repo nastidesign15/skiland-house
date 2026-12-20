@@ -1,0 +1,86 @@
+---
+// М'яка поява блоків при скролі: зсув знизу й прозорість. Картки в сітках з'являються по черзі.
+// Стан до появи задає лише скрипт, тому без JavaScript увесь вміст видно одразу
+---
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const SHIFT = 30;
+  const DURATION = 0.6;
+  const STAGGER = 0.1;
+
+  // Сітки: по черзі з'являються їхні елементи
+  const grids = [
+    '.about__gallery > *',
+    '.slider__track > *',
+    '.restaurant__row > *',
+    '.groups__features > *',
+    '.groups__photos > .groups__photo, .price-card, .groups__side-photo',
+    '.explore__cards > *',
+    '.reviews__cards > *',
+    '.faq__list > *',
+    '.footer__top > *',
+  ].join(', ');
+
+  // Решта елементів блоків з'являється цілком. Головний екран видно одразу, тому його тут немає
+  const blocks = 'main > section:not(.hero) > .container > *, .policy__text > *, .footer__bottom';
+
+  // Стрілки й крапки слайдера лише проявляються: їхнє положення задано через translate
+  const controls = '.slider__arrow, .slider__dots';
+
+  // Те, що вже на екрані під час завантаження, не ховаємо, щоб воно не блимало
+  const isOffscreen = (el: Element) => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return top >= innerHeight || bottom <= 0;
+  };
+
+  const reveal = (elements: Element[], from: gsap.TweenVars, stagger = 0) => {
+    const targets = elements.filter(isOffscreen);
+    if (!targets.length) return;
+
+    gsap.set(targets, from);
+    ScrollTrigger.batch(targets, {
+      // clamp: елементи внизу сторінки теж з'являться, навіть якщо не піднімуться до 85% екрана
+      start: 'clamp(top 85%)',
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          ...('y' in from && { y: 0 }),
+          opacity: (_: number, el: Element) => opacities.get(el) ?? 1,
+          duration: DURATION,
+          ease: 'power2.out',
+          stagger,
+          clearProps: 'all',
+        }),
+    });
+  };
+
+  // Власна прозорість елемента зі стилів (наприклад, у карти)
+  const opacities = new Map<Element, number>();
+  const find = (selector: string) => {
+    const elements = [...document.querySelectorAll(selector)];
+    elements.forEach((el) => opacities.set(el, Number(getComputedStyle(el).opacity)));
+    return elements;
+  };
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const cards = find(grids);
+    const hidden = { y: SHIFT, opacity: 0 };
+
+    // Кожен блок має власну чергу, щоб картки сусідніх блоків не чекали одна на одну
+    document.querySelectorAll('main > section, .footer').forEach((section) =>
+      reveal(cards.filter((card) => section.contains(card)), hidden, STAGGER)
+    );
+    reveal(find(blocks).filter((block) => !cards.some((card) => block.contains(card))), hidden);
+    reveal(find(controls), { opacity: 0 });
+
+    // Висота сторінки змінюється (питання, модуль бронювання, фото) — перераховуємо точки появи
+    const observer = new ResizeObserver(() => ScrollTrigger.refresh(true));
+    observer.observe(document.body);
+    return () => observer.disconnect();
+  });
+</script>

@@ -1,0 +1,125 @@
+---
+import type contentType from '../content/uk/block9.json';
+import Slider from './Slider.astro';
+
+interface Props {
+  content: typeof contentType;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="leisure" id="leisure">
+  <div class="container leisure__inner">
+    <img class="ornament" src={content.ornament.src} alt={content.ornament.alt} width="215" height="48" loading="lazy" />
+    <h2 class="leisure__title heading-section">{content.title}</h2>
+    <p class="leisure__subtitle body-lead">{content.subtitle}</p>
+
+    <Slider labels={content.slider}>
+      {content.cards.map((card) => (
+        <li class="media-card">
+          <img class="media-card__image" src={card.image.src} alt={card.image.alt} width="854" height="918" loading="lazy" />
+          <div class="media-card__overlay overlay-card">
+            <h3 class="heading-card">{card.title}</h3>
+            <p class="media-card__description body-base">{card.description}</p>
+          </div>
+        </li>
+      ))}
+    </Slider>
+  </div>
+</section>
+
+<style>
+  /* Знизу враховано власний відступ слайдера (60), разом — 100 */
+  .leisure {
+    --slider-dots-gap: calc(var(--space-40) + var(--space-20) + var(--space-10));
+    padding-block: var(--section-padding) var(--space-40);
+    color: var(--color-cream);
+    background: var(--color-forest);
+  }
+
+  .leisure__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .leisure__title,
+  .leisure__subtitle {
+    margin-top: var(--space-40);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .leisure__title {
+    max-width: 12em;
+  }
+
+  .leisure__subtitle {
+    max-width: 30.5em;
+  }
+
+  /* Компонент MediaCard/Small з UI-кіта */
+  .media-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-20);
+    scroll-snap-align: start;
+  }
+
+  /* Формат із макета: фото будь-якого розміру обрізається по центру */
+  .media-card__image {
+    width: 100%;
+    aspect-ratio: 854 / 918;
+    object-fit: cover;
+  }
+
+  .media-card__overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--space-17) var(--space-20);
+    border-radius: var(--radius-10);
+  }
+
+  .media-card__description {
+    min-height: 2lh;
+    margin-top: var(--space-6);
+    white-space: pre-line;
+  }
+
+  /* Телефон: як у Section/Highlights — свайп без стрілок, праворуч видно край наступної картки */
+  @media (width < 768px) {
+    .leisure {
+      --slider-arrows: none;
+      --slider-column: min(100% - 2.5rem, 22rem);
+      --slider-gap: 1.25rem;
+      --slider-bleed: var(--container-padding);
+      --slider-margin: var(--gap-text-content) 0;
+      --slider-dots-gap: 1.5rem;
+      padding-block: var(--section-padding);
+    }
+
+    .leisure__title {
+      margin-top: var(--gap-ornament-title);
+    }
+
+    .leisure__subtitle {
+      margin-top: var(--gap-title-text);
+    }
+
+    .media-card__image {
+      aspect-ratio: 349 / 406;
+    }
+
+    .media-card__overlay {
+      padding: 1rem;
+    }
+
+    .media-card__description {
+      margin-top: 0.25rem;
+      font-size: var(--text-body-mobile);
+      line-height: var(--leading-body-mobile);
+      white-space: normal;
+    }
+  }
+</style>

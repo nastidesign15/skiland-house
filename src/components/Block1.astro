@@ -1,0 +1,659 @@
+---
+import type content from '../content/uk/block1.json';
+import { pathWithoutLang, slugs } from '../languages';
+
+interface Props {
+  lang: 'uk' | 'en';
+  content: typeof content;
+}
+
+const { lang, content: { header, hero } } = Astro.props;
+const path = pathWithoutLang(Astro.url.pathname);
+// Бейджі — по два в рядку, щоб відстань між ними не залежала від довжини тексту
+const featureRows = [hero.features.slice(0, 2), hero.features.slice(2)];
+---
+
+<header class="header overlay-header">
+  <div class="container header__inner">
+    <a class="header__logo" href={`/${slugs[lang]}/`}>
+      <img src={header.logo.src} alt={header.logo.alt} width="105" height="47" />
+    </a>
+
+    <nav class="header__nav body-base">
+      {header.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="header__lang body-base">
+      <a href={`/${slugs.uk}${path}`} lang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>{header.languages.uk}</a>/<a href={`/${slugs.en}${path}`} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>{header.languages.en}</a>
+    </div>
+
+    <div class="header__socials">
+      {header.socials.map((item) => (
+        <a href={item.href || undefined} aria-label={item.label}>
+          <img src={item.icon} alt="" width="27" height="27" />
+        </a>
+      ))}
+    </div>
+
+    <a class="phone-button label-phone" href={header.phone.href}>
+      <img src={header.phone.icon} alt="" width="16" height="16" />
+      {header.phone.label}
+    </a>
+
+    <button class="header__burger" type="button" aria-label={header.menu.openLabel} aria-haspopup="dialog">
+      <svg class="menu-icon" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <path d="M4.3 19H33.7"></path>
+        <path d="M4.3 19H33.7"></path>
+        <path d="M4.3 19H33.7"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<dialog class="menu">
+  <div class="container menu__top">
+    <a class="header__logo" href={`/${slugs[lang]}/`}>
+      <img src={header.logo.src} alt={header.logo.alt} width="105" height="47" />
+    </a>
+    <button class="menu__close" type="button" aria-label={header.menu.closeLabel}>
+      <svg class="menu-icon" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <path d="M4.3 19H33.7"></path>
+        <path d="M4.3 19H33.7"></path>
+        <path d="M4.3 19H33.7"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="container menu__body">
+    <nav class="menu__nav heading-card">
+      {header.nav.map((item, i) => <a class="menu__item" style={`--i: ${i}`} href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="menu__row menu__item" style={`--i: ${header.nav.length}`}>
+      <div class="header__lang body-base">
+        <a href={`/${slugs.uk}${path}`} lang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>{header.languages.uk}</a>/<a href={`/${slugs.en}${path}`} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>{header.languages.en}</a>
+      </div>
+      <div class="header__socials">
+        {header.socials.map((item) => (
+          <a href={item.href || undefined} aria-label={item.label}>
+            <img src={item.icon} alt="" width="27" height="27" />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <a class="phone-button label-phone menu__item" style={`--i: ${header.nav.length + 1}`} href={header.phone.href}>
+      <img src={header.phone.icon} alt="" width="16" height="16" />
+      {header.phone.label}
+    </a>
+  </div>
+</dialog>
+
+<section class="hero" style={`--hero-photo: url("${hero.background.src}")`}>
+  <img class="hero__bg" src={hero.background.src} alt={hero.background.alt} width="2560" height="1578" fetchpriority="high" />
+
+  <div class="container hero__inner">
+    <p class="hero__location caption-meta">
+      <img src={hero.location.icon} alt="" width="17" height="17" />
+      {hero.location.label}
+    </p>
+    <h1 class="hero__title heading-hero">{hero.title}</h1>
+    <p class="hero__subtitle body-lead">{hero.subtitle}</p>
+
+    <div class="hero__features">
+      {featureRows.map((row) => (
+        <ul class="hero__features-row">
+          {row.map((item) => (
+            <li class="feature-badge caption-badge">
+              <img src={item.icon} alt="" width="20" height="18" />
+              {item.label}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+
+    <div class="booking" id="booking">
+      <div class="booking__window">
+        <iframe class="booking__frame" src={hero.booking.src} title={hero.booking.title}></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const header = document.querySelector('.header');
+  const update = () => header?.classList.toggle('is-scrolled', window.scrollY > 0);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+
+  // Мобільне меню. Esc працює сам; на широкому екрані меню не потрібне
+  const menu = document.querySelector<HTMLDialogElement>('.menu')!;
+  document.querySelector('.header__burger')!.addEventListener('click', () => menu.showModal());
+  menu.querySelector('.menu__close')!.addEventListener('click', () => menu.close());
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
+  window.matchMedia('(width >= 1150px)').addEventListener('change', () => menu.close());
+
+  // Модуль бронювання розкривається, коли з ним працюють, щоб було видно календар і номери.
+  // Клік усередині iframe сторінці не видно, але фокус при цьому переходить на нього
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const booking = document.querySelector<HTMLElement>('.booking')!;
+  const frame = document.querySelector('.booking__frame');
+
+  // Відкритий модуль виступає за головну секцію: на стільки ж відсуваємо наступний блок
+  const toggleBooking = (open: boolean) => {
+    booking.classList.toggle('is-open', open);
+    const openHeight = parseFloat(getComputedStyle(booking, '::before').height);
+    const overhang = booking.getBoundingClientRect().top + openHeight - hero.getBoundingClientRect().bottom;
+    hero.style.marginBottom = open ? `${Math.max(0, overhang)}px` : '';
+  };
+
+  window.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (document.activeElement === frame) toggleBooking(true);
+    });
+  });
+  document.addEventListener('click', () => toggleBooking(false));
+  window.addEventListener('resize', () => toggleBooking(booking.classList.contains('is-open')));
+
+  // Після розкриття докручуємо сторінку, щоб модуль було видно повністю
+  const bookingWindow = document.querySelector('.booking__window');
+  bookingWindow?.addEventListener('transitionend', () => {
+    if (booking.classList.contains('is-open')) bookingWindow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    color: var(--color-cream);
+    transition: background-color 0.3s;
+  }
+
+  .header.is-scrolled {
+    background-color: var(--color-forest);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-10);
+    white-space: nowrap;
+  }
+
+  .header img,
+  .hero__location img,
+  .feature-badge img {
+    flex-shrink: 0;
+  }
+
+  .header__logo,
+  .header__lang,
+  .header__socials,
+  .phone-button {
+    flex-shrink: 0;
+  }
+
+  .header__nav {
+    display: flex;
+    flex: 0 1 47em;
+    justify-content: space-between;
+    gap: var(--space-10);
+    margin-left: auto;
+  }
+
+  /* Лінія під посиланням виїжджає зліва направо й так само заїжджає назад */
+  :is(.header__nav, .menu__nav) a {
+    position: relative;
+  }
+
+  :is(.header__nav, .menu__nav) a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 calc(-1 * var(--space-4));
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  :is(.header__nav, .menu__nav) a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* На сенсорному екрані наведення немає: лінія не «залипає» після дотику */
+  @media (hover: hover) {
+    :is(.header__nav, .menu__nav) a:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .header__lang {
+    margin-left: calc(var(--space-40) + var(--space-10));
+  }
+
+  .header__lang a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: var(--space-6);
+  }
+
+  .header__socials {
+    display: flex;
+    gap: var(--space-16);
+    margin-left: var(--space-20);
+  }
+
+  /* Компонент PhoneButton з UI-кіта */
+  .phone-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-left: var(--space-26);
+    padding: calc(var(--space-4) * 2) var(--space-16);
+    color: var(--color-forest);
+    background: var(--color-cream);
+    border-radius: var(--radius-28);
+  }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    color: var(--color-cream);
+    transition: margin-bottom 0.3s ease;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: var(--section-padding);
+    padding-top: calc(var(--section-padding) + var(--space-26) + var(--space-6));
+    padding-left: var(--space-5);
+  }
+
+  .hero__location {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+  }
+
+  .hero__title {
+    max-width: 20.8em;
+    margin-top: var(--space-16);
+  }
+
+  .hero__subtitle {
+    max-width: 31.75em;
+    margin-top: var(--space-16);
+  }
+
+  .hero__features {
+    display: grid;
+    gap: var(--space-26);
+    margin-top: var(--space-40);
+  }
+
+  .hero__features-row {
+    display: flex;
+    gap: var(--space-10);
+  }
+
+  /* Модуль бронювання EasyMS. Його висоту задано вручну: сам модуль її не повідомляє */
+  .booking {
+    --booking-height: 8.25rem;
+    --booking-height-open: min(40rem, 80vh);
+    position: relative;
+    width: calc(100% + var(--space-5));
+    height: var(--booking-height);
+    margin-top: calc(var(--section-padding) + var(--space-40)); /* 140px */
+    margin-left: calc(-1 * var(--space-5));
+  }
+
+  /* Невидима мірка: з неї скрипт бере висоту відкритого модуля */
+  .booking::before {
+    content: '';
+    position: absolute;
+    height: var(--booking-height-open);
+    visibility: hidden;
+  }
+
+  .booking__window {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    overflow: hidden;
+    background: white;
+    border-radius: var(--radius-20);
+    transition: height 0.3s ease;
+    scroll-margin-block: calc(var(--section-padding) - var(--space-10)) var(--space-20);
+  }
+
+  .booking.is-open .booking__window {
+    height: var(--booking-height-open);
+  }
+
+  /* Ховає білу рамку 8px навколо вмісту модуля */
+  .booking__frame {
+    display: block;
+    width: calc(100% + 1rem);
+    height: calc(100% + 1rem);
+    margin: -0.5rem;
+    border: 0;
+  }
+
+  /* Компонент FeatureBadge з UI-кіта */
+  .feature-badge {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-4) * 2);
+    padding: var(--space-6) var(--space-17);
+    background: var(--overlay-badge);
+    backdrop-filter: blur(calc(var(--space-4) / 2));
+    border-radius: var(--radius-22);
+  }
+
+  /* Мобільне меню на весь екран */
+  .header__burger {
+    display: none;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: opacity 0s var(--menu-duration);
+  }
+
+  /* Поки меню відкрите або закривається, видно лише його власну іконку, інакше вони накладаються */
+  :global(html:has(.menu[open])) .header__burger {
+    opacity: 0;
+    transition: none;
+  }
+
+  /* Три риски перетворюються на хрестик: крайні сходяться до центру й повертаються, середня зникає */
+  .menu-icon {
+    display: block;
+    fill: none;
+    stroke: var(--color-cream);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .menu-icon path {
+    transform-origin: 19px 19px;
+    transition: 0.4s ease;
+    transition-property: transform, opacity;
+  }
+
+  .menu-icon path:first-child {
+    transform: translateY(-10.8px) rotate(0deg);
+  }
+
+  .menu-icon path:last-child {
+    transform: translateY(10.8px) rotate(0deg);
+  }
+
+  .menu[open] .menu-icon path:first-child {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  .menu[open] .menu-icon path:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu[open] .menu-icon path:last-child {
+    transform: translateY(0) rotate(-45deg);
+  }
+
+  .header,
+  .menu {
+    --menu-duration: 0.4s;
+  }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    overflow-y: auto;
+    color: var(--color-cream);
+    background-color: transparent;
+    border: 0;
+    transition: var(--menu-duration) ease allow-discrete;
+    transition-property: background-color, display, overlay;
+  }
+
+  .menu::backdrop {
+    background: none;
+  }
+
+  .menu[open] {
+    background-color: var(--color-forest);
+  }
+
+  /* Пункти з'являються один за одним, а зникають разом */
+  .menu__item {
+    opacity: 0;
+    translate: 0 1rem;
+    transition: 0.25s ease;
+    transition-property: opacity, translate;
+  }
+
+  .menu[open] .menu__item {
+    opacity: 1;
+    translate: 0;
+    transition-duration: 0.45s;
+    transition-delay: calc(0.1s + var(--i) * 0.05s);
+  }
+
+  /* Звідки починається рух під час відкриття */
+  @starting-style {
+    .menu[open] {
+      background-color: transparent;
+    }
+
+    .menu[open] .menu__item {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+
+    .menu[open] .menu-icon path:first-child {
+      transform: translateY(-10.8px) rotate(0deg);
+    }
+
+    .menu[open] .menu-icon path:nth-child(2) {
+      opacity: 1;
+    }
+
+    .menu[open] .menu-icon path:last-child {
+      transform: translateY(10.8px) rotate(0deg);
+    }
+  }
+
+  .menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-10);
+  }
+
+  .menu__body {
+    display: grid;
+    gap: 2.5rem;
+    justify-items: center;
+    padding-block: 2rem;
+  }
+
+  .menu__nav {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+    text-align: center;
+    font-size: 1.5rem;
+  }
+
+  .menu__row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .menu :is(.header__lang, .header__socials, .phone-button) {
+    margin-left: 0;
+  }
+
+  /* Сторінка позаду не скролиться */
+  :global(html:has(.menu[open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header,
+    .menu {
+      --menu-duration: 0s;
+    }
+
+    .menu[open] .menu__item,
+    .menu__item,
+    .menu-icon path,
+    :is(.header__nav, .menu__nav) a::after {
+      transition: none;
+    }
+  }
+
+  /* Повна шапка вужче не вміщається */
+  @media (width < 1150px) {
+    .header :is(.header__nav, .header__lang, .header__socials, .phone-button) {
+      display: none;
+    }
+
+    .header__burger {
+      display: block;
+    }
+  }
+
+  /* Мобільний макет (390px): усі розміри — цілі пікселі */
+  @media (width < 768px) {
+    .header,
+    .menu,
+    .hero {
+      --container-padding: 1.25rem;
+    }
+
+    .header__inner,
+    .menu__top {
+      height: 4.25rem;
+      padding-block: 0;
+    }
+
+    .header__logo img {
+      width: 4.6875rem;
+      height: 2.125rem;
+      object-fit: contain;
+    }
+
+    /* Фото зменшене, щоб будівлю було видно між бейджами й модулем: зверху його продовжує колір неба, знизу — сніг із того самого фото */
+    .hero {
+      background:
+        linear-gradient(rgb(20 74 126) 50%, transparent 50%),
+        var(--hero-photo) 0 100% / cover;
+    }
+
+    .hero__bg {
+      top: 17.5%;
+      height: 74.5%;
+      object-position: 54.5% 0;
+      mask-image: linear-gradient(#000 88%, transparent);
+    }
+
+    .hero__inner {
+      padding: 5.8125rem 0 3.75rem;
+    }
+
+    .hero__location {
+      padding-block: 0;
+      font-size: 0.625rem;
+      line-height: 0.875rem;
+    }
+
+    .hero__location img {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    .hero__title {
+      max-width: none;
+      margin: 1.5625rem -1rem 0 0; /* рядок заголовка в макеті трохи ширший за контейнер */
+      font-size: clamp(1.5rem, 7.7vw, 2.75rem);
+      font-size: round(down, clamp(1.5rem, 7.7vw, 2.75rem), 1px);
+    }
+
+    .hero__subtitle {
+      max-width: 20rem;
+      margin-top: 1.1875rem;
+      font-size: 0.875rem;
+      line-height: 1.125rem;
+    }
+
+    /* Порядок бейджів у мобільному макеті інший, ніж на десктопі */
+    .hero__features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9375rem 0.625rem;
+      margin-block: 1.625rem 12.5rem;
+    }
+
+    .hero__features-row {
+      display: contents;
+    }
+
+    .hero__features-row:last-child .feature-badge:first-child {
+      order: 1;
+    }
+
+    .hero__features-row:first-child .feature-badge:last-child {
+      order: 2;
+    }
+
+    .hero__features-row:last-child .feature-badge:last-child {
+      order: 3;
+    }
+
+    .feature-badge {
+      gap: 0.25rem;
+      height: 1.875rem;
+      padding: 0 0.625rem;
+      font-size: 0.75rem;
+    }
+
+    .feature-badge img {
+      width: 1rem;
+      height: 0.875rem;
+      object-fit: contain;
+    }
+
+    .booking {
+      --booking-height: 15.5rem;
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  /* На вужчих телефонах бейджі теж стають по два в рядок */
+  @media (width < 390px) {
+    .feature-badge {
+      padding-inline: 0.5rem;
+      font-size: 0.6875rem;
+    }
+  }
+</style>

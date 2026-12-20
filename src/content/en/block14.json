@@ -1,0 +1,38 @@
+{
+  "logo": { "src": "/images/logo.webp", "alt": "SkilandHouse" },
+  "tagline": "A holiday surrounded by Carpathian nature in Yablunytsia.",
+  "navigation": {
+    "title": "NAVIGATION",
+    "links": [
+      { "label": "About", "href": "#about" },
+      { "label": "Rooms", "href": "#rooms" },
+      { "label": "Leisure", "href": "#leisure" },
+      { "label": "For Groups", "href": "#groups" },
+      { "label": "Guest Reviews", "href": "#reviews" },
+      { "label": "Contacts", "href": "#contacts" }
+    ]
+  },
+  "contacts": {
+    "title": "CONTACTS",
+    "links": [
+      { "label": "+380 67 836 90 99", "href": "tel:+380678369099" },
+      { "label": "skilendjablunica@gmail.com", "href": "mailto:skilendjablunica@gmail.com" }
+    ],
+    "socials": [
+      { "label": "Instagram", "href": "https://www.instagram.com/skilandhouse_yablunytsia/", "icon": "/images/icons/instagram.svg" },
+      { "label": "Telegram", "href": "", "icon": "/images/icons/telegram.svg" }
+    ]
+  },
+  "booking": {
+    "title": "BOOKING",
+    "links": [
+      { "label": "Check available dates", "href": "#book" },
+      { "label": "Group booking", "href": "#groups" }
+    ]
+  },
+  "copyright": "© SkilandHouse. All rights reserved.",
+  "legal": [
+    { "label": "Privacy Policy", "href": "/en/privacy-policy/" },
+    { "label": "Public Offer Agreement", "href": "" }
+  ]
+}

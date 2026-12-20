@@ -1,0 +1,139 @@
+---
+import type contentType from '../content/uk/block5.json';
+import Button from './Button.astro';
+import Slider from './Slider.astro';
+
+interface Props {
+  content: typeof contentType;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="offers" id="offers">
+  <div class="container offers__inner">
+    <img class="ornament" src={content.ornament.src} alt={content.ornament.alt} width="215" height="48" loading="lazy" />
+    <h2 class="offers__title heading-section">{content.title}</h2>
+    <p class="offers__subtitle body-lead">{content.subtitle}</p>
+
+    <Slider labels={content.slider} arrows="light">
+      {content.cards.map((card) => (
+        <li class="offer-card">
+          <img class="offer-card__image" src={card.image.src} alt={card.image.alt} width="854" height="948" loading="lazy" />
+          <p class="offer-card__discount display-price">{card.discount}</p>
+          <div class="offer-card__overlay overlay-card">
+            <h3 class="heading-card">{card.title}</h3>
+            <p class="offer-card__description body-base">{card.description}</p>
+          </div>
+        </li>
+      ))}
+    </Slider>
+
+    <Button href={content.button.href}>{content.button.label}</Button>
+  </div>
+</section>
+
+<style>
+  .offers {
+    --slider-dots-gap: calc(var(--space-40) + var(--space-20) + var(--space-4));
+    padding-block: var(--section-padding);
+    color: var(--color-cream);
+    background: var(--color-forest);
+  }
+
+  .offers__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .offers__title,
+  .offers__subtitle {
+    margin-top: var(--space-40);
+    text-align: center;
+  }
+
+  /* Перенос рядка задано в тексті, як у макеті */
+  .offers__title {
+    max-width: 15.5em;
+    text-wrap: balance;
+    white-space: pre-line;
+  }
+
+  .offers__subtitle {
+    max-width: 30.5em;
+  }
+
+  /* Компонент OfferCard з UI-кіта */
+  .offer-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-20);
+    scroll-snap-align: start;
+  }
+
+  /* Формат із макета: фото будь-якого розміру обрізається по центру */
+  .offer-card__image {
+    width: 100%;
+    aspect-ratio: 854 / 948;
+    object-fit: cover;
+  }
+
+  .offer-card__discount {
+    position: absolute;
+    top: calc(var(--space-20) + var(--space-10));
+    right: calc(var(--space-20) + var(--space-10));
+  }
+
+  .offer-card__overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--space-17) var(--space-20);
+    border-radius: var(--radius-10);
+  }
+
+  .offer-card__description {
+    min-height: 2lh;
+    margin-top: var(--space-6);
+  }
+
+  /* Телефон: як у блоці 3 — картки в один рядок, свайп без стрілок, праворуч видно край наступної */
+  @media (width < 768px) {
+    .offers {
+      --slider-arrows: none;
+      --slider-column: min(100% - 2.5rem, 22rem);
+      --slider-gap: 1.25rem;
+      --slider-bleed: var(--container-padding);
+      --slider-margin: var(--gap-text-content) var(--gap-content-button);
+      --slider-dots-gap: 1.5rem;
+    }
+
+    .offers__title {
+      margin-top: var(--gap-ornament-title);
+    }
+
+    .offers__subtitle {
+      margin-top: var(--gap-title-text);
+    }
+
+    .offer-card__image {
+      aspect-ratio: 349 / 406;
+    }
+
+    .offer-card__discount {
+      top: 1.25rem;
+      right: 1.25rem;
+      font-size: 3rem;
+    }
+
+    .offer-card__overlay {
+      padding: 1rem;
+    }
+
+    .offer-card__description {
+      margin-top: 0.25rem;
+      font-size: var(--text-body-mobile);
+      line-height: var(--leading-body-mobile);
+    }
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+// Вікно перегляду фото, одне на сторінку. Відкривається кліком на будь-який елемент з data-lightbox="шлях до фото"
+interface Props {
+  closeLabel: string;
+}
+
+const { closeLabel } = Astro.props;
+---
+
+<dialog class="lightbox">
+  <img class="lightbox__image" alt="" />
+  <button class="lightbox__close" type="button" aria-label={closeLabel}>
+    <img src="/images/icons/close.svg" alt="" width="55" height="55" />
+  </button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const image = dialog.querySelector<HTMLImageElement>('.lightbox__image')!;
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((trigger) => {
+    const src = trigger.dataset.lightbox!;
+
+    // Завантажуємо велике фото заздалегідь, щоб вікно відкривалося без затримки
+    trigger.addEventListener('pointerenter', () => (new Image().src = src), { once: true });
+
+    trigger.addEventListener('click', async () => {
+      image.src = src;
+      image.alt = trigger.querySelector('img')?.alt ?? '';
+      await image.decode().catch(() => {});
+      if (!dialog.open) dialog.showModal();
+    });
+  });
+
+  // Закриття: хрестик або клік поза фото (Esc працює сам)
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== image) dialog.close();
+  });
+</script>
+
+<style>
+  .lightbox {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    overflow: visible;
+    background: none;
+    border: 0;
+    opacity: 0;
+    scale: 0.95;
+    transition: 0.3s allow-discrete;
+    transition-property: opacity, scale, display, overlay;
+  }
+
+  .lightbox[open] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .lightbox::backdrop {
+    background: color-mix(in srgb, var(--color-forest) 80%, transparent);
+    opacity: 0;
+    transition: 0.3s allow-discrete;
+    transition-property: opacity, display, overlay;
+  }
+
+  .lightbox[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    .lightbox[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .lightbox__image {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: var(--radius-20);
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: var(--space-16);
+    right: var(--space-16);
+  }
+
+  /* Телефон: менша кнопка закриття, зона натискання лишається 44px */
+  @media (width < 768px) {
+    .lightbox__close {
+      top: 0.75rem;
+      right: 0.75rem;
+    }
+
+    .lightbox__close::before {
+      content: '';
+      position: absolute;
+      inset: -0.25rem;
+    }
+
+    .lightbox__close img {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+
+  /* Сторінка позаду не скролиться */
+  :global(html:has(.lightbox[open])) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+</style>

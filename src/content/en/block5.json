@@ -1,0 +1,33 @@
+{
+  "ornament": { "src": "/images/ornament-cream.webp", "alt": "" },
+  "title": "More reasons\nfor a Carpathian getaway",
+  "subtitle": "Explore current SkilandHouse offers — from seasonal deals to special terms for service members, veterans and their families.",
+  "slider": { "prevLabel": "Previous card", "nextLabel": "Next card" },
+  "cards": [
+    {
+      "title": "For combat veterans",
+      "description": "Special accommodation and holiday terms for combat veterans.",
+      "discount": "−15%",
+      "image": { "src": "/images/offers-1.webp", "alt": "Ukrainian serviceman against the winter Carpathians" }
+    },
+    {
+      "title": "For families of the fallen",
+      "description": "Special accommodation terms for the families of fallen defenders.",
+      "discount": "−25%",
+      "image": { "src": "/images/offers-2.webp", "alt": "Woman hugging two children with snowy mountains behind them" }
+    },
+    {
+      "title": "For Plast scouts",
+      "description": "A special discount on accommodation and leisure for members of the Plast movement.",
+      "discount": "−20%",
+      "image": { "src": "/images/offers-3.webp", "alt": "Scouts with backpacks outside SkilandHouse hotel" }
+    },
+    {
+      "title": "For families of the 118th Brigade",
+      "description": "Free accommodation with breakfast for the families of service members and veterans.",
+      "discount": "4 nights",
+      "image": { "src": "/images/offers-4.webp", "alt": "Family with two children against the snowy Carpathians" }
+    }
+  ],
+  "button": { "label": "Call us", "href": "tel:+380678369099" }
+}

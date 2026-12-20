@@ -1,0 +1,64 @@
+---
+// Стрілка справа знизу: кожне натискання гортає на попередній блок. На головному екрані схована
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button class="scroll-up" type="button" aria-label={label}>
+  <img src="/images/icons/arrow-next.svg" alt="" width="55" height="55" />
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.scroll-up')!;
+  const blocks = [...document.querySelectorAll<HTMLElement>('main > section, .footer')];
+
+  // Блок, до якого сторінка зараз гортається: швидкі натискання рахуємо від нього
+  let target = -1;
+  let timer = 0;
+
+  // Поточний блок — той, що посередині екрана
+  const getCurrent = () => blocks.findLastIndex((block) => block.getBoundingClientRect().top <= window.innerHeight / 2);
+
+  const update = () => {
+    button.classList.toggle('is-visible', getCurrent() > 0);
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (target = -1), 150);
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+
+  button.addEventListener('click', () => {
+    target = Math.max(0, (target >= 0 ? target : getCurrent()) - 1);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = target === 0 ? 0 : blocks[target].getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+  });
+</script>
+
+<style>
+  /* Компонент SliderArrow (Accent) з UI-кіта, повернутий угору */
+  .scroll-up {
+    position: fixed;
+    right: var(--space-20);
+    bottom: var(--space-20);
+    z-index: 9;
+    border-radius: 50%;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    transition-property: opacity, visibility;
+  }
+
+  .scroll-up.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .scroll-up img {
+    rotate: -90deg;
+  }
+</style>

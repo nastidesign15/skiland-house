@@ -1,0 +1,161 @@
+{
+  "seo": {
+    "title": "Privacy Policy | SkilandHouse",
+    "description": "What personal data SkilandHouse collects for bookings and group requests, and how we use and protect it.",
+    "image": {
+      "src": "/images/og-en.jpg",
+      "alt": "SkilandHouse hotel in Yablunytsia in winter"
+    }
+  },
+  "title": "Privacy Policy",
+  "updated": "Last updated: 20 December 2026",
+  "intro": "This policy explains what personal data we receive through the SkilandHouse website, why we need it and what rights you have. We process data in accordance with the Law of Ukraine “On Personal Data Protection”.",
+  "sections": [
+    {
+      "title": "1. Who processes your data",
+      "paragraphs": [
+        "The data controller is Svit Taboriv LLC (ТОВ «Світ таборів») (“we”), SkilandHouse hotel: 342a Horishkiv St, Yablunytsia, 78592, Ukraine.",
+        "Phone: +380 67 836 90 99",
+        "Email: skilendjablunica@gmail.com"
+      ],
+      "list": [],
+      "note": [],
+      "links": []
+    },
+    {
+      "title": "2. What data we collect",
+      "paragraphs": [],
+      "list": [
+        "Group stay request form: full name, phone number, check-in and check-out dates, number of people.",
+        "Online booking module: name, phone number, email, dates, selected room, number of guests and any special requests you leave.",
+        "Enquiries by phone, email or social media: contact details and information you choose to share.",
+        "Technical data: IP address, browser and device type, time of visit. The server hosting the website may record these automatically."
+      ],
+      "note": [
+        "The form and the booking module on the website do not ask for bank card details. Please do not include health information or other sensitive data in your special requests."
+      ],
+      "links": []
+    },
+    {
+      "title": "3. Why we need this data",
+      "paragraphs": [],
+      "list": [
+        "to reply to your request and check room availability;",
+        "to make, change or cancel a booking;",
+        "to contact you about your stay;",
+        "to meet legal requirements, including accounting;",
+        "to keep the website running and secure."
+      ],
+      "note": [
+        "We do not use your data for marketing messages without your separate consent."
+      ],
+      "links": []
+    },
+    {
+      "title": "4. Legal grounds",
+      "paragraphs": [
+        "We process data on the basis of your consent, to enter into and perform an accommodation contract, and to fulfil our legal obligations.",
+        "You give consent for a group request by ticking the box in the form. You can withdraw it at any time by writing to us. This does not affect processing carried out before the withdrawal."
+      ],
+      "list": [],
+      "note": [],
+      "links": []
+    },
+    {
+      "title": "5. EasyMS booking module",
+      "paragraphs": [
+        "Online booking runs on EasyMS, a third-party service embedded in the website. The data you enter in the module goes to EasyMS and becomes available to us so that we can process your booking. The service may store technical data in your browser, such as your chosen language."
+      ],
+      "list": [],
+      "note": [],
+      "links": []
+    },
+    {
+      "title": "6. Who we share data with",
+      "paragraphs": [
+        "We do not sell personal data. It may be accessed only by:"
+      ],
+      "list": [
+        "staff who handle requests and bookings;",
+        "the EasyMS booking service;",
+        "hosting, email and messaging providers we use for communication and to run the website;",
+        "public authorities where required by law."
+      ],
+      "note": [
+        "Some of these services may process data outside Ukraine."
+      ],
+      "links": []
+    },
+    {
+      "title": "7. Cookies and third-party services",
+      "paragraphs": [
+        "The website itself does not set advertising or analytics cookies. The EasyMS module and Google Maps are embedded in its pages. They may receive your IP address and use their own cookies under their own rules. You can restrict or delete cookies in your browser settings."
+      ],
+      "list": [],
+      "note": [],
+      "links": [
+        {
+          "label": "Google Privacy Policy",
+          "href": "https://policies.google.com/privacy?hl=en"
+        }
+      ]
+    },
+    {
+      "title": "8. How long we keep data",
+      "paragraphs": [],
+      "list": [
+        "Group stay requests that did not lead to a booking: up to 12 months.",
+        "Booking data: for as long as needed to provide our services and meet legal requirements."
+      ],
+      "note": [
+        "After that, we delete or anonymise the data."
+      ],
+      "links": []
+    },
+    {
+      "title": "9. Your rights",
+      "paragraphs": [
+        "You have the right to:"
+      ],
+      "list": [
+        "know what data we process, where we got it and who we share it with;",
+        "access your data;",
+        "have it corrected or deleted;",
+        "object to its processing;",
+        "withdraw your consent;",
+        "lodge a complaint with the Ukrainian Parliament Commissioner for Human Rights or a court."
+      ],
+      "note": [
+        "To exercise your rights, write to us at skilendjablunica@gmail.com. We will reply within 30 calendar days."
+      ],
+      "links": []
+    },
+    {
+      "title": "10. Children's data",
+      "paragraphs": [
+        "The request form and bookings must be completed by adults. If a child has given us data without parental consent, let us know and we will delete it."
+      ],
+      "list": [],
+      "note": [],
+      "links": []
+    },
+    {
+      "title": "11. Security",
+      "paragraphs": [
+        "We restrict access to personal data and take organisational and technical measures to protect it from loss, alteration and unlawful access."
+      ],
+      "list": [],
+      "note": [],
+      "links": []
+    },
+    {
+      "title": "12. Changes to this policy",
+      "paragraphs": [
+        "We may update this policy. The current version is always available on this page, with the date of the last update at the top."
+      ],
+      "list": [],
+      "note": [],
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ornament": { "src": "/images/ornament-cream.webp", "alt": "" },
+  "title": "Impressions you want to return to",
+  "subtitle": "The best stories about a holiday come from those who have already stayed with us. Read our guests' reviews and find out what they value about SkilandHouse.",
+  "reviews": [
+    {
+      "name": "Alina",
+      "date": "23.11.2026",
+      "rating": 4,
+      "text": "“We stayed as a family and were very pleased. We liked the comfortable rooms, the delicious food in the restaurant and the chance to spend time on the hotel grounds. The wood-fired pizza deserves a special mention — very tasty!”"
+    },
+    {
+      "name": "Oksana",
+      "date": "15.07.2026",
+      "rating": 4,
+      "text": "“A very beautiful place for a holiday! Incredible nature and a calm atmosphere all around. I especially liked that the hotel is close to Bukovel, so you can combine a quiet stay with trips to the resort.”"
+    },
+    {
+      "name": "Mykola",
+      "date": "10.09.2026",
+      "rating": 4,
+      "text": "“A great option for a holiday with a large group. Being able to arrange accommodation and meals in one place makes the trip much easier. I liked the atmosphere, the spacious grounds and the extra leisure options.”"
+    }
+  ],
+  "button": { "label": "Read all reviews on Google", "href": "https://www.google.com/travel/search?q=skilandhouse%20yablunytsia&hl=en&gl=ua&ts=CAEaRwopEicyJTB4NDczNzE5MmUyMGY0ZTRhYjoweDc1NDgyZTUwMzY0YjQ0ODMSGhIUCgcI6w8QAxgBEgcI6w8QAxgCGAEyAhAA&qs=MhNDZ29JZzRtdHNvUEtpNlIxRUFFOAJCCQmDREs2UC5IdQ&ap=ugEHcmV2aWV3cw" }
+}

@@ -1,0 +1,25 @@
+# Залежності
+node_modules/
+
+# Збірка
+dist/
+.astro/
+
+# Змінні середовища (паролі, токени)
+.env
+.env.*
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Система й редактори
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Локальні налаштування Claude Code
+.claude/settings.local.json

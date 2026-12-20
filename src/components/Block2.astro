@@ -1,0 +1,105 @@
+---
+import type contentType from '../content/uk/block2.json';
+
+interface Props {
+  content: typeof contentType;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="about" id="about">
+  <div class="container">
+    <img class="about__ornament ornament" src={content.ornament.src} alt={content.ornament.alt} width="328" height="88" loading="lazy" />
+    <h2 class="about__title heading-section">{content.title}</h2>
+    <p class="about__description body-lead">{content.description}</p>
+
+    <div class="about__gallery">
+      {content.gallery.map((photo) => (
+        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: var(--section-padding);
+    text-align: center;
+  }
+
+  /* У файлі орнаменту зверху 15px порожнього поля: від'ємний відступ його прибирає */
+  .about__ornament {
+    margin: calc(-1 * (var(--space-10) + var(--space-5))) auto 0;
+  }
+
+  .about__title {
+    max-width: 23.5em;
+    margin: calc(var(--space-26) + var(--space-6)) auto 0;
+  }
+
+  .about__description {
+    max-width: 36em;
+    margin: var(--space-40) auto 0;
+  }
+
+  /* Пропорції колонок — ширини фото в макеті */
+  .about__gallery {
+    display: grid;
+    grid-template-columns: 558fr 315fr 407fr;
+    gap: var(--space-20);
+    align-items: start;
+    margin-top: calc(var(--space-40) * 2 + var(--space-6));
+  }
+
+  /* Формат із макета: фото будь-якого розміру обрізається по центру */
+  .about__gallery img {
+    width: 100%;
+    aspect-ratio: 1116 / 940;
+    object-fit: cover;
+    border-radius: var(--radius-20);
+  }
+
+  .about__gallery img:nth-child(2) {
+    aspect-ratio: 630 / 694;
+  }
+
+  .about__gallery img:nth-child(3) {
+    aspect-ratio: 814 / 940;
+  }
+
+  @media (width < 768px) {
+    /* Поля у файлі орнаменту обрізано, щоб малюнок був завбільшки як в інших блоках */
+    .about__ornament {
+      width: 9.25rem;
+      margin-top: 0;
+      object-fit: cover;
+    }
+
+    .about__title {
+      margin-top: var(--gap-ornament-title);
+    }
+
+    .about__description {
+      margin-top: var(--gap-title-text);
+    }
+
+    .about__gallery {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: var(--gap-text-content);
+    }
+
+    .about__gallery img {
+      aspect-ratio: 350 / 254;
+    }
+
+    .about__gallery img:nth-child(2) {
+      aspect-ratio: 349 / 368;
+    }
+
+    .about__gallery img:nth-child(3) {
+      aspect-ratio: 348 / 300;
+    }
+  }
+</style>

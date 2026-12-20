@@ -1,0 +1,48 @@
+---
+// Вікно з модулем бронювання EasyMS. Відкривається кліком на будь-яке посилання з href="#book"
+import type contentType from '../content/uk/block1.json';
+import Popup from './Popup.astro';
+
+interface Props {
+  content: (typeof contentType)['hero']['booking'];
+}
+
+const { content: { popup, title, src } } = Astro.props;
+---
+
+<Popup id="book" title={popup.title} ornament={popup.ornament} closeLabel={popup.closeLabel}>
+  <div class="book__window">
+    <iframe class="book__frame" data-src={src} title={title}></iframe>
+  </div>
+</Popup>
+
+<script>
+  // Модуль завантажується при першому відкритті, щоб не сповільнювати сторінку
+  const frame = document.querySelector<HTMLIFrameElement>('.book__frame');
+  document.querySelectorAll('a[href="#book"]').forEach((link) =>
+    link.addEventListener('click', () => {
+      if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.src!;
+    })
+  );
+</script>
+
+<style>
+  /* Висоту задано вручну: сам модуль її не повідомляє, довший вміст скролиться всередині */
+  .book__window {
+    width: 100%;
+    height: min(40rem, 80vh);
+    margin-top: var(--space-40);
+    overflow: hidden;
+    background: white;
+    border-radius: var(--radius-20);
+  }
+
+  /* Ховає білу рамку 8px навколо вмісту модуля */
+  .book__frame {
+    display: block;
+    width: calc(100% + 1rem);
+    height: calc(100% + 1rem);
+    margin: -0.5rem;
+    border: 0;
+  }
+</style>

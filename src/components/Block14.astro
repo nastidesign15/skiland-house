@@ -1,0 +1,200 @@
+---
+import type contentType from '../content/uk/block14.json';
+import { pathWithoutLang, slugs } from '../languages';
+
+interface Props {
+  lang: 'uk' | 'en';
+  content: typeof contentType;
+}
+
+const { lang, content } = Astro.props;
+const { logo, navigation, contacts, booking } = content;
+
+// Поза головною посилання на блоки (#about) ведуть на головну. #book відкриває вікно на будь-якій сторінці
+const isHome = pathWithoutLang(Astro.url.pathname) === '/';
+const hrefFor = (href: string) =>
+  !isHome && href.startsWith('#') && href !== '#book' ? `/${slugs[lang]}/${href}` : href;
+---
+
+<footer class="footer body-base">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="footer__logo" href={`/${slugs[lang]}/`}>
+          <img src={logo.src} alt={logo.alt} width="92" height="41" loading="lazy" />
+        </a>
+        <p class="footer__tagline">{content.tagline}</p>
+      </div>
+
+      <nav aria-label={navigation.title}>
+        <p class="footer__title caption-meta">{navigation.title}</p>
+        <ul class="footer__links footer__links--nav">
+          {navigation.links.map((link) => <li><a href={hrefFor(link.href)}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <p class="footer__title caption-meta">{contacts.title}</p>
+        <ul class="footer__links">
+          {contacts.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+        <div class="footer__socials">
+          {contacts.socials.map((item) => (
+            <a href={item.href || undefined} aria-label={item.label}>
+              <img src={item.icon} alt="" width="27" height="27" loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="footer__booking">
+        <p class="footer__title caption-meta">{booking.title}</p>
+        <ul class="footer__links">
+          {booking.links.map((link) => <li><a href={hrefFor(link.href)}>{link.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>{content.copyright}</p>
+      <ul class="footer__legal">
+        {content.legal.map((link) => <li><a href={link.href || undefined}>{link.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    --footer-muted: color-mix(in srgb, var(--color-cream) 55%, var(--color-forest));
+    padding-block: calc(var(--space-40) * 2) var(--space-40);
+    color: var(--color-cream);
+    background: var(--color-forest);
+  }
+
+  /* Пропорції колонок — з макета */
+  .footer__top {
+    display: grid;
+    grid-template-columns: 312fr 461fr 283fr 264fr;
+    padding-bottom: var(--space-26);
+    border-bottom: 1px solid var(--color-moss);
+  }
+
+  .footer__logo {
+    display: inline-block;
+  }
+
+  .footer__tagline {
+    color: var(--footer-muted);
+    max-width: 14.75em;
+    margin-top: calc(var(--space-17) + var(--space-5));
+  }
+
+  .footer__title {
+    margin-bottom: var(--space-16);
+    color: var(--color-cream);
+    font-weight: 400;
+  }
+
+  .footer__links {
+    display: grid;
+    gap: calc(var(--space-10) + var(--space-5) + var(--space-4));
+    justify-items: start;
+  }
+
+  .footer__links--nav {
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: 206fr 255fr;
+    grid-auto-flow: column;
+  }
+
+  .footer__socials {
+    display: flex;
+    gap: var(--space-16);
+    margin-top: calc(var(--space-10) + var(--space-5) + var(--space-4));
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-20);
+    padding-top: calc(var(--space-26) + var(--space-5));
+    color: var(--footer-muted);
+  }
+
+  .footer__legal {
+    display: flex;
+    gap: calc(var(--space-26) + var(--space-10));
+  }
+
+  .footer :is(.footer__links, .footer__legal) a {
+    text-decoration: underline transparent;
+    text-underline-offset: var(--space-6);
+    transition: text-decoration-color 0.3s;
+  }
+
+  .footer :is(.footer__links, .footer__legal) a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
+
+  /* Телефон: усе в одну колонку по центру, як у мобільному макеті */
+  @media (width < 768px) {
+    .footer {
+      padding-block: var(--section-padding);
+      font-size: var(--text-body-mobile);
+      line-height: var(--leading-body-mobile);
+      text-align: center;
+    }
+
+    .footer__top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.875rem;
+      padding-bottom: 1.875rem;
+    }
+
+    .footer__logo img {
+      margin-inline: auto;
+    }
+
+    .footer__tagline {
+      margin: 0.75rem auto 0;
+      text-wrap: balance;
+    }
+
+    .footer__title {
+      font-size: var(--text-body-mobile);
+    }
+
+    .footer__links {
+      gap: 1.1875rem;
+      justify-items: center;
+    }
+
+    .footer__links--nav {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-flow: row;
+    }
+
+    .footer__socials {
+      justify-content: center;
+      margin-top: 1.1875rem;
+    }
+
+    /* У мобільному макеті цієї колонки немає */
+    .footer__booking {
+      display: none;
+    }
+
+    .footer__bottom,
+    .footer__legal {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer__bottom {
+      padding-top: 1.875rem;
+    }
+  }
+</style>

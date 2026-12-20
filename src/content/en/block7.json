@@ -1,0 +1,61 @@
+{
+  "ornament": { "src": "/images/ornament-cream.webp", "alt": "" },
+  "title": "Carpathians that bring people together",
+  "subtitle": "Looking for a place for a school trip, a tour group, a team getaway or a meeting of like-minded people?\nSkilandHouse brings accommodation, meals and shared leisure together in one place.",
+  "features": [
+    {
+      "icon": "/images/icons/feature-lodging.svg",
+      "title": "Accommodation\nfor large groups",
+      "description": "The complex can accommodate up to 92 guests. Please check availability with the administration."
+    },
+    {
+      "icon": "/images/icons/feature-meals.svg",
+      "title": "Meals\nthroughout the day",
+      "description": "Three buffet-style meals a day can be arranged on agreed terms."
+    },
+    {
+      "icon": "/images/icons/feature-activities.svg",
+      "title": "Group\nactivities",
+      "description": "Bathhouse, cooking workshops, walking tours and relaxation on the spacious grounds of the complex."
+    },
+    {
+      "icon": "/images/icons/feature-retreat.svg",
+      "title": "Space\nfor retreats",
+      "description": "Picturesque grounds surrounded by Carpathian nature, well suited to retreats and group gatherings."
+    }
+  ],
+  "mobilePhoto": { "src": "/images/groups-mobile.webp", "alt": "Group of guests having a meal at the SkilandHouse restaurant" },
+  "photos": [
+    { "src": "/images/groups-1.webp", "alt": "Guests having a snowball fight by snowy fir trees" },
+    { "src": "/images/groups-2.webp", "alt": "Young woman practising archery outdoors in winter" }
+  ],
+  "price": { "value": "1 600", "unit": "UAH / person" },
+  "buttons": {
+    "availability": { "label": "Check availability", "href": "#request" },
+    "presentation": { "label": "Download presentation", "href": "/files/skilandhouse-groups.pdf" }
+  },
+  "request": {
+    "action": "",
+    "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+    "title": "Group stay request",
+    "fields": {
+      "name": { "label": "Full name", "placeholder": "Your full name", "empty": "Enter your full name" },
+      "phone": { "label": "Phone number", "placeholder": "+380", "empty": "Enter your phone number", "invalid": "Enter your full phone number" },
+      "checkIn": { "label": "Check-in date", "placeholder": "dd.mm.yyyy", "empty": "Select a check-in date" },
+      "checkOut": { "label": "Check-out date", "placeholder": "dd.mm.yyyy", "empty": "Select a check-out date" },
+      "people": { "label": "Number of guests", "placeholder": "Enter the number", "empty": "Enter the number of guests" }
+    },
+    "calendar": { "label": "Date selection", "prevLabel": "Previous month", "nextLabel": "Next month" },
+    "consent": {
+      "text": "I consent to the processing of my personal data in accordance with the",
+      "link": { "label": "Privacy Policy", "href": "/en/privacy-policy/" },
+      "empty": "Please confirm your consent to send the request"
+    },
+    "submit": "Send request",
+    "closeLabel": "Close",
+    "messages": {
+      "success": "Thank you! Your request has been sent.",
+      "failure": "We couldn't send your request. Please call us: +380 67 836 90 99."
+    }
+  }
+}

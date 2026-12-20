@@ -1,0 +1,46 @@
+{
+  "header": {
+    "logo": { "src": "/images/logo.webp", "alt": "SkilandHouse" },
+    "nav": [
+      { "label": "Про готель", "href": "#about" },
+      { "label": "Номери", "href": "#rooms" },
+      { "label": "Відпочинок", "href": "#leisure" },
+      { "label": "Для груп", "href": "#groups" },
+      { "label": "Відгуки гостей", "href": "#reviews" },
+      { "label": "Контакти", "href": "#contacts" }
+    ],
+    "menu": { "openLabel": "Відкрити меню", "closeLabel": "Закрити меню" },
+    "languages": { "uk": "UA", "en": "EN" },
+    "socials": [
+      { "label": "Instagram", "href": "https://www.instagram.com/skilandhouse_yablunytsia/", "icon": "/images/icons/instagram.svg" },
+      { "label": "Telegram", "href": "", "icon": "/images/icons/telegram.svg" }
+    ],
+    "phone": {
+      "label": "+380678369099",
+      "href": "tel:+380678369099",
+      "icon": "/images/icons/phone.svg"
+    }
+  },
+  "hero": {
+    "background": { "src": "/images/hero-bg.webp", "alt": "Готель SkilandHouse у Яблуниці взимку на тлі засніжених Карпат" },
+    "location": { "label": "ЯБЛУНИЦЯ", "icon": "/images/icons/marker.svg" },
+    "title": "SkilandHouse — затишний відпочинок у Карпатах за 8 км від Буковелю",
+    "subtitle": "Від спокійних вихідних удвох до групових поїздок і ретритів — обирайте формат відпочинку, який пасує саме вам.",
+    "features": [
+      { "label": "Безкоштовний паркінг", "icon": "/images/icons/parking.svg" },
+      { "label": "Зберігання спорядження", "icon": "/images/icons/ski.svg" },
+      { "label": "Трансфер за запитом", "icon": "/images/icons/transfer.svg" },
+      { "label": "Pet-friendly", "icon": "/images/icons/pet.svg" }
+    ],
+    "booking": {
+      "title": "Бронювання",
+      "src": "https://my.easyms.co/reservation-module/moduleHtml?moduleKey=50003ab8-0299-4a50-b30f-058f883e8073&lng=uk",
+      "popup": {
+        "title": "Забронювати номер",
+        "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+        "closeLabel": "Закрити"
+      }
+    }
+  },
+  "scrollUp": { "label": "До попереднього блоку" }
+}

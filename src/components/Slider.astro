@@ -1,0 +1,136 @@
+---
+// Слайдер: стрілки гортають по одній картці.
+// Секція може змінити --slider-visible (скільки карток видно), --slider-dots-gap, --slider-dot, --slider-dot-active,
+// --slider-margin (відступи зверху й знизу), --slider-column (ширина картки), --slider-gap,
+// --slider-bleed (на скільки рядок карток виходить за контейнер до країв екрана), --slider-arrows: none (лише свайп),
+// --slider-arrow-size (розмір стрілок), --slider-arrow-offset (відстань центру стрілки від краю всередину),
+// --slider-dot-size, --slider-dot-gap (розмір крапок і проміжок між ними)
+interface Props {
+  labels: { prevLabel: string; nextLabel: string };
+  arrows?: 'accent' | 'light';
+}
+
+const { labels, arrows = 'accent' } = Astro.props;
+const icon = arrows === 'light' ? 'arrow-light' : 'arrow';
+---
+
+<div class="slider">
+  <div class="slider__view">
+    <ul class="slider__track">
+      <slot />
+    </ul>
+    <button class="slider__arrow slider__arrow--prev" type="button" aria-label={labels.prevLabel}>
+      <img src={`/images/icons/${icon}-prev.svg`} alt="" width="55" height="55" />
+    </button>
+    <button class="slider__arrow slider__arrow--next" type="button" aria-label={labels.nextLabel}>
+      <img src={`/images/icons/${icon}-next.svg`} alt="" width="55" height="55" />
+    </button>
+  </div>
+  <div class="slider__dots" aria-hidden="true"></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.slider').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.slider__track')!;
+    const dots = root.querySelector<HTMLElement>('.slider__dots')!;
+    const cards = track.children;
+
+    // Крок — одна картка; кількість позицій залежить від того, скільки карток видно
+    const step = () =>
+      cards.length > 1 ? cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left : track.clientWidth;
+    const last = () => Math.round((track.scrollWidth - track.clientWidth) / step());
+    const current = () => Math.round(track.scrollLeft / step());
+
+    const update = () => {
+      const count = last() + 1;
+      if (dots.children.length !== count) {
+        dots.replaceChildren(...Array.from({ length: count }, () => document.createElement('span')));
+      }
+      const active = current();
+      [...dots.children].forEach((dot, i) => dot.classList.toggle('is-active', i === active));
+    };
+
+    // Після останньої позиції — знову перша, і навпаки.
+    // target запам'ятовує ціль, щоб швидкі натискання не губилися під час анімації
+    let target = 0;
+    const move = (direction: number) => {
+      const count = last() + 1;
+      target = (target + direction + count) % count;
+      track.scrollTo({ left: target * step(), behavior: 'smooth' });
+    };
+
+    root.querySelector('.slider__arrow--prev')!.addEventListener('click', () => move(-1));
+    root.querySelector('.slider__arrow--next')!.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, { passive: true });
+    track.addEventListener('scrollend', () => (target = current()));
+    new ResizeObserver(update).observe(track);
+  });
+</script>
+
+<style>
+  .slider {
+    width: 100%;
+    margin-block: var(--slider-margin, calc(var(--space-40) + var(--space-20)));
+  }
+
+  .slider__view {
+    position: relative;
+  }
+
+  .slider__track {
+    display: grid;
+    grid-auto-flow: column;
+    --visible: var(--slider-visible, 3);
+    grid-auto-columns: var(--slider-column, calc((100% - (var(--visible) - 1) * var(--space-20)) / var(--visible)));
+    gap: var(--slider-gap, var(--space-20));
+    margin-inline: calc(-1 * var(--slider-bleed, 0px));
+    padding-inline: var(--slider-bleed, 0px);
+    scroll-padding-inline: var(--slider-bleed, 0px);
+    overflow: auto hidden; /* зсув карток під час появи не додає вертикальної прокрутки */
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* Компонент SliderArrow з UI-кіта: центр стрілки — на краю карток */
+  .slider__arrow {
+    display: var(--slider-arrows, block);
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+  }
+
+  .slider__arrow--prev {
+    left: var(--slider-arrow-offset, 0px);
+  }
+
+  .slider__arrow--next {
+    left: calc(100% - var(--slider-arrow-offset, 0px));
+  }
+
+  .slider__arrow img {
+    width: var(--slider-arrow-size, 55px);
+    max-width: none;
+  }
+
+  /* Компонент SliderDots з UI-кіта */
+  .slider__dots {
+    --dot-size: var(--slider-dot-size, calc(var(--space-4) + var(--space-5)));
+    display: flex;
+    justify-content: center;
+    gap: var(--slider-dot-gap, var(--space-5));
+    min-height: var(--dot-size);
+    margin-top: var(--slider-dots-gap, calc(var(--space-40) + var(--space-16)));
+  }
+
+  .slider__dots :global(span) {
+    width: var(--dot-size);
+    height: var(--dot-size);
+    background: var(--slider-dot, var(--color-sand));
+    border-radius: 50%;
+    transition: background-color 0.3s;
+  }
+
+  .slider__dots :global(.is-active) {
+    background: var(--slider-dot-active, var(--color-terracotta));
+  }
+</style>

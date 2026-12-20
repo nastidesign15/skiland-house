@@ -1,0 +1,116 @@
+---
+// Спливне вікно: затемнений фон, картка з орнаментом і заголовком. Відкривається посиланням href="#<id>"
+interface Props {
+  id: string;
+  title: string;
+  ornament: { src: string; alt: string };
+  closeLabel: string;
+}
+
+const { id, title, ornament, closeLabel } = Astro.props;
+---
+
+<dialog class="popup" id={id} aria-labelledby={`${id}-title`}>
+  <div class="popup__card">
+    <button class="popup__close" type="button" aria-label={closeLabel}>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M2 2L18 18M18 2L2 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </button>
+
+    <img class="ornament" src={ornament.src} alt={ornament.alt} width="234" height="42" loading="lazy" />
+    <h2 class="popup__title heading-section-sm" id={`${id}-title`}>{title}</h2>
+
+    <slot />
+  </div>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('.popup').forEach((popup) => {
+    document.querySelectorAll(`a[href="#${popup.id}"]`).forEach((link) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        popup.showModal();
+      })
+    );
+
+    // Закриття: хрестик або клік поза карткою (Esc працює сам)
+    popup.querySelector('.popup__close')!.addEventListener('click', () => popup.close());
+    popup.addEventListener('click', (event) => {
+      if (event.target === popup) popup.close();
+    });
+  });
+</script>
+
+<style>
+  /* Саме вікно на весь екран і скролиться, якщо вміст не вміщається */
+  .popup {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: var(--space-40) var(--container-padding);
+    overflow-y: auto;
+    color: var(--color-forest);
+    background: none;
+    border: 0;
+    opacity: 0;
+    transition: 0.3s allow-discrete;
+    transition-property: opacity, display, overlay;
+  }
+
+  .popup[open] {
+    display: grid;
+    opacity: 1;
+  }
+
+  .popup::backdrop {
+    background: color-mix(in srgb, var(--color-forest) 80%, transparent);
+    opacity: 0;
+    transition: 0.3s allow-discrete;
+    transition-property: opacity, display, overlay;
+  }
+
+  .popup[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .popup[open],
+    .popup[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Ширина 873px — з макета */
+  .popup__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, var(--container-max) * 873 / 1320);
+    margin: auto;
+    padding: var(--container-padding);
+    background: var(--color-sand);
+    border-radius: var(--radius-20);
+  }
+
+  .popup__close {
+    position: absolute;
+    top: var(--space-16);
+    right: var(--space-16);
+    padding: var(--space-10);
+  }
+
+  .popup__title {
+    margin-top: var(--space-26);
+    text-align: center;
+    white-space: pre-line;
+  }
+
+  /* Сторінка позаду не скролиться */
+  :global(html:has(.popup[open])) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+</style>

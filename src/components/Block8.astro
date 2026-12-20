@@ -1,0 +1,128 @@
+---
+import type contentType from '../content/uk/block8.json';
+import Button from './Button.astro';
+import Slider from './Slider.astro';
+
+interface Props {
+  content: typeof contentType;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="atmosphere" id="atmosphere">
+  <div class="container atmosphere__inner">
+    <img class="ornament" src={content.ornament.src} alt={content.ornament.alt} width="234" height="42" loading="lazy" />
+    <h2 class="atmosphere__title heading-section">{content.title}</h2>
+    <p class="atmosphere__subtitle body-lead">{content.subtitle}</p>
+
+    <div class="atmosphere__slider">
+      <Slider labels={content.slider}>
+        {content.photos.map((photo) => (
+          <li class="slide">
+            <button class="slide__button" type="button" data-lightbox={photo.full || photo.src} aria-label={photo.alt || content.lightbox.openLabel}>
+              <img class="slide__image" src={photo.src} alt={photo.alt} loading="lazy" />
+            </button>
+          </li>
+        ))}
+      </Slider>
+    </div>
+
+    <Button href={content.button.href}>{content.button.label}</Button>
+  </div>
+</section>
+
+<style>
+  .atmosphere {
+    padding-block: var(--section-padding);
+  }
+
+  .atmosphere__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .atmosphere__title,
+  .atmosphere__subtitle {
+    margin-top: var(--space-40);
+    text-align: center;
+  }
+
+  /* Перенос рядка задано в тексті, як у макеті */
+  .atmosphere__title {
+    max-width: 16em;
+    text-wrap: balance;
+    white-space: pre-line;
+  }
+
+  .atmosphere__subtitle {
+    max-width: 30.75em;
+  }
+
+  /* Одне фото на кадр; ширина фото в макеті — 1268 із 1320 */
+  .atmosphere__slider {
+    --slider-visible: 1;
+    --slider-dots-gap: calc(var(--space-40) + var(--space-10));
+    --slider-dot: var(--color-forest-a50);
+    --slider-dot-active: var(--color-forest);
+    width: calc(100% * 1268 / 1320);
+  }
+
+  .slide {
+    scroll-snap-align: start;
+  }
+
+  .slide__button {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 1268 / 740;
+    border-radius: var(--radius-20);
+  }
+
+  /* Десктоп: фото разом із крапками вміщається в екран ноутбука, фото обрізається по висоті */
+  @media (width >= 768px) {
+    .slide__button {
+      max-height: 78svh;
+    }
+  }
+
+  .slide__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.5s ease;
+  }
+
+  .slide__button:is(:hover, :focus-visible) .slide__image {
+    scale: 1.05;
+  }
+
+  /* Телефон: фото на всю ширину, менші стрілки стоять на фото за 6px від країв */
+  @media (width < 768px) {
+    .atmosphere__title {
+      margin-top: var(--gap-ornament-title);
+    }
+
+    .atmosphere__subtitle {
+      margin-top: var(--gap-title-text);
+    }
+
+    .atmosphere__slider {
+      --slider-arrow-size: 2.1875rem;
+      --slider-arrow-offset: calc(0.375rem + var(--slider-arrow-size) / 2);
+      --slider-gap: 1.25rem;
+      --slider-margin: var(--gap-text-content) var(--gap-content-button);
+      --slider-dots-gap: 1.5rem;
+      /* Дрібніші крапки, щоб усі фото вмістилися в один рядок */
+      --slider-dot-size: 0.375rem;
+      --slider-dot-gap: 0.25rem;
+      width: 100%;
+    }
+
+    .slide__button {
+      aspect-ratio: 350 / 246;
+    }
+  }
+</style>

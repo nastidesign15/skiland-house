@@ -1,0 +1,171 @@
+---
+import type contentType from '../content/uk/block11.json';
+import Button from './Button.astro';
+
+interface Props {
+  content: typeof contentType;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="reviews" id="reviews">
+  <div class="container reviews__inner">
+    <img class="ornament" src={content.ornament.src} alt={content.ornament.alt} width="215" height="48" loading="lazy" />
+    <h2 class="reviews__title heading-section">{content.title}</h2>
+    <p class="reviews__subtitle body-lead">{content.subtitle}</p>
+
+    <ul class="reviews__cards">
+      {content.reviews.map((review) => (
+        <li class="review-card">
+          <div class="review-card__header">
+            <span class="review-card__avatar label-avatar" aria-hidden="true">{review.name.charAt(0)}</span>
+            <div>
+              <h3 class="heading-card">{review.name}</h3>
+              <p class="review-card__date caption-meta">{review.date}</p>
+            </div>
+          </div>
+          <div class="review-card__rating" role="img" aria-label={`${review.rating}/5`}>
+            {Array.from({ length: review.rating }, () => <img src="/images/icons/star.svg" alt="" width="28" height="26" />)}
+          </div>
+          <p class="body-base">{review.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <Button href={content.button.href} newTab>{content.button.label}</Button>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    padding-block: var(--section-padding);
+    color: var(--color-cream);
+    background: var(--color-forest);
+  }
+
+  .reviews__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .reviews__title,
+  .reviews__subtitle {
+    margin-top: var(--space-40);
+    text-align: center;
+  }
+
+  /* Перенос рядка задано в тексті, як у макеті */
+  .reviews__title {
+    max-width: 17.75em;
+    text-wrap: balance;
+    white-space: pre-line;
+  }
+
+  .reviews__subtitle {
+    max-width: 30.5em;
+  }
+
+  .reviews__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-20);
+    width: 100%;
+    margin-block: calc(var(--space-40) + var(--space-20));
+  }
+
+  .reviews__inner :global(.button) {
+    padding-inline: var(--space-40);
+  }
+
+  /* Компонент ReviewCard з UI-кіта */
+  .review-card {
+    --card-padding: calc(var(--space-26) + var(--space-4));
+    padding: calc(var(--space-17) + var(--space-6)) var(--card-padding) var(--card-padding);
+    color: var(--color-forest);
+    background: var(--color-sand);
+    border-radius: var(--radius-20);
+  }
+
+  .review-card__header {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-16);
+  }
+
+  .review-card__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: calc(var(--space-40) + var(--space-10));
+    aspect-ratio: 1;
+    color: var(--color-clay);
+    background: var(--color-terracotta);
+    border-radius: 50%;
+  }
+
+  .review-card__date {
+    margin-top: calc(var(--space-5) + var(--space-4));
+    font-weight: 400;
+  }
+
+  .review-card__rating {
+    display: flex;
+    gap: var(--space-5);
+    margin-block: calc(var(--space-17) + var(--space-6)) var(--card-padding);
+  }
+
+  /* Телефон: відгуки один під одним, розміри всередині картки — з мобільного макета */
+  @media (width < 768px) {
+    .reviews__title {
+      margin-top: var(--gap-ornament-title);
+    }
+
+    .reviews__subtitle {
+      margin-top: var(--gap-title-text);
+    }
+
+    .reviews__cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      margin-block: var(--gap-text-content) var(--gap-content-button);
+    }
+
+    .reviews__inner :global(.button) {
+      padding-inline: 1.25rem;
+    }
+
+    .review-card {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .review-card__header {
+      align-items: center;
+      gap: 0.8125rem;
+    }
+
+    .review-card__avatar {
+      width: 2.5625rem;
+      font-size: 1.25rem;
+    }
+
+    .review-card__date {
+      margin-top: 0;
+      font-size: 0.75rem;
+    }
+
+    .review-card__rating {
+      margin-block: 1rem 1.5rem;
+    }
+
+    .review-card__rating img {
+      width: 1.4375rem;
+    }
+
+    .review-card .body-base {
+      font-size: var(--text-body-mobile);
+      line-height: var(--leading-body-mobile);
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import type contentType from '../content/uk/block12.json';
+
+interface Props {
+  content: typeof contentType;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="faq" id="faq">
+  <div class="container faq__inner">
+    <img class="ornament" src={content.ornament.src} alt={content.ornament.alt} width="234" height="42" loading="lazy" />
+    <h2 class="faq__title heading-section">{content.title}</h2>
+
+    <div class="faq__list">
+      {content.items.map((item) => (
+        <details class="faq-item">
+          <summary class="faq-item__question heading-accordion">
+            {item.question}
+            <img class="faq-item__icon" src="/images/icons/chevron-down.svg" alt="" />
+          </summary>
+          <p class="faq-item__answer body-lead">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding-block: var(--section-padding);
+  }
+
+  .faq__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .faq__title {
+    max-width: 22.5em;
+    margin-top: var(--space-40);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .faq__list {
+    display: grid;
+    gap: calc(var(--space-26) + var(--space-4));
+    width: 100%;
+    margin-top: calc(var(--space-40) + var(--space-20));
+  }
+
+  /* Компонент FaqItem з UI-кіта */
+  .faq-item {
+    --item-padding: calc(var(--space-26) + var(--space-5));
+    interpolate-size: allow-keywords;
+    background: var(--color-linen);
+    border-radius: var(--radius-20);
+  }
+
+  .faq-item__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-40);
+    padding: var(--item-padding);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq-item__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__icon {
+    flex-shrink: 0;
+    transition: rotate 0.3s ease;
+  }
+
+  .faq-item[open] .faq-item__icon {
+    rotate: 180deg;
+  }
+
+  .faq-item__answer {
+    max-width: 55em;
+    padding: 0 var(--item-padding) var(--item-padding);
+  }
+
+  /* Плавне розкриття; у старих браузерах відповідь з'являється одразу */
+  .faq-item::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    height: auto;
+  }
+
+  /* Телефон: розміри плашок — з мобільного макета */
+  @media (width < 768px) {
+    .faq__title {
+      margin-top: var(--gap-ornament-title);
+    }
+
+    .faq__list {
+      gap: 1.25rem;
+      margin-top: var(--gap-text-content);
+    }
+
+    .faq-item {
+      --item-padding: 1rem;
+    }
+
+    .faq-item__question {
+      gap: 0.625rem;
+      font-size: 1rem;
+    }
+
+    .faq-item__icon {
+      width: 1.25rem;
+    }
+  }
+</style>

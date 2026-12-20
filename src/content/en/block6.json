@@ -1,0 +1,17 @@
+{
+  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+  "title": "The aroma of wood-fired pizza. A taste of the Carpathians. Time with your people.",
+  "subtitle": "The SkilandHouse restaurant serves Carpathian and European dishes, aromatic coffee and pizza baked in a wood-fired oven.",
+  "lightbox": { "openLabel": "Enlarge photo", "closeLabel": "Close" },
+  "photos": [
+    { "src": "/images/restaurant-1.webp", "full": "/images/restaurant-1-full.webp", "alt": "Creamy mushroom soup with herbs" },
+    { "src": "/images/restaurant-2.webp", "full": "/images/restaurant-2-full.webp", "alt": "Bright restaurant hall with white tables and chairs" },
+    { "src": "/images/restaurant-10.webp", "full": "/images/restaurant-10.webp", "alt": "Pizza with pear, melted cheese and rocket on a wooden board" },
+    { "src": "/images/restaurant-4.webp", "full": "/images/restaurant-4-full.webp", "alt": "Table set with food in a wood-panelled room" },
+    { "src": "/images/restaurant-5.webp", "full": "/images/restaurant-5-full.webp", "alt": "Salad with chicken, pineapple, corn and cheese" },
+    { "src": "/images/restaurant-7.webp", "full": "/images/restaurant-7-full.webp", "alt": "Baked potato wedges with dill" },
+    { "src": "/images/restaurant-11.webp", "full": "/images/restaurant-11.webp", "alt": "Woman holding two pizzas in the restaurant hall" },
+    { "src": "/images/restaurant-8.webp", "full": "/images/restaurant-8-full.webp", "alt": "Barbecue oven with a fire burning in a snowy yard" },
+    { "src": "/images/restaurant-9.webp", "full": "/images/restaurant-9-full.webp", "alt": "Grilled steak with vegetables and sauce" }
+  ]
+}

@@ -1,0 +1,162 @@
+---
+// Сторінка «Політика конфіденційності»: шапка з логотипом і мовами та текст
+import type headerType from '../content/uk/block1.json';
+import { pathWithoutLang, slugs } from '../languages';
+
+interface Props {
+  lang: 'uk' | 'en';
+  header: (typeof headerType)['header'];
+  content: {
+    title: string;
+    updated: string;
+    intro: string;
+    sections: {
+      title: string;
+      paragraphs: string[];
+      list: string[];
+      note: string[];
+      links: { label: string; href: string }[];
+    }[];
+  };
+}
+
+const { lang, header, content } = Astro.props;
+const path = pathWithoutLang(Astro.url.pathname);
+
+// Пошта й телефон у тексті стають посиланнями
+const split = (text: string) =>
+  text.split(/([\w.-]+@[\w-]+(?:\.\w+)+|\+380[\d\s]+\d)/).map((part, index) => ({
+    text: part,
+    href: index % 2 === 0 ? '' : part.includes('@') ? `mailto:${part}` : `tel:${part.replace(/\s/g, '')}`,
+  }));
+---
+
+<header class="bar">
+  <div class="container bar__inner">
+    <a href={`/${slugs[lang]}/`}>
+      <img class="bar__logo" src={header.logo.src} alt={header.logo.alt} width="105" height="47" />
+    </a>
+    <div class="bar__lang body-base">
+      <a href={`/${slugs.uk}${path}`} lang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>{header.languages.uk}</a>/<a href={`/${slugs.en}${path}`} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>{header.languages.en}</a>
+    </div>
+  </div>
+</header>
+
+<main class="container policy">
+  <article class="policy__text">
+    <h1 class="policy__title heading-section">{content.title}</h1>
+    <p class="policy__updated">{content.updated}</p>
+    <p>{content.intro}</p>
+
+    {content.sections.map((section) => (
+      <section class="policy__section">
+        <h2 class="policy__subtitle heading-card">{section.title}</h2>
+        {section.paragraphs.map((text) => (
+          <p>{split(text).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
+        ))}
+        {section.list.length > 0 && (
+          <ul class="policy__list">
+            {section.list.map((text) => <li>{text}</li>)}
+          </ul>
+        )}
+        {section.note.map((text) => (
+          <p>{split(text).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
+        ))}
+        {section.links.map((link) => (
+          <p><a href={link.href} target="_blank" rel="noopener">{link.label}</a></p>
+        ))}
+      </section>
+    ))}
+  </article>
+</main>
+
+<style>
+  .bar {
+    color: var(--color-cream);
+    background: var(--color-forest);
+  }
+
+  .bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-10);
+  }
+
+  .bar__lang a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: var(--space-6);
+  }
+
+  .policy {
+    padding-block: var(--section-padding);
+    font-size: var(--text-body-lead);
+    line-height: 1.5;
+  }
+
+  .policy__text {
+    display: grid;
+    gap: var(--space-16);
+    max-width: 50rem;
+    margin-inline: auto;
+    overflow-wrap: break-word;
+  }
+
+  .policy__updated {
+    color: var(--color-moss);
+  }
+
+  .policy__section {
+    display: grid;
+    gap: var(--space-10);
+    margin-top: var(--space-26);
+  }
+
+  .policy__subtitle {
+    margin-bottom: var(--space-6);
+    line-height: 1.2;
+  }
+
+  .policy__list {
+    display: grid;
+    gap: var(--space-6);
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+
+  .policy__list ::marker {
+    color: var(--color-terracotta);
+  }
+
+  .policy p a {
+    text-decoration: underline;
+    text-underline-offset: var(--space-4);
+  }
+
+  /* Телефон: затверджені мобільні розміри */
+  @media (width < 768px) {
+    .bar__inner {
+      height: 4.25rem;
+      padding-block: 0;
+    }
+
+    .bar__logo {
+      width: 4.6875rem;
+      height: 2.125rem;
+      object-fit: contain;
+    }
+
+    .policy {
+      font-size: var(--text-body-mobile);
+    }
+
+    .policy__title {
+      font-size: var(--text-heading-mobile);
+    }
+
+    .policy__subtitle {
+      font-size: var(--text-card-title-mobile);
+      line-height: var(--leading-card-title-mobile);
+    }
+  }
+</style>

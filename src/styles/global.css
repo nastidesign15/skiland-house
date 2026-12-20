@@ -1,0 +1,229 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--text-body-base);
+  line-height: var(--leading-body-base);
+  color: var(--color-forest);
+  background: var(--color-sand);
+}
+
+/* Ширший за екран вміст не розтягує сторінку: інакше шапка на телефоні виходить за екран */
+main,
+.footer {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+.container {
+  width: min(100% - 2 * var(--container-padding), var(--container-max));
+  margin-inline: auto;
+}
+
+/* Накладки */
+.overlay-header { background: var(--overlay-header); backdrop-filter: var(--blur-header); }
+.overlay-card { background: var(--overlay-card); backdrop-filter: var(--blur-card); }
+
+/* Стилі тексту з UI-кіта */
+.heading-hero {
+  font-size: var(--text-heading-hero);
+  font-weight: 600;
+  line-height: var(--leading-heading-hero);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.heading-section {
+  font-size: var(--text-heading-section);
+  font-weight: 600;
+  line-height: var(--leading-heading-section);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.heading-section-sm {
+  font-size: var(--text-heading-section-sm);
+  font-weight: 600;
+  line-height: var(--leading-heading-section-sm);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.heading-card {
+  font-size: var(--text-heading-card);
+  font-weight: 500;
+  line-height: var(--leading-heading-card);
+  letter-spacing: -0.03em;
+}
+
+.heading-accordion {
+  font-size: var(--text-heading-accordion);
+  font-weight: 500;
+  line-height: var(--leading-heading-accordion);
+  text-transform: uppercase;
+}
+
+.display-price {
+  font-size: var(--text-display-price);
+  font-weight: 600;
+  line-height: var(--leading-display-price);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.body-lead {
+  font-size: var(--text-body-lead);
+  font-weight: 400;
+  line-height: var(--leading-body-lead);
+}
+
+.body-base {
+  font-size: var(--text-body-base);
+  font-weight: 400;
+  line-height: var(--leading-body-base);
+}
+
+.body-address {
+  font-size: var(--text-body-address);
+  font-weight: 600;
+  line-height: var(--leading-body-address);
+}
+
+.label-tab {
+  font-size: var(--text-label-tab);
+  font-weight: 600;
+  line-height: var(--leading-label-tab);
+  text-transform: uppercase;
+}
+
+.label-button {
+  font-size: var(--text-label-button);
+  font-weight: 700;
+  line-height: var(--leading-label-button);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.label-phone {
+  font-size: var(--text-label-phone);
+  font-weight: 700;
+  line-height: var(--leading-label-phone);
+}
+
+.label-phone-lg {
+  font-size: var(--text-label-phone-lg);
+  font-weight: 700;
+  line-height: var(--leading-label-phone-lg);
+  letter-spacing: -0.02em;
+}
+
+.label-avatar {
+  font-size: var(--text-label-avatar);
+  font-weight: 500;
+  line-height: var(--leading-label-avatar);
+  letter-spacing: -0.03em;
+}
+
+.caption-meta {
+  font-size: var(--text-caption-meta);
+  font-weight: 500;
+  line-height: var(--leading-caption-meta);
+  letter-spacing: 0.05em;
+}
+
+.caption-badge {
+  font-size: var(--text-caption-badge);
+  font-weight: 500;
+  line-height: var(--leading-caption-badge);
+}
+
+.caption-overline {
+  font-size: var(--text-caption-overline);
+  font-weight: 500;
+  line-height: var(--leading-caption-overline);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Кнопки трохи збільшуються під курсором; на сенсорному екрані наведення немає */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button,
+  .phone-button:not(.menu__item),
+  .request__submit {
+    transition: scale 0.3s ease;
+  }
+
+  .button:hover,
+  .phone-button:not(.menu__item):hover {
+    scale: 1.05;
+  }
+
+  /* Кнопка на всю ширину форми: той самий відсоток виглядав би завеликим */
+  .request__submit:hover:enabled {
+    scale: 1.02;
+  }
+}
+
+/* Телефон: єдиний вигляд заголовка, тексту й орнаменту в усіх блоках. Ціни мають ті самі класи, але не h2 і не p, тож лишаються більшими */
+@media (width < 768px) {
+  h2.heading-section,
+  h2.heading-section-sm {
+    font-size: var(--text-heading-mobile);
+  }
+
+  h3.heading-card {
+    font-size: var(--text-card-title-mobile);
+    line-height: var(--leading-card-title-mobile);
+  }
+
+  p.body-lead {
+    font-size: var(--text-body-mobile);
+    line-height: var(--leading-body-mobile);
+  }
+
+  .ornament {
+    width: var(--ornament-width);
+    height: var(--ornament-height);
+    object-fit: contain;
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "ornament": { "src": "/images/ornament-warm-small.webp", "alt": "" },
+  "title": "Answers to your questions",
+  "items": [
+    {
+      "question": "What time are check-in and check-out?",
+      "answer": "Check-in is from 14:00 to 20:00, check-out is from 10:00 to 12:00."
+    },
+    {
+      "question": "Can I cancel my booking or change the dates?",
+      "answer": "The terms for cancellations and date changes depend on the rate you choose. Please read them before confirming your booking."
+    },
+    {
+      "question": "Is early check-in or late check-out possible?",
+      "answer": "Early check-in or late check-out must be agreed with the administration in advance. Availability and any additional terms are confirmed individually."
+    },
+    {
+      "question": "Is breakfast included in the price?",
+      "answer": "Breakfast is included in the price of your stay."
+    },
+    {
+      "question": "Is the pool open all year round?",
+      "answer": "No, the pool is open only in the summer season."
+    },
+    {
+      "question": "Are pets allowed?",
+      "answer": "SkilandHouse welcomes guests with pets by prior arrangement."
+    },
+    {
+      "question": "Can I book accommodation for a large group?",
+      "answer": "Yes, SkilandHouse offers special terms for organised groups. Leave a request to get a quote."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+---
+// Дані про готель для Google (schema.org): назва, адреса, телефон, координати, зручності
+import type headerType from '../content/uk/block1.json';
+import type seoType from '../content/uk/seo.json';
+import { slugs } from '../languages';
+
+interface Props {
+  lang: 'uk' | 'en';
+  seo: typeof seoType;
+  header: (typeof headerType)['header'];
+  features: (typeof headerType)['hero']['features'];
+}
+
+const { lang, seo, header, features } = Astro.props;
+const { hotel } = seo;
+const base = Astro.site ?? Astro.url;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Hotel',
+  '@id': new URL('/#hotel', base).href,
+  name: hotel.name,
+  description: seo.description,
+  url: new URL(`/${slugs[lang]}/`, base).href,
+  image: new URL(seo.image.src, base).href,
+  telephone: header.phone.label,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: hotel.street,
+    addressLocality: hotel.locality,
+    addressRegion: hotel.region,
+    postalCode: hotel.postalCode,
+    addressCountry: hotel.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: hotel.latitude, longitude: hotel.longitude },
+  checkinTime: hotel.checkin,
+  checkoutTime: hotel.checkout,
+  petsAllowed: true,
+  amenityFeature: features.map((item) => ({ '@type': 'LocationFeatureSpecification', name: item.label, value: true })),
+  sameAs: header.socials.map((item) => item.href).filter(Boolean),
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
