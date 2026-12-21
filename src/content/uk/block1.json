@@ -47,7 +47,7 @@
       "label": "ЯБЛУНИЦЯ",
       "icon": "/images/icons/marker.svg"
     },
-    "title": "SkilandHouse — затишний відпочинок у Карпатах за 8 км від Буковелю",
+    "title": "SkilandHouse — затишний готель у Карпатах за 8 км від Буковеля",
     "subtitle": "Від спокійних вихідних удвох до групових поїздок і ретритів — обирайте формат відпочинку, який пасує саме вам.",
     "features": [
       {
@@ -73,8 +73,7 @@
       "popup": {
         "title": "Забронювати номер",
         "ornament": {
-          "src": "/images/ornament-warm-small.webp",
-          "alt": ""
+          "src": "/images/ornament-warm-small.webp"
         },
         "closeLabel": "Закрити"
       }
