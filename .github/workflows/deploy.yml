@@ -39,13 +39,17 @@ jobs:
       - name: Build Astro
         run: npm run build
 
-      # Завантажуються лише змінені файли; файли, яких більше немає в dist, видаляються з хостингу
+      # Захищений FTP (TLS) через lftp: файли з dist завантажуються на хостинг, інші файли там не чіпаються
       - name: Upload to hosting
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_DIR }}
-          protocol: ftps
-          local-dir: ./dist/
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "
+            set ftp:ssl-force true; set ftp:ssl-protect-data true;
+            set net:max-retries 3; set net:timeout 30;
+            mirror --reverse --parallel=4 dist/ $FTP_DIR;
+            quit"
