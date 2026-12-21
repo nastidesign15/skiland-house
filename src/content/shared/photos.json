@@ -97,6 +97,13 @@
     ],
     "room2": [
       {
+        "src": "/images/about-3.webp",
+        "alt": {
+          "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
+          "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
+        }
+      },
+      {
         "src": "/images/room-11.jpg",
         "alt": {
           "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
