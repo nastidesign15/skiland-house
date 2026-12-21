@@ -1,11 +1,11 @@
 import { defineConfig } from 'astro/config';
 
-// Сайт публікується на GitHub Pages у підпапці /skiland-house.
-// Для власного домену: site — домен, base — порожній рядок
-const base = '/skiland-house';
+// Сайт публікується на хостингу ukraine.com.ua за адресою https://skilandhouse.com.ua (у корені домену).
+// Якщо сайт колись житиме в підпапці, base — її назва, напр. '/skiland-house'
+const base = '';
 
 export default defineConfig({
-  site: 'https://nastidesign15.github.io',
+  site: 'https://skilandhouse.com.ua',
   base,
   redirects: { '/': `${base}/ua/`, '/uk': `${base}/ua/` },
 });

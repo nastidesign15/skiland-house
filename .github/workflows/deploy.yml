@@ -1,5 +1,7 @@
-# Публікація сайту на GitHub Pages після кожного push у гілку main
-name: Deploy to GitHub Pages
+# Публікація сайту на хостинг ukraine.com.ua (skilandhouse.com.ua) після кожного push у гілку main.
+# Дані FTP зберігаються в GitHub: Settings → Secrets and variables → Actions:
+# FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_DIR (папка сайту на хостингу, з / в кінці)
+name: Deploy to hosting
 
 on:
   push:
@@ -8,16 +10,14 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Одночасно працює лише одна публікація; нова не перериває ту, що вже йде
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -39,18 +39,13 @@ jobs:
       - name: Build Astro
         run: npm run build
 
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v4
+      # Завантажуються лише змінені файли; файли, яких більше немає в dist, видаляються з хостингу
+      - name: Upload to hosting
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ftps
+          local-dir: ./dist/
