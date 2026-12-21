@@ -11,6 +11,10 @@ const { lang, content: { header, hero } } = Astro.props;
 const path = pathWithoutLang(Astro.url.pathname);
 // Бейджі — по два в рядку, щоб відстань між ними не залежала від довжини тексту
 const featureRows = [hero.features.slice(0, 2), hero.features.slice(2)];
+// Прийменники, сполучники й числа (у, за, від, 8 км, a, in…) не лишаються в кінці рядка, а тире — на початку:
+// там нерозривний пробіл. Працює й для текстів, змінених в адмінці
+const shortWords = /(?<=^|[\s\u00a0(«"])(а|і|й|у|в|з|о|та|до|за|на|по|із|зі|від|для|без|над|під|при|a|an|in|on|at|to|of|by|for|the|and|\d+) /giu;
+const keepTogether = (text: string) => text.replace(shortWords, '$1\u00a0').replace(/ (?=[—–])/g, '\u00a0');
 ---
 
 <header class="header overlay-header">
@@ -97,8 +101,8 @@ const featureRows = [hero.features.slice(0, 2), hero.features.slice(2)];
       <img src={hero.location.icon} alt="" width="17" height="17" />
       {hero.location.label}
     </p>
-    <h1 class="hero__title heading-hero">{hero.title}</h1>
-    <p class="hero__subtitle body-lead">{hero.subtitle}</p>
+    <h1 class="hero__title heading-hero">{keepTogether(hero.title)}</h1>
+    <p class="hero__subtitle body-lead">{keepTogether(hero.subtitle)}</p>
 
     <div class="hero__features">
       {featureRows.map((row, r) => (
