@@ -47,7 +47,7 @@
       "label": "YABLUNYTSIA",
       "icon": "/images/icons/marker.svg"
     },
-    "title": "SkilandHouse — a cozy Carpathian getaway 8 km from Bukovel",
+    "title": "SkilandHouse — a cozy hotel in the Carpathians, just 8 km from Bukovel",
     "subtitle": "From quiet weekends for two to group trips and retreats — choose the kind of stay that suits you best.",
     "features": [
       {
@@ -73,8 +73,7 @@
       "popup": {
         "title": "Book a room",
         "ornament": {
-          "src": "/images/ornament-warm-small.webp",
-          "alt": ""
+          "src": "/images/ornament-warm-small.webp"
         },
         "closeLabel": "Close"
       }
