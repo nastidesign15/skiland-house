@@ -1,7 +1,9 @@
 ---
-// Дані про готель для Google (schema.org): назва, адреса, телефон, координати, зручності
+// Дані про готель для Google (schema.org): назва, адреса, телефон, координати, зручності, ціни номерів, FAQ.
+// Усе береться з контенту, тож після зміни цін чи питань в адмінці розмітка оновлюється сама
 import type { Content } from '../content';
 import type seoType from '../content/uk/seo.json';
+import general from '../content/shared/general.json';
 import { slugs, withBase } from '../languages';
 
 interface Props {
@@ -9,13 +11,29 @@ interface Props {
   seo: typeof seoType;
   header: Content['block1']['header'];
   features: Content['block1']['hero']['features'];
+  rooms: Content['block4']['rooms'];
+  map: Content['block13']['map'];
+  faq: Content['block12']['items'];
 }
 
-const { lang, seo, header, features } = Astro.props;
+const { lang, seo, header, features, rooms, map, faq } = Astro.props;
 const { hotel } = seo;
 const base = Astro.site ?? Astro.url;
 
-const schema = {
+// Ціна з тексту контенту: «3 500» або «3500» -> 3500
+const prices = rooms.map((room) => Number(String(room.price).replace(/\D/g, ''))).filter((price) => price > 0);
+const format = (price: number) => new Intl.NumberFormat(lang === 'uk' ? 'uk-UA' : 'en-US').format(price);
+const range = prices.length ? `${format(Math.min(...prices))}–${format(Math.max(...prices))}` : '';
+const priceRange = range && (lang === 'uk' ? `${range} грн` : `UAH ${range}`);
+
+// Звичайне посилання на Google Карти з коду місця в посиланні на вбудовану карту
+const place = map.src.match(/0x[0-9a-f]+%3A(0x[0-9a-f]+)/i)?.[1];
+const hasMap = place ? `https://maps.google.com/?cid=${BigInt(place).toString()}` : map.src;
+
+// Профілі готелю на інших сайтах (Google Maps, Booking); порожні посилання пропускаються
+const profiles = ((general as { profiles?: { href?: string }[] }).profiles ?? []).map((item) => item.href);
+
+const hotelSchema = {
   '@context': 'https://schema.org',
   '@type': 'Hotel',
   '@id': new URL(withBase('/#hotel'), base).href,
@@ -24,6 +42,7 @@ const schema = {
   url: new URL(withBase(`/${slugs[lang]}/`), base).href,
   image: new URL(withBase(seo.image.src), base).href,
   telephone: header.phone.label,
+  email: general.email,
   address: {
     '@type': 'PostalAddress',
     streetAddress: hotel.street,
@@ -33,12 +52,40 @@ const schema = {
     addressCountry: hotel.country,
   },
   geo: { '@type': 'GeoCoordinates', latitude: hotel.latitude, longitude: hotel.longitude },
+  hasMap,
   checkinTime: hotel.checkin,
   checkoutTime: hotel.checkout,
   petsAllowed: true,
+  availableLanguage: ['uk', 'en'],
+  ...(priceRange && { priceRange }),
   amenityFeature: features.map((item) => ({ '@type': 'LocationFeatureSpecification', name: item.label, value: true })),
-  sameAs: header.socials.map((item) => item.href).filter(Boolean),
+  makesOffer: rooms
+    .filter((room) => Number(String(room.price).replace(/\D/g, '')) > 0)
+    .map((room) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'HotelRoom', name: room.title },
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: Number(String(room.price).replace(/\D/g, '')),
+        priceCurrency: 'UAH',
+        unitText: room.priceUnit,
+      },
+    })),
+  sameAs: [...header.socials.map((item) => item.href), ...profiles].filter(Boolean),
 };
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+const json = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+<script is:inline type="application/ld+json" set:html={json(hotelSchema)} />
+{faq.length > 0 && <script is:inline type="application/ld+json" set:html={json(faqSchema)} />}

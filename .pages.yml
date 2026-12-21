@@ -59,6 +59,19 @@ content:
           - name: icon
             type: string
             hidden: true
+      - name: profiles
+        label: Профілі готелю на інших сайтах (Google Maps, Booking)
+        description: Для Google — посилання на картки готелю. На сайті не показуються.
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Назва
+            type: string
+          - name: href
+            label: Посилання
+            type: string
+            description: Повна адреса сторінки готелю. Порожнє — пропускається.
       - name: presentation
         label: PDF-презентація для груп
         type: file

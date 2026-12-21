@@ -16,5 +16,15 @@
       "icon": "/images/icons/telegram.svg"
     }
   ],
-  "presentation": "/files/skilandhouse-groups.pdf"
+  "presentation": "/files/skilandhouse-groups.pdf",
+  "profiles": [
+    {
+      "label": "Google Maps",
+      "href": ""
+    },
+    {
+      "label": "Booking",
+      "href": ""
+    }
+  ]
 }
