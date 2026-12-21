@@ -32,25 +32,43 @@
   "rooms": {
     "room1": [
       {
-        "src": "/images/room-1.webp",
+        "src": "/images/room-2.jpeg",
         "alt": {
           "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
           "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
         }
       },
       {
-        "src": "/images/room-1.webp",
+        "src": "/images/room-3.jpeg",
         "alt": {
           "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
           "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
         }
       },
       {
-        "src": "/images/room-1.webp",
+        "src": "/images/room-4.jpeg",
         "alt": {
           "uk": "Ліжка з білою постіллю та приліжкові лампи в номері SkilandHouse",
           "en": "Beds with white linen and bedside lamps in a SkilandHouse room"
         }
+      },
+      {
+        "src": "/images/room-9.jpg"
+      },
+      {
+        "src": "/images/room-5.jpg"
+      },
+      {
+        "src": "/images/room-6.jpg"
+      },
+      {
+        "src": "/images/room-7.jpg"
+      },
+      {
+        "src": "/images/room-10.jpg"
+      },
+      {
+        "src": "/images/room-8.jpg"
       }
     ],
     "room2": [
