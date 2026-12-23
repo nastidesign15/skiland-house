@@ -69,7 +69,7 @@
     ],
     "booking": {
       "title": "Бронювання",
-      "src": "https://my.easyms.co/reservation-module/moduleHtml?moduleKey=50003ab8-0299-4a50-b30f-058f883e8073&lng=uk",
+      "src": "https://module.roomster.com.ua/ua/11cbc5aa-4ad1-4336-b7f2-a58a866570a0",
       "popup": {
         "title": "Забронювати номер",
         "ornament": {

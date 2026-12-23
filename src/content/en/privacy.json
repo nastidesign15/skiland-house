@@ -8,7 +8,7 @@
     }
   },
   "title": "Privacy Policy",
-  "updated": "Last updated: 20 December 2026",
+  "updated": "Last updated: 23 December 2026",
   "intro": "This policy explains what personal data we receive through the SkilandHouse website, why we need it and what rights you have. We process data in accordance with the Law of Ukraine “On Personal Data Protection”.",
   "sections": [
     {
@@ -62,9 +62,9 @@
       "links": []
     },
     {
-      "title": "5. EasyMS booking module",
+      "title": "5. Roomster booking module",
       "paragraphs": [
-        "Online booking runs on EasyMS, a third-party service embedded in the website. The data you enter in the module goes to EasyMS and becomes available to us so that we can process your booking. The service may store technical data in your browser, such as your chosen language."
+        "Online booking runs on Roomster, a third-party service embedded in the website. The data you enter in the module goes to Roomster and becomes available to us so that we can process your booking. The service may store technical data in your browser, such as your chosen language."
       ],
       "list": [],
       "note": [],
@@ -77,7 +77,7 @@
       ],
       "list": [
         "staff who handle requests and bookings;",
-        "the EasyMS booking service;",
+        "the Roomster booking service;",
         "hosting, email and messaging providers we use for communication and to run the website;",
         "public authorities where required by law."
       ],
@@ -89,7 +89,7 @@
     {
       "title": "7. Cookies and third-party services",
       "paragraphs": [
-        "The website itself does not set advertising or analytics cookies. The EasyMS module and Google Maps are embedded in its pages. They may receive your IP address and use their own cookies under their own rules. You can restrict or delete cookies in your browser settings."
+        "The website itself does not set advertising or analytics cookies. The Roomster module and Google Maps are embedded in its pages. They may receive your IP address and use their own cookies under their own rules. You can restrict or delete cookies in your browser settings."
       ],
       "list": [],
       "note": [],

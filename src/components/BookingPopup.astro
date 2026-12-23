@@ -1,5 +1,5 @@
 ---
-// Вікно з модулем бронювання EasyMS. Відкривається кліком на будь-яке посилання з href="#book"
+// Вікно з модулем бронювання Roomster. Відкривається кліком на будь-яке посилання з href="#book"
 import type { Content } from '../content';
 import Popup from './Popup.astro';
 
@@ -17,32 +17,33 @@ const { content: { popup, title, src } } = Astro.props;
 </Popup>
 
 <script>
+  import { connectBookingModule } from '../bookingModule';
+
   // Модуль завантажується при першому відкритті, щоб не сповільнювати сторінку
-  const frame = document.querySelector<HTMLIFrameElement>('.book__frame');
+  const frame = document.querySelector<HTMLIFrameElement>('.book__frame')!;
   document.querySelectorAll('a[href="#book"]').forEach((link) =>
     link.addEventListener('click', () => {
-      if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.src!;
+      if (!frame.hasAttribute('src')) frame.src = frame.dataset.src!;
     })
   );
+  connectBookingModule(frame, (height) => (frame.parentElement!.style.height = `${height}px`));
 </script>
 
 <style>
-  /* Висоту задано вручну: сам модуль її не повідомляє, довший вміст скролиться всередині */
+  /* Висота тут — до завантаження, далі її задає скрипт */
   .book__window {
     width: 100%;
-    height: min(40rem, 80vh);
+    height: 10rem;
     margin-top: var(--space-40);
     overflow: hidden;
     background: white;
     border-radius: var(--radius-20);
   }
 
-  /* Ховає білу рамку 8px навколо вмісту модуля */
   .book__frame {
     display: block;
-    width: calc(100% + 1rem);
-    height: calc(100% + 1rem);
-    margin: -0.5rem;
+    width: 100%;
+    height: 100%;
     border: 0;
   }
 </style>

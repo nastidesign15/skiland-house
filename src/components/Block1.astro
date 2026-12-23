@@ -119,13 +119,15 @@ const keepTogether = (text: string) => text.replace(shortWords, '$1\u00a0').repl
 
     <div class="booking" id="booking">
       <div class="booking__window">
-        <iframe class="booking__frame" src={hero.booking.src} title={hero.booking.title}></iframe>
+        <iframe class="booking__frame" data-src={hero.booking.src} title={hero.booking.title}></iframe>
       </div>
     </div>
   </div>
 </section>
 
 <script>
+  import { connectBookingModule } from '../bookingModule';
+
   const header = document.querySelector('.header');
   const update = () => header?.classList.toggle('is-scrolled', window.scrollY > 0);
   update();
@@ -138,32 +140,45 @@ const keepTogether = (text: string) => text.replace(shortWords, '$1\u00a0').repl
   menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
   window.matchMedia('(width >= 1150px)').addEventListener('change', () => menu.close());
 
-  // Модуль бронювання розкривається, коли з ним працюють, щоб було видно календар і номери.
-  // Клік усередині iframe сторінці не видно, але фокус при цьому переходить на нього
+  // Модуль бронювання росте, коли в ньому відкривають календар чи список номерів. Під згорнутий модуль місце є
+  // на першому екрані, а вищий виступає за нього: на стільки ж відсуваємо наступний блок
   const hero = document.querySelector<HTMLElement>('.hero')!;
   const booking = document.querySelector<HTMLElement>('.booking')!;
-  const frame = document.querySelector('.booking__frame');
+  const bookingWindow = booking.querySelector<HTMLElement>('.booking__window')!;
+  const frame = booking.querySelector<HTMLIFrameElement>('.booking__frame')!;
+  let height = 0;
+  let closedHeight = Infinity;
 
-  // Відкритий модуль виступає за головну секцію: на стільки ж відсуваємо наступний блок
-  const toggleBooking = (open: boolean) => {
-    booking.classList.toggle('is-open', open);
-    const openHeight = parseFloat(getComputedStyle(booking, '::before').height);
-    const overhang = booking.getBoundingClientRect().top + openHeight - hero.getBoundingClientRect().bottom;
-    hero.style.marginBottom = open ? `${Math.max(0, overhang)}px` : '';
+  const fitBooking = () => {
+    if (!height) return;
+    closedHeight = Math.min(closedHeight, height);
+    booking.style.setProperty('--booking-height', `${closedHeight}px`);
+    bookingWindow.style.height = `${height}px`;
+    const overhang = booking.getBoundingClientRect().top + height - hero.getBoundingClientRect().bottom;
+    hero.style.marginBottom = `${Math.max(0, overhang)}px`;
   };
 
-  window.addEventListener('blur', () => {
-    setTimeout(() => {
-      if (document.activeElement === frame) toggleBooking(true);
-    });
+  connectBookingModule(frame, (value) => {
+    height = value;
+    fitBooking();
   });
-  document.addEventListener('click', () => toggleBooking(false));
-  window.addEventListener('resize', () => toggleBooking(booking.classList.contains('is-open')));
 
-  // Після розкриття докручуємо сторінку, щоб модуль було видно повністю
-  const bookingWindow = document.querySelector('.booking__window');
-  bookingWindow?.addEventListener('transitionend', () => {
-    if (booking.classList.contains('is-open')) bookingWindow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  // Адресу задаємо лише тепер, щоб не пропустити перше повідомлення модуля
+  frame.src = frame.dataset.src!;
+
+  // На іншій ширині згорнутий модуль має іншу висоту
+  let width = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== width) closedHeight = Infinity;
+    width = window.innerWidth;
+    fitBooking();
+  });
+
+  // Після розкриття докручуємо сторінку, щоб модуль було видно
+  bookingWindow.addEventListener('transitionend', () => {
+    if (height > closedHeight && document.activeElement === frame) {
+      bookingWindow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
 </script>
 
@@ -316,23 +331,14 @@ const keepTogether = (text: string) => text.replace(shortWords, '$1\u00a0').repl
     gap: var(--space-10);
   }
 
-  /* Модуль бронювання EasyMS. Його висоту задано вручну: сам модуль її не повідомляє */
+  /* Модуль бронювання Roomster. Висота тут — до завантаження, далі її задає скрипт */
   .booking {
-    --booking-height: 8.25rem;
-    --booking-height-open: min(40rem, 80vh);
+    --booking-height: 10rem;
     position: relative;
     width: calc(100% + var(--space-5));
     height: var(--booking-height);
     margin-top: calc(var(--section-padding) + var(--space-40)); /* 140px */
     margin-left: calc(-1 * var(--space-5));
-  }
-
-  /* Невидима мірка: з неї скрипт бере висоту відкритого модуля */
-  .booking::before {
-    content: '';
-    position: absolute;
-    height: var(--booking-height-open);
-    visibility: hidden;
   }
 
   .booking__window {
@@ -346,16 +352,10 @@ const keepTogether = (text: string) => text.replace(shortWords, '$1\u00a0').repl
     scroll-margin-block: calc(var(--section-padding) - var(--space-10)) var(--space-20);
   }
 
-  .booking.is-open .booking__window {
-    height: var(--booking-height-open);
-  }
-
-  /* Ховає білу рамку 8px навколо вмісту модуля */
   .booking__frame {
     display: block;
-    width: calc(100% + 1rem);
-    height: calc(100% + 1rem);
-    margin: -0.5rem;
+    width: 100%;
+    height: 100%;
     border: 0;
   }
 
