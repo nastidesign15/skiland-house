@@ -1,0 +1,9 @@
+---
+// Тег підтвердження Google Search Console. Код задається в адмінці (розділ «Інтеграції»), порожнє поле — тега немає
+import integrations from '../content/shared/integrations.json';
+
+// Pages CMS видаляє порожні поля, тому коду може не бути
+const code = (integrations as Partial<typeof integrations>).googleSearchConsole?.trim();
+---
+
+{code && <meta name="google-site-verification" content={code} />}

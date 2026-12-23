@@ -1,0 +1,71 @@
+---
+// Коди аналітики й реклами. Ідентифікатори задаються в адмінці (розділ «Інтеграції»): порожнє поле — сервіс не підключено.
+// Працюють лише на опублікованому сайті, щоб локальні перегляди не потрапляли в статистику
+import integrations from '../content/shared/integrations.json';
+
+// Pages CMS видаляє порожні поля, тому будь-якого з них може не бути
+const ids: Partial<typeof integrations> = integrations;
+const formats = {
+  googleTagManager: /^GTM-[A-Z0-9]+$/,
+  googleAnalytics: /^G-[A-Z0-9]+$/,
+  facebookPixel: /^\d{10,20}$/,
+};
+
+const idOf = (name: keyof typeof formats) => {
+  const id = ids[name]?.trim();
+  if (!id || !import.meta.env.PROD) return '';
+  if (formats[name].test(id)) return id;
+  console.warn(`Інтеграції: ${name} має неправильний формат («${id}») і не підключений`);
+  return '';
+};
+
+const gtm = idOf('googleTagManager');
+const analytics = idOf('googleAnalytics');
+const pixel = idOf('facebookPixel');
+---
+
+{
+  gtm && (
+    <script is:inline define:vars={{ gtm }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${gtm}`;
+      document.head.append(script);
+    </script>
+  )
+}
+{analytics && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analytics}`} />}
+{
+  analytics && (
+    <script is:inline define:vars={{ analytics }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', analytics);
+    </script>
+  )
+}
+{
+  pixel && (
+    <script is:inline define:vars={{ pixel }}>
+      const fbq = function () {
+        fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+      };
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = '2.0';
+      fbq.queue = [];
+      window.fbq = window._fbq = fbq;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.append(script);
+      fbq('init', pixel);
+      fbq('track', 'PageView');
+    </script>
+  )
+}

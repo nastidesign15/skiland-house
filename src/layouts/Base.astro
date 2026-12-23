@@ -2,7 +2,9 @@
 import '@fontsource-variable/onest';
 import '../styles/variables.css';
 import '../styles/global.css';
+import Integrations from '../components/Integrations.astro';
 import Reveal from '../components/Reveal.astro';
+import SearchConsole from '../components/SearchConsole.astro';
 import { pathWithoutLang, slugs, withBase } from '../languages';
 
 interface Props {
@@ -47,6 +49,8 @@ const locales = { uk: 'uk_UA', en: 'en_US' };
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#263b32" />
+    <SearchConsole />
+    <Integrations />
     <slot name="head" />
   </head>
   <body>

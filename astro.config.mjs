@@ -7,5 +7,5 @@ const base = '';
 export default defineConfig({
   site: 'https://skilandhouse.com.ua',
   base,
-  redirects: { '/': `${base}/ua/`, '/uk': `${base}/ua/` },
+  redirects: { '/uk': `${base}/ua/` },
 });

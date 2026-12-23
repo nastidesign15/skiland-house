@@ -77,6 +77,62 @@ content:
         type: file
         options:
           media: files
+  - name: integrations
+    label: "Інтеграції: бронювання, аналітика, реклама"
+    type: file
+    path: src/content/shared/integrations.json
+    format: json
+    description: "Поля Google і Facebook можна лишити порожніми й заповнити пізніше: порожнє поле — сервіс не підключено. Вставляйте лише ідентифікатор, а не весь код. Якщо Analytics чи Pixel уже налаштовані всередині Tag Manager, тут їх не вказуйте: відвідування рахуватимуться двічі."
+    fields:
+      - name: bookingModule
+        label: Модуль бронювання
+        description: Показується на першому екрані та у вікні «Забронювати». Новий код замінить модуль в обох місцях.
+        type: object
+        fields:
+          - name: uk
+            label: Код для української версії
+            type: text
+            required: true
+            description: "Вставте весь код модуля (iframe разом зі script) або лише посилання"
+            pattern:
+              regex: "^\\s*(https://[^\\s<>]+\\s*$|[\\s\\S]*<iframe[^>]*\\ssrc\\s*=\\s*[\"']https://)"
+              message: "Потрібен код з iframe або посилання, що починається з https://"
+          - name: en
+            label: Код для англійської версії
+            type: text
+            required: true
+            description: "Код або посилання англійського модуля: в адресі Roomster має бути /en/ замість /ua/"
+            pattern:
+              regex: "^\\s*(https://[^\\s<>]+\\s*$|[\\s\\S]*<iframe[^>]*\\ssrc\\s*=\\s*[\"']https://)"
+              message: "Потрібен код з iframe або посилання, що починається з https://"
+      - name: googleTagManager
+        label: Google Tag Manager
+        type: string
+        description: "Ідентифікатор контейнера, наприклад GTM-ABC1234"
+        pattern:
+          regex: "^(GTM-[A-Z0-9]+)?$"
+          message: "Має починатися з GTM-, без пробілів"
+      - name: googleAnalytics
+        label: Google Analytics 4
+        type: string
+        description: "Ідентифікатор вимірювання, наприклад G-ABC1234567"
+        pattern:
+          regex: "^(G-[A-Z0-9]+)?$"
+          message: "Має починатися з G-, без пробілів"
+      - name: facebookPixel
+        label: Facebook Pixel (Meta)
+        type: string
+        description: "Номер пікселя: лише цифри, наприклад 123456789012345"
+        pattern:
+          regex: "^([0-9]{10,20})?$"
+          message: "Лише цифри, без пробілів"
+      - name: googleSearchConsole
+        label: Google Search Console
+        type: string
+        description: "Код підтвердження сайту: спосіб «Тег HTML», лише значення в лапках після content="
+        pattern:
+          regex: "^([A-Za-z0-9_-]{20,100})?$"
+          message: "Лише код після content=, без лапок, пробілів і самого тега"
   - name: photos
     label: Фото (спільні для обох мов)
     type: file
@@ -422,9 +478,6 @@ content:
               - name: title
                 label: Назва модуля
                 type: string
-              - name: src
-                type: string
-                hidden: true
               - name: popup
                 label: Вікно бронювання
                 type: object
@@ -1658,9 +1711,6 @@ content:
               - name: title
                 label: Назва модуля
                 type: string
-              - name: src
-                type: string
-                hidden: true
               - name: popup
                 label: Вікно бронювання
                 type: object

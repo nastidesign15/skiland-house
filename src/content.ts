@@ -1,9 +1,10 @@
 // Збирає контент сторінки мовою lang: тексти з src/content/uk|en, а фото й контакти — зі спільних файлів src/content/shared.
-// Спільні дані редагуються один раз в адмінці (розділи «Фото» і «Загальне») і потрапляють в обидві мовні версії
+// Спільні дані редагуються один раз в адмінці (розділи «Фото», «Загальне» та «Інтеграції») і потрапляють в обидві мовні версії
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import general from './content/shared/general.json';
+import integrations from './content/shared/integrations.json';
 import photos from './content/shared/photos.json';
 import type Block1 from './content/uk/block1.json';
 import type Block2 from './content/uk/block2.json';
@@ -61,6 +62,16 @@ const withEmptyLists = (privacy: typeof Privacy): typeof Privacy => ({
   })),
 });
 
+// В адмінку можна вставити весь код модуля або лише посилання: беремо адресу iframe.
+// Скрипт із коду не потрібен — висоту й переходи обробляє src/bookingModule.ts
+const moduleSrc = (code: string) => {
+  const src = code.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i)?.[1] ?? code.trim();
+  if (!/^https:\/\/[^\s<>"']+$/.test(src)) {
+    throw new Error('Інтеграції: у коді модуля бронювання немає iframe з адресою https://');
+  }
+  return src.replaceAll('&amp;', '&');
+};
+
 export async function getContent(lang: Lang) {
   return withAlts(await buildContent(lang));
 }
@@ -102,7 +113,12 @@ async function buildContent(lang: Lang) {
         phone: { ...block1.header.phone, label: general.phone.number, href: tel },
         socials,
       },
-      hero: { ...block1.hero, background: photo(photos.hero) },
+      hero: {
+        ...block1.hero,
+        background: photo(photos.hero),
+        // Одне посилання для першого екрана і вікна «Забронювати»
+        booking: { ...block1.hero.booking, src: moduleSrc(integrations.bookingModule[lang]) },
+      },
     },
     block2: { ...block2, gallery: await Promise.all(photos.about.map(withSize)) },
     block3: { ...block3, button: { ...block3.button, href: tel } },

@@ -1,0 +1,22 @@
+---
+// Головна адреса домену веде на українську версію. Google Search Console шукає свій тег саме тут
+import SearchConsole from '../components/SearchConsole.astro';
+import { withBase } from '../languages';
+
+const home = withBase('/ua/');
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <title>SkilandHouse</title>
+    <meta http-equiv="refresh" content={`0;url=${home}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(home, Astro.site).href} />
+    <SearchConsole />
+  </head>
+  <body>
+    <a href={home}>SkilandHouse</a>
+  </body>
+</html>
