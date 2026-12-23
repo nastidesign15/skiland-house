@@ -1,11 +1,9 @@
 {
   "ornament": {
-    "src": "/images/ornament-warm-small.webp",
-    "alt": ""
+    "src": "/images/ornament-warm-small.webp"
   },
   "badge": {
-    "src": "/images/ornament-badge.webp",
-    "alt": ""
+    "src": "/images/ornament-badge.webp"
   },
   "title": "Choose your space",
   "subtitle": "For a romantic trip, a family weekend or a getaway with friends — choose the room that's just right for your company.",
@@ -41,7 +39,7 @@
         }
       ],
       "price": "3 500",
-      "priceUnit": "UAH / person",
+      "priceUnit": "UAH",
       "button": {
         "label": "Check availability",
         "href": "#book"
@@ -74,7 +72,7 @@
         }
       ],
       "price": "3 700",
-      "priceUnit": "UAH / person",
+      "priceUnit": "UAH ",
       "button": {
         "label": "Check availability",
         "href": "#book"
@@ -107,7 +105,7 @@
         }
       ],
       "price": "4 000",
-      "priceUnit": "UAH / person",
+      "priceUnit": "UAH",
       "button": {
         "label": "Check availability",
         "href": "#book"
