@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Головна адреса і стара /uk ведуть на українську версію
+RewriteRule ^(uk/?)?$ https://skilandhouse.com.ua/ua/ [R=301,L]
+
+# Одна адреса сайту: без www. Перехід з http на https увімкнено в панелі хостингу
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://skilandhouse.com.ua%{REQUEST_URI} [R=301,L]
