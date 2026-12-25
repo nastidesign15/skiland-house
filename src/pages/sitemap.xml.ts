@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { slugs, withBase } from '../languages';
 
-const pages = ['/', '/privacy-policy/'];
+const pages = ['/', '/privacy-policy/', '/public-offer/'];
 
 export const GET: APIRoute = ({ site, url }) => {
   const urlFor = (code: keyof typeof slugs, page: string) => new URL(withBase(`/${slugs[code]}${page}`), site ?? url).href;

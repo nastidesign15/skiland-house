@@ -1559,6 +1559,79 @@ content:
               - name: href
                 label: Адреса
                 type: string
+  - name: uk-offer
+    label: УКР · Сторінка «Договір оферти»
+    type: file
+    path: src/content/uk/offer.json
+    format: json
+    fields:
+      - name: seo
+        label: SEO сторінки
+        type: object
+        fields:
+          - name: title
+            label: Заголовок у Google і на вкладці браузера
+            type: string
+            description: До 60 символів
+          - name: description
+            label: Опис у Google
+            type: text
+            description: До 160 символів
+          - name: image
+            label: Картинка для соцмереж
+            type: object
+            fields:
+              - name: src
+                label: Картинка
+                type: image
+                description: JPG 1200×630 px
+                options:
+                  media: images
+              - name: alt
+                label: Опис картинки
+                type: string
+      - name: title
+        label: Заголовок сторінки
+        type: string
+      - name: updated
+        label: Дата оновлення
+        type: string
+        description: "Наприклад «Оновлено: 20 грудня 2026 року»"
+      - name: intro
+        label: Вступ
+        type: text
+      - name: sections
+        label: Розділи
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Заголовок розділу
+            type: string
+          - name: paragraphs
+            label: Абзаци
+            type: text
+            description: Кожен абзац окремо
+            list: true
+          - name: list
+            label: Пункти списку
+            type: text
+            list: true
+          - name: note
+            label: Абзаци після списку
+            type: text
+            list: true
+          - name: links
+            label: Посилання
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                label: Адреса
+                type: string
   - name: uk-thanks
     label: УКР · Сторінка подяки
     type: file
@@ -2723,6 +2796,79 @@ content:
     label: АНГЛ · Сторінка «Політика конфіденційності»
     type: file
     path: src/content/en/privacy.json
+    format: json
+    fields:
+      - name: seo
+        label: SEO сторінки
+        type: object
+        fields:
+          - name: title
+            label: Заголовок у Google і на вкладці браузера
+            type: string
+            description: До 60 символів
+          - name: description
+            label: Опис у Google
+            type: text
+            description: До 160 символів
+          - name: image
+            label: Картинка для соцмереж
+            type: object
+            fields:
+              - name: src
+                label: Картинка
+                type: image
+                description: JPG 1200×630 px
+                options:
+                  media: images
+              - name: alt
+                label: Опис картинки
+                type: string
+      - name: title
+        label: Заголовок сторінки
+        type: string
+      - name: updated
+        label: Дата оновлення
+        type: string
+        description: "Наприклад «Оновлено: 20 грудня 2026 року»"
+      - name: intro
+        label: Вступ
+        type: text
+      - name: sections
+        label: Розділи
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Заголовок розділу
+            type: string
+          - name: paragraphs
+            label: Абзаци
+            type: text
+            description: Кожен абзац окремо
+            list: true
+          - name: list
+            label: Пункти списку
+            type: text
+            list: true
+          - name: note
+            label: Абзаци після списку
+            type: text
+            list: true
+          - name: links
+            label: Посилання
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Текст посилання
+                type: string
+              - name: href
+                label: Адреса
+                type: string
+  - name: en-offer
+    label: АНГЛ · Сторінка «Договір оферти»
+    type: file
+    path: src/content/en/offer.json
     format: json
     fields:
       - name: seo

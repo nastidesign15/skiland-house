@@ -39,8 +39,8 @@ const split = (text: string) =>
     <p>{content.intro}</p>
 
     {content.sections.map((section) => (
-      <section class="policy__section">
-        <h2 class="policy__subtitle heading-card">{section.title}</h2>
+      <section class:list={['policy__section', !section.title && 'policy__section--continued']}>
+        {section.title && <h2 class="policy__subtitle heading-card">{section.title}</h2>}
         {section.paragraphs.map((text) => (
           <p>{split(text).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
         ))}
@@ -83,6 +83,11 @@ const split = (text: string) =>
     display: grid;
     gap: var(--space-10);
     margin-top: var(--space-26);
+  }
+
+  /* Частина без заголовка продовжує попередній розділ */
+  .policy__section--continued {
+    margin-top: 0;
   }
 
   .policy__subtitle {

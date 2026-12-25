@@ -105,6 +105,7 @@ async function buildContent(lang: Lang) {
   return {
     seo: file<typeof Seo>(lang, 'seo'),
     privacy: withEmptyLists(file<typeof Privacy>(lang, 'privacy')),
+    offer: withEmptyLists(file<typeof Privacy>(lang, 'offer')),
     thanks: file<typeof Thanks>(lang, 'thanks'),
     block1: {
       ...block1,

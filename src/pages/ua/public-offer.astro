@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PrivacyPolicy from '../../components/PrivacyPolicy.astro';
+import Block14 from '../../components/Block14.astro';
+import BookingPopup from '../../components/BookingPopup.astro';
+import { getContent } from '../../content';
+
+const { offer, block1, block14 } = await getContent('uk');
+---
+
+<Base lang="uk" seo={offer.seo}>
+  <PrivacyPolicy lang="uk" header={block1.header} content={offer} />
+  <Block14 lang="uk" content={block14} />
+  <BookingPopup content={block1.hero.booking} />
+</Base>
