@@ -1,11 +1,9 @@
 {
   "ornament": {
-    "src": "/images/ornament-warm-small.webp",
-    "alt": ""
+    "src": "/images/ornament-warm-small.webp"
   },
   "badge": {
-    "src": "/images/ornament-badge.webp",
-    "alt": ""
+    "src": "/images/ornament-badge.webp"
   },
   "title": "Оберіть свій простір",
   "subtitle": "Для романтичної поїздки, сімейних вихідних або подорожі\nз друзями — оберіть номер, у якому буде комфортно саме вашій компанії.",
@@ -41,7 +39,7 @@
         }
       ],
       "price": "3 500",
-      "priceUnit": "грн / особа",
+      "priceUnit": "грн",
       "button": {
         "label": "Перевірити доступність",
         "href": "#book"
@@ -74,7 +72,7 @@
         }
       ],
       "price": "3 700",
-      "priceUnit": "грн / особа",
+      "priceUnit": "грн",
       "button": {
         "label": "Перевірити доступність",
         "href": "#book"
@@ -107,7 +105,7 @@
         }
       ],
       "price": "4 000",
-      "priceUnit": "грн / особа",
+      "priceUnit": "грн",
       "button": {
         "label": "Перевірити доступність",
         "href": "#book"
