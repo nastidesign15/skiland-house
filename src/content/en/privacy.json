@@ -7,92 +7,102 @@
       "alt": "SkilandHouse hotel in Yablunytsia in winter"
     }
   },
-  "title": "Privacy Policy",
-  "updated": "Last updated: 23 December 2026",
-  "intro": "This policy explains what personal data we receive through the SkilandHouse website, why we need it and what rights you have. We process data in accordance with the Law of Ukraine “On Personal Data Protection”.",
+  "title": "Privacy and Personal Data Processing Policy",
+  "updated": "Last updated: 25 December 2026",
+  "intro": "This Privacy and Personal Data Processing Policy (the “Policy”) sets out how the personal data of users of the SkilandHouse hotel website (the “Website”) is collected, stored, used, protected and transferred, as well as the rights of personal data subjects. Personal data is processed in accordance with the Constitution of Ukraine, the Law of Ukraine “On Personal Data Protection” No. 2297-VI of 01.06.2010 (the “Law”), the Law of Ukraine “On Electronic Commerce”, the Law of Ukraine “On Tourism” and other regulations of Ukraine. This is a translation for convenience; in case of any discrepancy, the Ukrainian version prevails.",
   "sections": [
     {
-      "title": "1. Who processes your data",
+      "title": "1. Information about the personal data controller",
       "paragraphs": [
-        "The data controller is Svit Taboriv LLC (ТОВ «Світ таборів») (“we”), SkilandHouse hotel: 342a Horishkiv St, Yablunytsia, 78592, Ukraine.",
-        "Phone: +380 67 836 90 99",
-        "Email: skilendjablunica@gmail.com"
-      ],
-      "list": [],
-      "note": [],
-      "links": []
-    },
-    {
-      "title": "2. What data we collect",
-      "paragraphs": [],
-      "list": [
-        "Group stay request form: full name, phone number, check-in and check-out dates, number of people.",
-        "Online booking module: name, phone number, email, dates, selected room, number of guests and any special requests you leave.",
-        "Enquiries by phone, email or social media: contact details and information you choose to share.",
-        "Technical data: IP address, browser and device type, time of visit. The server hosting the website may record these automatically."
-      ],
-      "note": [
-        "The form and the booking module on the website do not ask for bank card details. Please do not include health information or other sensitive data in your special requests."
-      ],
-      "links": []
-    },
-    {
-      "title": "3. Why we need this data",
-      "paragraphs": [],
-      "list": [
-        "to reply to your request and check room availability;",
-        "to make, change or cancel a booking;",
-        "to contact you about your stay;",
-        "to meet legal requirements, including accounting;",
-        "to keep the website running and secure."
-      ],
-      "note": [
-        "We do not use your data for marketing messages without your separate consent."
-      ],
-      "links": []
-    },
-    {
-      "title": "4. Legal grounds",
-      "paragraphs": [
-        "We process data on the basis of your consent, to enter into and perform an accommodation contract, and to fulfil our legal obligations.",
-        "You give consent for a group request by ticking the box in the form. You can withdraw it at any time by writing to us. This does not affect processing carried out before the withdrawal."
-      ],
-      "list": [],
-      "note": [],
-      "links": []
-    },
-    {
-      "title": "5. Roomster booking module",
-      "paragraphs": [
-        "Online booking runs on Roomster, a third-party service embedded in the website. The data you enter in the module goes to Roomster and becomes available to us so that we can process your booking. The service may store technical data in your browser, such as your chosen language."
-      ],
-      "list": [],
-      "note": [],
-      "links": []
-    },
-    {
-      "title": "6. Who we share data with",
-      "paragraphs": [
-        "We do not sell personal data. It may be accessed only by:"
+        "The controller of the personal data processed through the Website is:"
       ],
       "list": [
-        "staff who handle requests and bookings;",
-        "the Roomster booking service;",
-        "hosting, email and messaging providers we use for communication and to run the website;",
-        "public authorities where required by law."
+        "Name: Svit Taboriv Limited Liability Company (ТОВ «Світ таборів», EDRPOU code 45492371), operating SkilandHouse hotel;",
+        "Location: 342a Horishkiv St, Yablunytsia village, Nadvirna District, Ivano-Frankivsk Oblast, 78592, Ukraine."
       ],
       "note": [
-        "Some of these services may process data outside Ukraine."
+        "Contact phone: +380 67 836 90 99",
+        "Email for personal data enquiries: skilendjablunica@gmail.com"
       ],
       "links": []
     },
     {
-      "title": "7. Cookies and third-party services",
+      "title": "2. Personal data we collect and its categories",
       "paragraphs": [
-        "The website itself does not set advertising or analytics cookies. The Roomster module and Google Maps are embedded in its pages. They may receive your IP address and use their own cookies under their own rules. You can restrict or delete cookies in your browser settings."
+        "Depending on how the user interacts with the Website, the Controller may collect and process the following categories of personal data:"
       ],
-      "list": [],
-      "note": [],
+      "list": [
+        "When filling in the group stay request form: full name, contact phone number, preferred check-in and check-out dates, number of people in the group, additional comments;",
+        "When using the online booking module: full name, phone number, email address, check-in and check-out dates, category of the selected room, number of guests (adults and children), individual requests regarding the stay;",
+        "When contacting us by phone, email, messengers or social media: contact details (phone number, email address, messenger or social media profile identifier) and information the user voluntarily provides in the enquiry;",
+        "Technical data: IP address, browser type and version, device type, operating system, date and time of visits to Website pages, which are automatically recorded by server software when the Website is used."
+      ],
+      "note": [
+        "Important: The request form on the Website and the booking module do not ask for or store payment card details. In accordance with Article 7 of the Law of Ukraine “On Personal Data Protection”, the Controller does not collect special categories of data (sensitive data). We ask users not to include in the request or comment fields any information about health, racial or ethnic origin, political, religious or ideological beliefs, etc."
+      ],
+      "links": []
+    },
+    {
+      "title": "3. Purposes of personal data processing",
+      "paragraphs": [
+        "Personal data is processed solely to achieve specific, lawful purposes determined before its collection, namely:"
+      ],
+      "list": [
+        "handling accommodation requests, checking room availability and providing consultations;",
+        "concluding and performing the public agreement for hotel services (making, confirming, changing or cancelling a booking);",
+        "communicating with guests, parents of children, and children before check-in, during the stay and after departure from the hotel;",
+        "keeping accounting, tax and hotel records and fulfilling the obligations imposed on the Controller by the laws of Ukraine;",
+        "ensuring the technical operation and information security of the Website and preventing fraud."
+      ],
+      "note": [
+        "The Controller does not use personal data to send advertising or marketing messages without the prior separate consent of the personal data subject."
+      ],
+      "links": []
+    },
+    {
+      "title": "4. Legal grounds for personal data processing",
+      "paragraphs": [
+        "In accordance with Article 11 of the Law of Ukraine “On Personal Data Protection”, the grounds for processing personal data are:"
+      ],
+      "list": [
+        "User consent: the consent of the personal data subject to the processing of their personal data (given by ticking the relevant box (checkbox) before submitting a request or booking form on the Website);",
+        "Performance of a contract: the conclusion and performance of a transaction to which the personal data subject is a party or which is concluded for their benefit, or the taking of steps prior to concluding a transaction at the request of the personal data subject;",
+        "Compliance with the law: the need to fulfil an obligation of the personal data Controller provided for by the current laws of Ukraine (tax, accounting, etc.);",
+        "Legitimate interest: the need to protect the legitimate interests of the Controller (ensuring Website security, settling claims), except where the need to protect the fundamental rights and freedoms of the data subject overrides such interests."
+      ],
+      "note": [
+        "The personal data subject has the right to withdraw their consent at any time by sending a notice to the Controller’s email address. Withdrawal of consent does not affect the lawfulness of personal data processing carried out before the withdrawal."
+      ],
+      "links": []
+    },
+    {
+      "title": "5. Personal data processors and transfer of data to third parties",
+      "paragraphs": [
+        "The Controller does not sell personal data or transfer it to third parties for commercial purposes. Personal data may be accessed only by:"
+      ],
+      "list": [
+        "authorised employees of Svit Taboriv LLC who are directly involved in handling requests, bookings and guest services and are obliged not to disclose personal data;",
+        "the personal data processor — the provider of the hotel automation software and the Roomster online booking module integrated into the Website. Data entered in the booking module is transferred through the Roomster system to the Controller to register and manage the booking;",
+        "providers of hosting, Website technical support, email and communication services — to the extent necessary to keep the Website running and communicate with users;",
+        "state authorities, law enforcement and supervisory bodies and medical institutions — solely on the grounds, within the powers and in the manner provided for by the Constitution and laws of Ukraine."
+      ],
+      "note": [
+        "Certain technical services we use (email services, Google services, etc.) may process data on servers located outside Ukraine, provided that an adequate level of personal data protection is ensured in accordance with Article 29 of the Law of Ukraine “On Personal Data Protection”."
+      ],
+      "links": []
+    },
+    {
+      "title": "6. Use of cookies and third-party widgets",
+      "paragraphs": [
+        "The Website does not use its own advertising or behavioural analytics cookies. However, third-party software components are integrated into the Website’s pages:"
+      ],
+      "list": [
+        "Roomster booking module: uses technical (functional) cookies and the browser’s local storage for the correct operation of the booking form and to save the selected interface language and session parameters;",
+        "Google Maps: an interactive location map which, when loading, may receive the user’s IP address and set its own cookies in accordance with Google’s Privacy Policy."
+      ],
+      "note": [
+        "Users can change their web browser settings to block, restrict or delete cookies. Blocking technical cookies may affect the correct operation of the online booking module."
+      ],
       "links": [
         {
           "label": "Google Privacy Policy",
@@ -101,57 +111,75 @@
       ]
     },
     {
-      "title": "8. How long we keep data",
-      "paragraphs": [],
+      "title": "7. Personal data retention periods",
+      "paragraphs": [
+        "Personal data is stored no longer than necessary to achieve the purpose of its processing, unless otherwise provided by the laws of Ukraine:"
+      ],
       "list": [
-        "Group stay requests that did not lead to a booking: up to 12 months.",
-        "Booking data: for as long as needed to provide our services and meet legal requirements."
+        "data from group stay requests or consultations that did not result in a contract (booking) is stored for no more than 12 (twelve) months from receipt of the enquiry;",
+        "data of completed bookings and primary accounting documents is stored for the period of providing hotel services and for 3 (three) years after the end of the reporting period (or another period established by the tax and archival laws of Ukraine);",
+        "server logs are stored for the period necessary to ensure Website security (usually up to 12 months)."
       ],
       "note": [
-        "After that, we delete or anonymise the data."
+        "After the established retention periods end, or if consent is withdrawn (in the absence of other legal grounds for processing), personal data is deleted or anonymised in the manner prescribed by the Law."
       ],
       "links": []
     },
     {
-      "title": "9. Your rights",
+      "title": "8. Rights of the personal data subject",
       "paragraphs": [
-        "You have the right to:"
+        "In accordance with Article 8 of the Law of Ukraine “On Personal Data Protection”, each user (personal data subject) has the right to:"
       ],
       "list": [
-        "know what data we process, where we got it and who we share it with;",
-        "access your data;",
-        "have it corrected or deleted;",
-        "object to its processing;",
-        "withdraw your consent;",
-        "lodge a complaint with the Ukrainian Parliament Commissioner for Human Rights or a court."
+        "know the sources of collection and location of their personal data, the purpose of its processing, and the location or place of residence (stay) of the personal data controller or processor, or authorise persons to obtain this information on their behalf, except in cases established by law;",
+        "receive information about the conditions for granting access to personal data, including information about third parties to whom their personal data is transferred;",
+        "access their personal data;",
+        "receive, no later than thirty calendar days from receipt of the request, except in cases provided for by law, a response as to whether their personal data is being processed, and receive the content of such personal data;",
+        "submit a reasoned request to the personal data controller objecting to the processing of their personal data;",
+        "submit a reasoned request for any personal data controller or processor to change or destroy their personal data if it is processed unlawfully or is inaccurate;",
+        "have their personal data protected from unlawful processing and accidental loss, destruction or damage due to intentional concealment, failure to provide or untimely provision, and be protected from the provision of information that is inaccurate or discredits the honour, dignity and business reputation of an individual;",
+        "lodge complaints about the processing of their personal data with the Ukrainian Parliament Commissioner for Human Rights or with a court;",
+        "use legal remedies in the event of a violation of personal data protection laws;",
+        "make reservations limiting the right to process their personal data when giving consent;",
+        "withdraw consent to the processing of personal data;",
+        "know the mechanism of automatic processing of personal data;",
+        "be protected from an automated decision that has legal consequences for them."
       ],
-      "note": [
-        "To exercise your rights, write to us at skilendjablunica@gmail.com. We will reply within 30 calendar days."
-      ],
+      "note": [],
       "links": []
     },
     {
-      "title": "10. Children's data",
+      "title": "9. How to exercise your rights",
       "paragraphs": [
-        "The request form and bookings must be completed by adults. If a child has given us data without parental consent, let us know and we will delete it."
+        "To exercise their rights, the personal data subject may send a written request to skilendjablunica@gmail.com or by post to the address of the Controller’s location.",
+        "In accordance with Article 16 of the Law of Ukraine “On Personal Data Protection”, the request must state: the surname, first name and patronymic, place of residence (place of stay) and details of the identity document of the individual submitting the request (for an individual applicant), as well as the substance of the request. The request is reviewed within no more than 20 working days from the day of its receipt (to consider whether it can be satisfied), and the total response time is no more than 30 calendar days."
       ],
       "list": [],
       "note": [],
       "links": []
     },
     {
-      "title": "11. Security",
+      "title": "10. Processing of minors’ personal data",
       "paragraphs": [
-        "We restrict access to personal data and take organisational and technical measures to protect it from loss, alteration and unlawful access."
+        "The request forms and the booking module on the Website are intended solely for persons who have reached the age of 18 and have full civil capacity. Children’s personal data (the child’s age when booking) is provided solely by their parents or other legal representatives for the purpose of calculating the price and conditions of accommodation. If you become aware that a minor has submitted their personal data through the Website without the consent of their legal representatives, please notify us immediately at skilendjablunica@gmail.com so that such data can be deleted without delay."
       ],
       "list": [],
       "note": [],
       "links": []
     },
     {
-      "title": "12. Changes to this policy",
+      "title": "11. Personal data protection",
       "paragraphs": [
-        "We may update this policy. The current version is always available on this page, with the date of the last update at the top."
+        "The Controller takes the necessary organisational, legal and technical measures to protect personal data from accidental loss or destruction and from unlawful processing, including unlawful destruction of or access to personal data, in accordance with Article 24 of the Law of Ukraine “On Personal Data Protection” and the Standard Procedure for Personal Data Processing approved by Order of the Ukrainian Parliament Commissioner for Human Rights No. 1/02-14 of 08.01.2014. In particular, data transmission encryption (HTTPS protocol), differentiation of employee access rights and protection of server infrastructure are applied."
+      ],
+      "list": [],
+      "note": [],
+      "links": []
+    },
+    {
+      "title": "12. Final provisions and amendments",
+      "paragraphs": [
+        "The Controller has the right to unilaterally amend and supplement this Policy in the event of changes in the laws of Ukraine or in data processing. A new version of the Policy takes effect from the moment of its publication on the Website with the current update date indicated. By continuing to use the Website after changes are made, the user confirms that they have read the current version of the Policy."
       ],
       "list": [],
       "note": [],
