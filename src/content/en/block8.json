@@ -13,6 +13,7 @@
     "openLabel": "Enlarge photo"
   },
   "button": {
-    "label": "Call us"
+    "label": "Call us",
+    "href": "tel:+380678369099"
   }
 }

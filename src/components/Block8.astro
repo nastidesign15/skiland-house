@@ -28,7 +28,7 @@ const { content } = Astro.props;
       </Slider>
     </div>
 
-    <Button href={content.button.href}>{content.button.label}</Button>
+    <Button href={content.button.href} newTab={/^https?:/.test(content.button.href)}>{content.button.label}</Button>
   </div>
 </section>
 

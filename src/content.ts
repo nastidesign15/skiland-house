@@ -88,6 +88,8 @@ async function buildContent(lang: Lang) {
   const tel = `tel:${general.phone.number}`;
   const phoneLink = { label: general.phone.display, href: tel };
   const socials = general.socials;
+  // Посилання кнопки з адмінки; якщо поле порожнє — дзвінок на телефон готелю
+  const orCall = (button: { label: string; href?: string }) => ({ ...button, href: button.href?.trim() || tel });
 
   const block1 = file<typeof Block1>(lang, 'block1');
   const block2 = file<typeof Block2>(lang, 'block2');
@@ -122,12 +124,12 @@ async function buildContent(lang: Lang) {
       },
     },
     block2: { ...block2, gallery: await Promise.all(photos.about.map(withSize)) },
-    block3: { ...block3, button: { ...block3.button, href: tel } },
+    block3: { ...block3, button: orCall(block3.button) },
     block4: {
       ...block4,
       rooms: block4.rooms.map((room, i) => ({ ...room, photos: (roomPhotos[i] ?? []).map(photo) })),
     },
-    block5: { ...block5, button: { ...block5.button, href: tel } },
+    block5: { ...block5, button: orCall(block5.button) },
     block6: { ...block6, photos: photos.restaurant.map(withFull) },
     block7: {
       ...block7,
@@ -141,7 +143,7 @@ async function buildContent(lang: Lang) {
     block8: {
       ...block8,
       photos: photos.atmosphere.map(withFull),
-      button: { ...block8.button, href: tel },
+      button: orCall(block8.button),
     },
     block9: file<typeof Block9>(lang, 'block9'),
     block10: { ...block10, button: { ...block10.button, href: tel } },

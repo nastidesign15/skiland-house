@@ -596,6 +596,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: uk-block4
     label: УКР · 4. Номери
     type: file
@@ -770,6 +777,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: uk-block6
     label: УКР · 6. Ресторан
     type: file
@@ -1069,6 +1083,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: uk-block9
     label: УКР · 9. Дозвілля
     type: file
@@ -1241,8 +1262,13 @@ content:
             label: Напис на кнопці
             type: string
           - name: href
-            label: Посилання на всі відгуки в Google
+            label: Посилання кнопки
             type: string
+            required: true
+            description: "https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: uk-block12
     label: УКР · 12. Питання й відповіді
     type: file
@@ -1902,6 +1928,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: en-block4
     label: АНГЛ · 4. Номери
     type: file
@@ -2076,6 +2109,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: en-block6
     label: АНГЛ · 6. Ресторан
     type: file
@@ -2375,6 +2415,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: en-block9
     label: АНГЛ · 9. Дозвілля
     type: file
@@ -2547,8 +2594,13 @@ content:
             label: Напис на кнопці
             type: string
           - name: href
-            label: Посилання на всі відгуки в Google
+            label: Посилання кнопки
             type: string
+            required: true
+            description: "https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: en-block12
     label: АНГЛ · 12. Питання й відповіді
     type: file
