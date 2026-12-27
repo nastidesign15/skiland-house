@@ -1,0 +1,47 @@
+# Кнопка «Видалити папку» в адмінці Pages CMS (розділи «Зображення» і «Фото»).
+# Видалене можна відновити з історії змін у GitHub
+name: Delete media folder
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Дані з Pages CMS (JSON)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: delete-media-folder
+  cancel-in-progress: false
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Delete folder
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: node scripts/delete-media-folder.mjs
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/images
+          git commit -m "Видалити папку із зображень (через Pages CMS)"
+          git pull --rebase origin main
+          git push origin HEAD:main

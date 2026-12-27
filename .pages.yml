@@ -13,6 +13,25 @@ media:
       - webp
       - svg
       - gif
+    actions:
+      - name: delete-folder
+        label: Видалити папку
+        icon: Delete02
+        workflow: delete-media-folder.yml
+        cancelable: false
+        confirm:
+          title: Видалити папку із «Зображень»
+          message: "Папку, фото з якої використовуються на сайті, видалити не можна: спочатку замініть ці фото."
+          button: Видалити
+        fields:
+          - name: folder
+            label: "Назва папки. Якщо папка лежить в іншій — весь шлях, наприклад: Зима/Номери"
+            type: text
+            required: true
+          - name: with_files
+            label: Видалити разом з усіма фото, що в папці
+            type: checkbox
+            default: false
   - name: files
     label: Файли
     input: public/files
@@ -139,6 +158,25 @@ content:
     path: src/content/shared/photos.json
     format: json
     description: Фото завантажуються один раз і показуються в обох мовних версіях. Біля кожного — опис українською й англійською.
+    actions:
+      - name: delete-folder
+        label: Видалити папку
+        icon: Delete02
+        workflow: delete-media-folder.yml
+        cancelable: false
+        confirm:
+          title: Видалити папку із «Зображень»
+          message: "Папку, фото з якої використовуються на сайті, видалити не можна: спочатку замініть ці фото."
+          button: Видалити
+        fields:
+          - name: folder
+            label: "Назва папки. Якщо папка лежить в іншій — весь шлях, наприклад: Зима/Номери"
+            type: text
+            required: true
+          - name: with_files
+            label: Видалити разом з усіма фото, що в папці
+            type: checkbox
+            default: false
     fields:
       - name: hero
         label: 1. Головний екран — фон
@@ -1207,6 +1245,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: uk-block11
     label: УКР · 11. Відгуки
     type: file
@@ -2539,6 +2584,13 @@ content:
           - name: label
             label: Напис на кнопці
             type: string
+          - name: href
+            label: Посилання кнопки
+            type: string
+            description: "Порожнє поле — дзвінок на телефон готелю з розділу «Загальне». https://… — сторінка (відкриється в новій вкладці), tel:+380… — дзвінок, #book — вікно бронювання, #rooms — перехід до блоку"
+            pattern:
+              regex: "^(https?://\\S+|tel:\\+?[0-9]+|mailto:\\S+@\\S+|#[a-z-]+|/\\S*)?$"
+              message: "Посилання має починатися з https://, tel:, mailto:, # або /, без пробілів"
   - name: en-block11
     label: АНГЛ · 11. Відгуки
     type: file

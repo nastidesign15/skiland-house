@@ -146,7 +146,7 @@ async function buildContent(lang: Lang) {
       button: orCall(block8.button),
     },
     block9: file<typeof Block9>(lang, 'block9'),
-    block10: { ...block10, button: { ...block10.button, href: tel } },
+    block10: { ...block10, button: orCall(block10.button) },
     block11: file<typeof Block11>(lang, 'block11'),
     block12: file<typeof Block12>(lang, 'block12'),
     block13: {
