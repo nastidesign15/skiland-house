@@ -48,6 +48,6 @@
   ],
   "button": {
     "label": "Забронювати",
-    "href": "#room"
+    "href": "#book"
   }
 }
